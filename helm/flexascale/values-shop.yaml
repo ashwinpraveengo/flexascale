@@ -1,0 +1,16 @@
+# FlexaScale for the bundled shop (charts/shopping-app). Observation only; add --set policy.mode=live to let it scale.
+#   helm upgrade --install flexascale helm/flexascale -n flexascale-system --create-namespace -f helm/flexascale/values-shop.yaml
+policy:
+  name: shopping
+  namespace: flexascale-apps
+  label_selector: app.kubernetes.io/part-of=flexascale-ecommerce
+  exclude: [shopping-frontend]
+  max_total_replicas: 48
+  prometheus_url: http://monitoring-kube-prometheus-prometheus.flexascale-monitoring.svc:9090
+  services:
+    api-gateway: {slo_p95_ms: 1000}   # the end-to-end SLO applies where users arrive
+  discovery:
+    enabled: true
+    edge_metrics:                     # the gateway counts the requests it forwards, by target
+      - {name: gateway, query: 'sum by (target_service) (rate(gateway_forward_total{namespace="{ns}"}[{w}]))',
+         caller_value: api-gateway, callee: target_service}

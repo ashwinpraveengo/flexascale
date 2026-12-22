@@ -1,0 +1,18 @@
+{
+  "clusterName": "flexascale-bench",
+  "region": "us-east-1",
+  "availabilityZones": ["us-east-1a", "us-east-1b"],
+  "kubernetesVersion": "1.36",
+  "app":   {"instanceType": "m6i.xlarge", "min": 3, "max": 4, "desired": 3, "volumeGb": 40},
+  "infra": {"instanceType": "m6i.large",  "min": 2, "max": 3, "desired": 2, "volumeGb": 40},
+  "load":  {"instanceType": "c6i.xlarge", "min": 0, "max": 1, "desired": 1, "volumeGb": 20},
+  "imagePrefix": "flexascale",
+  "imageTag": "0.7.0",
+  "monitoringChartVersion": "",
+  "budgetUsd": 50,
+  "assumedPricesUsdPerHour": {
+    "note": "On-demand list prices for us-east-1 as assumptions. Check them at https://aws.amazon.com/ec2/pricing/ before every use.",
+    "controlPlane": 0.10, "natGateway": 0.045,
+    "m6i.xlarge": 0.192, "m6i.large": 0.096, "c6i.xlarge": 0.17
+  }
+}

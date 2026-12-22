@@ -1,0 +1,13 @@
+"""Annotation keys FlexaScale writes on HPAs and Deployments (dependency-free: the recovery image imports this)."""
+
+ORIGINAL_MIN = "flexascale.io/original-min-replicas"
+ORIGINAL_MAX = "flexascale.io/original-max-replicas"
+FROZEN_BY = "flexascale.io/frozen-by"
+FROZEN_AT = "flexascale.io/frozen-at"
+"""RFC 3339 time of the first freeze of the current ownership period."""
+OWNER_TOKEN = "flexascale.io/owner-token"
+"""Fencing token ``<holder identity>:<lease transitions>`` of the lease term that froze the object."""
+ORIGINAL_REPLICAS = "flexascale.io/original-replicas"
+RECOVERED_AT = "flexascale.io/recovered-at"
+"""Written by recovery together with the restored bounds; changes resourceVersion, so an in-flight stale write fails."""
+RECOVERED_FROM = "flexascale.io/recovered-from"

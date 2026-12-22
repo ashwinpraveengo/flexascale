@@ -4,6 +4,8 @@ This guide provides the complete, authoritative run instructions to set up, depl
 
 ---
 
+New in 0.7: [Windows setup](docs/WINDOWS_SETUP.md) · [operations](docs/OPERATIONS.md) · [architecture](docs/ARCHITECTURE_V10.md) · [EKS](docs/AWS_EKS_DEPLOYMENT.md) · [progress](docs/PROGRESS.md)
+
 ## Quick Start for Project Reviews and Presentations
 
 Use this when the cluster and application are already installed. A new laptop needs the one-time setup below first; the full installation is in sections [A–G](#a-repository--python-setup).
@@ -837,42 +839,14 @@ FlexaScale is packaged as a fully application-agnostic, reusable Kubernetes add-
 - **Graph-Size Invariant GNN + PPO Engine**: Automatically adapts to any number of microservices ($N \ge 1$) using node-level scaling policy evaluation.
 - **Conflict-Free Safety Coordinator**: Enforces mutual exclusion, clamping HPA min=max during high-confidence RL ownership and safely restoring dynamic HPA bounds on low confidence, crash, or shutdown.
 
-### 2. Lint and Verify Helm Chart
+### 2. Lint, install and operate the chart
+
+The chart (0.7.0) needs `policy.name`, `policy.namespace` and `policy.prometheus_url`; modes, recovery, latency SLOs and
+restoring by hand are in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 ```bash
-# Validate chart syntax and guidelines
-helm lint helm/flexascale
-
-# Render and inspect Kubernetes manifests with custom target namespace and label selector
-helm template flexascale helm/flexascale \
-  --set targetNamespace=production \
-  --set discovery.labelSelector="app.kubernetes.io/part-of=ecommerce"
-```
-
-### 3. Install FlexaScale on Any Kubernetes Cluster
-
-```bash
-# Option A: Monitor and autoscale all deployments in a custom namespace (e.g. 'ecommerce')
-helm upgrade --install flexascale helm/flexascale \
-  --namespace flexascale-system --create-namespace \
-  --set targetNamespace=ecommerce \
-  --set operator.threshold=0.70 \
-  --set autoscaling.sloLatencyTargetMs=100.0
-
-# Option B: Monitor specific deployments filtered by label selector
-helm upgrade --install flexascale helm/flexascale \
-  --namespace flexascale-system --create-namespace \
-  --set targetNamespace=my-app \
-  --set discovery.labelSelector="flexascale.io/managed=true"
-
-# Option C: Deploy to local Minikube cluster
-helm upgrade --install flexascale helm/flexascale \
-  --namespace flexascale-apps \
-  --set targetNamespace=flexascale-apps
-
-# Verify deployed FlexaScale operator and dashboard pods
-kubectl get pods -n flexascale-system -l app.kubernetes.io/name=flexascale
-kubectl get svc -n flexascale-system -l app.kubernetes.io/name=flexascale
+helm lint helm/flexascale -f helm/flexascale/values-shop.yaml
+helm upgrade --install flexascale helm/flexascale -n flexascale-system --create-namespace -f helm/flexascale/values-shop.yaml
 ```
 
 ### 4. Test Operator with Custom Microservices (Zero-Code Demo)
@@ -1336,8 +1310,8 @@ python3 scripts/run_closed_loop.py --demo
 python3 scripts/run_closed_loop.py --demo --custom-app
 
 # 13. Validate Reusable Helm Chart packaging
-helm lint helm/flexascale
-helm template flexascale helm/flexascale --set targetNamespace=production
+helm lint helm/flexascale -f helm/flexascale/values-shop.yaml
+helm template flexascale helm/flexascale -f helm/flexascale/values-shop.yaml
 ```
 
 ### Terminal 2 (Prometheus Port-Forward)
@@ -1411,10 +1385,12 @@ FlexaScale needs no change to the application's code. It reads Deployments and H
 
 1. **Prerequisites:** Kubernetes ≥ 1.27, Prometheus scraping cAdvisor and kube-state-metrics (e.g. kube-prometheus-stack), Helm 3, and CPU/memory requests set on the target Deployments (CPU utilisation is measured against the request, as HPA does).
 2. **Metrics available?** `kubectl -n <ns> top pods` and, in Prometheus, `container_cpu_usage_seconds_total{namespace="<ns>"}` and `kube_deployment_spec_replicas{namespace="<ns>"}`.
-3. **Build and load the operator image** (Minikube shown; ≈1.4 GB, CPU-only PyTorch; image 0.6.0 contains the v5, v7 and v9 models):
+3. **Build and load the operator image** (Minikube shown; CPU-only PyTorch; contains the v5, v7 and v9 models) and the small recovery image:
    ```bash
-   docker build -f deploy/flexascale/Dockerfile -t flexascale:0.6.0 .
-   minikube -p flexascale image load flexascale:0.6.0
+   docker build -f deploy/flexascale/Dockerfile -t flexascale:0.7.0 .
+   docker build -f deploy/recovery/Dockerfile -t flexascale-recovery:0.7.0 .
+   minikube -p flexascale image load flexascale:0.7.0
+   minikube -p flexascale image load flexascale-recovery:0.7.0
    ```
    Build with enough free memory (after a fresh start, with no experiment running). On the second laptop a build inside the Minikube node, run while the host was out of memory and still copying the 7.4 GB Alibaba trace into the image (fixed in `.dockerignore`), restarted the node's control plane and every pod (`docs/POLICY_V9.md` §8, 2026-10-30 02:44). The v9 graph policy for the shop is selected with `-f helm/flexascale/values-v9.yaml`.
 4. **Install in observation mode** (the default: no cluster changes, read-only RBAC):
@@ -1435,7 +1411,7 @@ FlexaScale needs no change to the application's code. It reads Deployments and H
 
 Upgrades and rollbacks use `helm upgrade` / `helm rollback`. The operator uses the `Recreate` strategy, so an old and a new operator never run together, and the Lease would refuse a second controller anyway. Before every upgrade, rollback and uninstall, a hook Job (chart 0.4.1, `operator.handbackHook`) scales the operator to 0 and waits, so a live operator restores the frozen HPAs and releases the Lease while it still has its write permissions. Without it, Helm changed the Role at the same moment and the HPAs stayed frozen (found in the in-cluster test, `reports/final_readiness_report.md` defect 19). If a controller ever dies without handing back, `python -m flexascale.lab.procctl safe-state` restores every frozen HPA.
 
-The whole lifecycle is scripted on the second application: `bash scripts/helm_lifecycle_test.sh 2>&1 | tee logs/helm_lifecycle_0.6.0.out`. It installs in observe mode, upgrades to live with the v9 model, rolls back and uninstalls. After every step it checks HPA bounds and markers, the Lease and the RBAC, and it ends with a pass/fail count.
+Without a cluster, `python scripts/verify_helm_lifecycle.py` runs install, upgrade, operator kill, rollback and uninstall against a real API server (docs/WINDOWS_SETUP.md). The whole lifecycle is scripted on the second application: `bash scripts/helm_lifecycle_test.sh 2>&1 | tee logs/helm_lifecycle_0.6.0.out`. It installs in observe mode, upgrades to live with the v9 model, rolls back and uninstalls. After every step it checks HPA bounds and markers, the Lease and the RBAC, and it ends with a pass/fail count.
 
 Second application used to verify portability: `examples/bookstore/` (5 services, different names, sizes, topology and HPA naming; 3 of 5 services have an HPA). Deploy with:
 ```bash

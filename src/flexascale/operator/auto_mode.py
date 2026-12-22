@@ -14,6 +14,9 @@ band). An ordered rule list then decides who *owns* the service for this step:
 3. ``sla_risk``: the service is over its latency SLO or above the CPU risk level,
    and HPA would add more replicas than FlexaScale proposes -> HPA. Capacity
    first: under SLA risk the more generous controller wins.
+   Exception ``bottleneck_elsewhere``: when the hybrid controller has established that the latency comes from a callee,
+   a shared datastore or a wait that extra replicas did not shorten, and CPU is not at risk, handing over to a
+   controller that would add replicas helps nobody; FlexaScale keeps the service.
 4. ``efficiency``: otherwise FlexaScale owns the service (its proposal is applied
    through the usual safety guards).
 
@@ -33,6 +36,9 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, Optional
+
+
+NOT_FIXED_BY_REPLICAS = ("downstream_bound", "shared_dependency", "replicas_ineffective")
 
 
 @dataclass
@@ -127,6 +133,9 @@ class AutoArbiter:
         slo_ms: Optional[float],
         lo: int,
         hi: int,
+        slo_ratio: Optional[float] = None,
+        slo_kind: Optional[str] = None,
+        bottleneck: Optional[str] = None,
     ) -> AutoDecision:
         cfg = self.config
         prev = self.owner(service)
@@ -138,6 +147,12 @@ class AutoArbiter:
             "latency_ms": None if latency_ms is None else round(float(latency_ms), 1), "slo_ms": slo_ms,
             "current": current, "previous_owner": prev,
         }
+        if slo_ratio is None and latency_ms is not None and slo_ms:
+            slo_ratio, slo_kind = latency_ms / slo_ms, "mean"
+        if slo_ratio is not None:
+            inputs["slo_ratio"], inputs["slo_kind"] = round(slo_ratio, 3), slo_kind
+        if bottleneck:
+            inputs["bottleneck"] = bottleneck
 
         def done(owner: str, rule: str, reason: str, immediate: bool) -> AutoDecision:
             if owner == prev:
@@ -173,10 +188,14 @@ class AutoArbiter:
             return done("hpa", "policy_confidence",
                         f"policy confidence {confidence:.3f} below {threshold:.2f}", prev == "flexascale")
         # 3. SLA risk: capacity first
-        at_risk_latency = latency_ms is not None and slo_ms and latency_ms > cfg.sla_latency_ratio * slo_ms
+        at_risk_latency = slo_ratio is not None and slo_ratio > cfg.sla_latency_ratio
         at_risk_cpu = cpu_pct is not None and cpu_pct >= cfg.cpu_risk_pct
         if (at_risk_latency or at_risk_cpu) and hpa_rec is not None and hpa_rec > flexascale_proposal:
-            why = (f"latency {latency_ms:.0f} ms > SLO {slo_ms:.0f} ms" if at_risk_latency
+            if at_risk_latency and not at_risk_cpu and bottleneck in NOT_FIXED_BY_REPLICAS:
+                return done("flexascale", "bottleneck_elsewhere",
+                            f"{slo_kind} latency is {slo_ratio:.1f}x its SLO, but the cause is {bottleneck}: more replicas would not help", False)
+            why = (f"latency {latency_ms:.0f} ms > SLO {slo_ms:.0f} ms" if at_risk_latency and slo_kind == "mean" and latency_ms and slo_ms
+                   else f"{slo_kind} latency is {slo_ratio:.2f}x its SLO" if at_risk_latency
                    else f"CPU {cpu_pct:.0f}% >= {cfg.cpu_risk_pct:.0f}%")
             return done("hpa", "sla_risk",
                         f"{why}; HPA would scale to {hpa_rec}, FlexaScale proposes {flexascale_proposal}", True)

@@ -189,3 +189,86 @@ def recovery_time(sim: TwinSim, wl: Workload) -> Optional[float]:
         if d[k] <= floor + 1:
             return float((k - k0) * TICK_S)
     return float((len(d) - k0) * TICK_S)
+
+
+# ---------------------------------------------------------------------------
+# v10: stronger baselines and the hybrid controller
+# ---------------------------------------------------------------------------
+
+
+class TunedHPA(NativeHPA):
+    """
+    ``autoscaling/v2`` with everything a careful user can configure: a CPU target per service and, optionally, a
+    pods metric (requests in progress per pod through prometheus-adapter). Kubernetes takes the largest
+    recommendation over all metrics. ``http_requests_in_flight`` counts a request from arrival to response, so it
+    includes the time spent waiting for callees; HPA has no means to tell the two apart.
+    """
+
+    def __init__(self, target_pct=70.0, window_s: float = 300.0, inflight_target: Optional[float] = None, tolerance: float = 0.1,
+                 name: Optional[str] = None) -> None:
+        super().__init__(70.0, window_s, tolerance)
+        self.targets, self.inflight = target_pct, inflight_target
+        self.name = name or f"hpa(cpu={'per service' if isinstance(target_pct, dict) else target_pct}, inflight={inflight_target}, window={window_s:g}s)"
+
+    def tick(self, sim: TwinSim) -> None:
+        if sim.t % SYNC_TICKS_HPA:
+            return
+        cpu, now = sim.metrics_server_cpu_pct(), sim.t * TICK_S
+        ready = np.maximum(sim.ready(), 1)
+        infl = None
+        if self.inflight:
+            prom = sim.prometheus()
+            infl = prom["rps"] * np.nan_to_num(prom["latency_ms"], nan=0.0) / 1000.0 / ready
+        for i in range(sim.n):
+            cur = len(sim.pods[i])
+            target = self.targets.get(sim.app.names[i], 70.0) if isinstance(self.targets, dict) else self.targets
+            ratios = [cpu[i] / target] + ([infl[i] / self.inflight] if infl is not None else [])
+            recs = [cur if abs(r - 1.0) <= self.tol else int(math.ceil(int(ready[i]) * r - 1e-9)) for r in ratios]
+            rec = int(np.clip(max(recs), sim.lo[i], sim.hi[i]))
+            h = self.hist[i]
+            h.append((now, rec))
+            while h and h[0][0] < now - self.window_s:
+                h.popleft()
+            stab = max(r for _, r in h) if rec < cur else rec
+            if stab > cur:
+                stab = min(stab, max(2 * cur, cur + 4))
+            sim.set_desired(i, stab)
+
+
+class HybridPolicy:
+    """``control.hybrid.HybridController`` fed with what the operator sees. ``graph``: 'full' (edges and call rates from
+    telemetry), 'edges' (edges known, call rates estimated) or 'none'."""
+
+    def __init__(self, config=None, graph: str = "full", slo_ms: float = 1000.0, signal: str = "mean") -> None:
+        """``signal``: what is compared with the SLO: the entry's 'mean' latency (v10, v10.1) or the end-to-end 'p95', as the live
+        operator does when a p95 SLO is configured."""
+        self.config, self.graph, self.slo_ms, self.signal, self.name = config, graph, slo_ms, signal, "hybrid"
+
+    def reset(self, sim: TwinSim) -> None:
+        from flexascale.control.hybrid import HybridController
+
+        self.ctl = HybridController(self.config)
+        self.calls: Dict[str, List[Any]] = {}
+        if self.graph != "none":
+            for u, v in sim.app.edges:
+                self.calls.setdefault(u, []).append((v, float(sim.app.fanout.get(f"{u}->{v}", 1.0)) if self.graph == "full" else None))
+        self.shared = {s.name: ["db"] for s in sim.app.services if getattr(s, "db_ms", 0)} if self.graph != "none" else {}
+        called = {v for _, v in sim.app.edges}
+        self.entry = {n for n in sim.app.names if n not in called}  # where users arrive: the SLO applies here
+        self.verdicts: Dict[str, Any] = {}
+        self.classes: Dict[str, int] = {}
+
+    def __call__(self, sim: TwinSim, obs: Dict[str, np.ndarray], loop: OperatorLoop) -> np.ndarray:
+        from flexascale.control.hybrid import Sample
+
+        names = sim.app.names
+        p95 = float(sim.prometheus()["e2e_p95_ms"][0]) if self.signal == "p95" else 0.0
+        samples = {n: Sample(float(obs["cpu_cores"][i]), float(obs["rps"][i]), float(obs["latency_ms"][i]) or None,
+                             int(obs["ready"][i]), int(obs["desired"][i]), float(sim.limit[i]), int(sim.lo[i]), int(sim.hi[i]),
+                             slo_ms=self.slo_ms if n in self.entry else None,
+                             slo_ratio=p95 / self.slo_ms if p95 > 0 and n in self.entry else None)
+                   for i, n in enumerate(names)}
+        self.verdicts = self.ctl.update(sim.t * TICK_S, samples, self.calls, self.shared)
+        for v in self.verdicts.values():
+            self.classes[v.bottleneck] = self.classes.get(v.bottleneck, 0) + 1
+        return np.array([self.verdicts[n].delta for n in names], dtype=int)

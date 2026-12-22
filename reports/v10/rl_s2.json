@@ -1,0 +1,154 @@
+{
+ "seed": 2,
+ "slo_weight": 30.0,
+ "warm_start": {
+  "up": 0.21,
+  "down": 0.14
+ },
+ "history": [
+  {
+   "steps": 0,
+   "cost_at_slo": 0.9300676189105449,
+   "shop": {
+    "replica_hours": 2.1361805555555557,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.212916666666666,
+    "slo_violation_s": 30.5
+   },
+   "apps": {
+    "replica_hours": 2.8531249999999995,
+    "slo_violation_s": 93.5
+   }
+  },
+  {
+   "steps": 150000,
+   "cost_at_slo": 0.948167117449545,
+   "shop": {
+    "replica_hours": 2.0984722222222225,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.181388888888889,
+    "slo_violation_s": 30.75
+   },
+   "apps": {
+    "replica_hours": 2.539305555555555,
+    "slo_violation_s": 99.75
+   }
+  },
+  {
+   "steps": 300000,
+   "cost_at_slo": 0.9381242028916755,
+   "shop": {
+    "replica_hours": 2.008541666666667,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.182986111111111,
+    "slo_violation_s": 31.0
+   },
+   "apps": {
+    "replica_hours": 2.3814583333333332,
+    "slo_violation_s": 101.5
+   }
+  },
+  {
+   "steps": 450000,
+   "cost_at_slo": 0.9787947925231212,
+   "shop": {
+    "replica_hours": 2.1539583333333336,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.192222222222222,
+    "slo_violation_s": 30.5
+   },
+   "apps": {
+    "replica_hours": 2.506111111111111,
+    "slo_violation_s": 102.0
+   }
+  },
+  {
+   "steps": 600000,
+   "cost_at_slo": 0.9530785042407072,
+   "shop": {
+    "replica_hours": 2.047638888888889,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.191527777777778,
+    "slo_violation_s": 30.25
+   },
+   "apps": {
+    "replica_hours": 2.3276388888888886,
+    "slo_violation_s": 102.75
+   }
+  },
+  {
+   "steps": 750000,
+   "cost_at_slo": 0.999513736634866,
+   "shop": {
+    "replica_hours": 2.275347222222222,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.267986111111111,
+    "slo_violation_s": 21.5
+   },
+   "apps": {
+    "replica_hours": 2.5593055555555555,
+    "slo_violation_s": 100.75
+   }
+  },
+  {
+   "steps": 900000,
+   "cost_at_slo": 0.984733080830506,
+   "shop": {
+    "replica_hours": 2.1039583333333334,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.1894444444444443,
+    "slo_violation_s": 30.5
+   },
+   "apps": {
+    "replica_hours": 2.2690972222222223,
+    "slo_violation_s": 105.5
+   }
+  },
+  {
+   "steps": 1050000,
+   "cost_at_slo": 1.0144858309527125,
+   "shop": {
+    "replica_hours": 2.1199305555555554,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.196111111111111,
+    "slo_violation_s": 30.5
+   },
+   "apps": {
+    "replica_hours": 2.2363888888888885,
+    "slo_violation_s": 108.25
+   }
+  },
+  {
+   "steps": 1200000,
+   "cost_at_slo": 0.9910187375697257,
+   "shop": {
+    "replica_hours": 2.1521527777777774,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.2306944444444445,
+    "slo_violation_s": 20.25
+   },
+   "apps": {
+    "replica_hours": 2.308402777777778,
+    "slo_violation_s": 104.5
+   }
+  }
+ ]
+}

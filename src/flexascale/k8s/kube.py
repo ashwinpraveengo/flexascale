@@ -24,6 +24,18 @@ class KubeResult:
     ok: bool
     stdout: str = ""
     stderr: str = ""
+    code: Optional[int] = None
+    """HTTP status when known (REST client); kubectl results are classified from the message."""
+
+    @property
+    def conflict(self) -> bool:
+        """The object changed since it was read (optimistic concurrency), or already exists on create."""
+        return not self.ok and (self.code == 409 or any(
+            t in self.stderr for t in ("Conflict", "AlreadyExists", "the object has been modified")))
+
+    @property
+    def not_found(self) -> bool:
+        return not self.ok and (self.code == 404 or "NotFound" in self.stderr or "not found" in self.stderr)
 
     def json(self) -> Any:
         return json.loads(self.stdout) if self.stdout else None
@@ -82,6 +94,21 @@ class Kube:
         except json.JSONDecodeError:
             return None
 
+    def lookup(self, kind: str, namespace: str, name: str) -> "tuple[Optional[Dict[str, Any]], Optional[str]]":
+        """
+        (object, error). ``(None, None)`` means the object does not exist; ``(None, "...")`` means we could not find
+        out (API unreachable, forbidden, timeout). Recovery must never treat the second case as the first.
+        """
+        res = self.run("get", kind, name, "-n", namespace, "-o", "json")
+        if res.not_found and "kubectl not found" not in res.stderr:
+            return None, None
+        if not res.ok:
+            return None, res.stderr or "unknown error"
+        try:
+            return res.json(), None
+        except json.JSONDecodeError as exc:
+            return None, f"invalid JSON: {exc}"
+
     def list_items(self, kind: str, namespace: str, selector: str = "") -> Optional[List[Dict[str, Any]]]:
         data = self.get_json(kind, namespace, selector=selector)
         if data is None:
@@ -93,8 +120,10 @@ class Kube:
             "patch", kind, name, "-n", namespace, f"--type={patch_type}", "-p", json.dumps(patch)
         )
 
-    def scale(self, deployment: str, namespace: str, replicas: int) -> KubeResult:
-        return self.run("scale", f"deployment/{deployment}", f"--replicas={int(replicas)}", "-n", namespace)
+    def scale(self, deployment: str, namespace: str, replicas: int, resource_version: Optional[str] = None) -> KubeResult:
+        """Set replicas; with ``resource_version`` the request fails if the Deployment changed since it was read."""
+        extra = [f"--resource-version={resource_version}"] if resource_version else []
+        return self.run("scale", f"deployment/{deployment}", f"--replicas={int(replicas)}", *extra, "-n", namespace)
 
     def apply(self, manifest: Dict[str, Any]) -> KubeResult:
         return self.run("apply", "-f", "-", stdin=json.dumps(manifest))

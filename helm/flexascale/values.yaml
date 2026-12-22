@@ -1,77 +1,117 @@
 # FlexaScale Helm chart values.
 #
-# FlexaScale is installed next to an existing application. It never needs the
-# application's source code: it reads Deployments/HPAs from the Kubernetes API
-# and telemetry from Prometheus. Everything application-specific is in `policy`.
+# FlexaScale is installed next to an existing application and needs neither its source code nor changes to it: it reads
+# Deployments, Services and HPAs from the Kubernetes API and telemetry from Prometheus.
 #
-# SAFE DEFAULT: policy.mode = observe. The operator computes and logs decisions
-# but changes nothing, and its RBAC role has no write permissions. Switch to
-# live control explicitly:  --set policy.mode=live
+#   Observe     policy.mode=observe                          (default) decisions are logged, nothing is changed, no write RBAC
+#   FlexaScale  policy.mode=live                             FlexaScale owns every selected Deployment
+#   Auto        policy.mode=live, operator.auto=true         per service, rules choose FlexaScale or the Deployment's own HPA
+#
+# Required: policy.name, policy.namespace, policy.prometheus_url. One release per application.
 
 image:
+  registry: ""                        # e.g. 123456789012.dkr.ecr.eu-west-1.amazonaws.com ; prefixed to both images
   repository: flexascale
-  tag: "0.6.0"
+  tag: ""                             # empty = the chart's appVersion
   pullPolicy: IfNotPresent
+imagePullSecrets: []
 
-# Application policy (same schema as config/apps/*.yaml, see docs/FINAL_PROJECT_SUMMARY.md).
+# Application policy: the schema of config/apps/*.yaml (src/flexascale/config/app_policy.py).
 policy:
-  name: shopping                      # used for the controller Lease: flexascale-<name>
-  namespace: flexascale-apps          # namespace of the target application
+  name: ""                            # required; the controller Lease is flexascale-<name>
+  namespace: ""                       # required; namespace of the target application
   label_selector: ""                  # e.g. app.kubernetes.io/part-of=shop
   include: []                         # allowlist of Deployments (empty = all eligible)
-  exclude: [shopping-frontend]        # denylist
+  exclude: []                         # denylist
   exclude_datastores: true            # skip postgres/mysql/redis/... images unless included
   mode: observe                       # observe | live
   min_replicas: 1
   max_replicas: 10
-  max_step: 1
-  max_total_replicas: null           # app-wide replica budget for FlexaScale scale-ups
-  services: {}                        # per-Deployment bounds, e.g. {api: {min_replicas: 2, max_replicas: 6}}
-  cpu_target_pct: 70
-  scale_down_block_cpu_pct: 85
-  scale_down_block_memory_pct: 90
-  slo_latency_ms: 250                 # null disables latency checks
-  confidence_threshold: 0.70
-  deactivation_threshold: 0.60
+  max_step: 3
+  max_scale_down_step: 1
+  max_total_replicas: null            # app-wide replica budget for FlexaScale scale-ups
+  services: {}                        # per Deployment, e.g. {api: {min_replicas: 2, max_replicas: 6, slo_p95_ms: 300}}
+  cpu_target_pct: 70                  # HPA's target, for the shown HPA recommendation and the CPU fallback rule
+  scale_down_block_cpu_pct: 400       # percent of the CPU request
+  scale_down_block_memory_pct: 90     # percent of the memory limit
+  # Set an SLO: the hybrid controller saves replicas according to the distance to it. Without one it uses a fixed CPU target.
+  slo_latency_ms: null                # mean latency per service; null = off
+  slo_p95_ms: null                    # percentiles need request histograms (http_request_duration_seconds_bucket)
+  slo_p99_ms: null
+  queue_query: null                   # optional PromQL: requests in progress per pod, e.g. sum by (pod) (http_requests_in_progress{namespace="{ns}"})
+  confidence_threshold: 0.0           # only for models trained with a confidence gate
+  deactivation_threshold: 0.0
   cooldown_seconds: 15
-  scale_up_cooldown_seconds: 30
-  scale_down_cooldown_seconds: 60
+  scale_up_cooldown_seconds: 20
+  scale_down_cooldown_seconds: 30
   hpa_fallback: true
   lease_seconds: 30
   poll_interval_seconds: 10
   stale_after_seconds: 120
-  prometheus_url: http://monitoring-kube-prometheus-prometheus.flexascale-monitoring.svc:9090
-  model_path: /app/models/flexascale_v5/best_model/best_model.zip
+  prometheus_url: ""                  # required, e.g. http://prometheus-operated.monitoring.svc:9090
+  # The controller. {type: hybrid} needs no trained model and works for any application; {} uses the model at model_path.
+  controller_rule: {type: hybrid}
+  model_path: /app/models/flexascale_v9/best_model/best_model.zip
+  # Dependency graph from evidence; `topology` / discovery.add / discovery.remove are manual overrides.
+  discovery: {enabled: true}
   topology: []                        # optional [[caller, callee], ...]
+  auto: {}                            # Auto-mode rules: sla_latency_ratio, cpu_risk_pct, dwell_steps, hpa_target_pct
   cost:
     currency: USD
     cpu_per_vcpu_hour: null
     memory_per_gib_hour: null
     memory_weight: 0.125
+    nodes: null                       # {instance_type, vcpu, memory_gib, price_per_hour, ...}: src/flexascale/evaluation/energy.py
 
 operator:
   enabled: true
+  auto: false
   resources:
-    requests: {cpu: 100m, memory: 384Mi}
+    requests: {cpu: 100m, memory: 512Mi}
     limits: {cpu: "1", memory: 1Gi}
   terminationGracePeriodSeconds: 45   # time to restore HPAs and release the lease on shutdown
-  # Before upgrade, rollback and uninstall, a hook Job scales the operator to 0 and waits, so a live
-  # operator restores frozen HPAs and releases the Lease while its write permissions still exist.
+  # Before upgrade, rollback and uninstall a hook Job stops the operator and waits until nothing is frozen.
   handbackHook: true
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Independent recovery service: restores frozen HPAs when the operator's Lease expires. Its own image, pods and Role.
+# Installed with policy.mode=live only (in observe mode nothing can be frozen).
+recovery:
+  enabled: true
+  image:
+    repository: flexascale-recovery
+    tag: ""
+  replicas: 2
+  graceSeconds: 5                     # added to policy.lease_seconds before the owner counts as gone
+  pollSeconds: 2
+  leaderLeaseSeconds: 10
+  # required: replicas never share a node (use it whenever there are two or more nodes); preferred: only if possible
+  antiAffinity: preferred
+  resources:
+    requests: {cpu: 10m, memory: 40Mi}
+    limits: {cpu: 200m, memory: 128Mi}
+  nodeSelector: {}
+  tolerations: []
+  priorityClassName: ""
 
 rbac:
   create: true
 
-# Legacy REST API/dashboard from earlier phases. Disabled: it exposes mutation
-# endpoints. The presentation dashboard is scripts/run_lab.py (local, 127.0.0.1).
+# Prometheus Operator objects (need its CRDs). Without them, the pods carry prometheus.io/scrape annotations.
+podMonitor:
+  enabled: false
+  labels: {}                          # e.g. {release: monitoring}
+prometheusRule:
+  enabled: false
+  labels: {}
+
+# Legacy REST API from earlier phases. Disabled: it exposes mutation endpoints. The dashboard is scripts/run_lab.py.
 api:
   enabled: false
   replicaCount: 1
-  service:
-    type: ClusterIP
-    port: 8080
-    targetPort: 8080
-    nodePort: 30080
+  service: {type: ClusterIP, port: 8080, targetPort: 8080, nodePort: 30080}
   resources:
     limits: {cpu: 500m, memory: 512Mi}
     requests: {cpu: 100m, memory: 128Mi}

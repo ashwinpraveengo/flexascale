@@ -4,9 +4,13 @@
 # Install (observation only, the default):
 #   helm upgrade --install flexascale helm/flexascale -n flexascale-system -f helm/flexascale/values-v7.yaml
 # Live control is explicit: add --set policy.mode=live
-image:
-  tag: "0.6.0"
 policy:
+  name: shopping
+  namespace: flexascale-apps
+  exclude: [shopping-frontend]
+  prometheus_url: http://monitoring-kube-prometheus-prometheus.flexascale-monitoring.svc:9090
+  controller_rule: null             # use the trained model
+  discovery: {enabled: false}       # the fixed call graph below, as in the recorded experiments
   model_path: /app/models/flexascale_v7/best_model/best_model.zip
   max_step: 3                       # the v7 guards the policy was trained under (simulator/twin_control.V7_GUARDS)
   max_scale_down_step: 1

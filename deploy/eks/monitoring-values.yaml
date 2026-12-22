@@ -1,0 +1,25 @@
+# kube-prometheus-stack on the infra nodes; used after k8s/prometheus-values.yaml (scrape rules for the shop).
+prometheusOperator: &infra
+  nodeSelector: {flexascale.io/pool: infra}
+  tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+kube-state-metrics: *infra
+alertmanager: {enabled: false}
+grafana:
+  nodeSelector: {flexascale.io/pool: infra}
+  tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+  adminPassword: null                 # eks.ps1 passes a random one
+prometheus:
+  prometheusSpec:
+    nodeSelector: {flexascale.io/pool: infra}
+    tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+    retention: 7d
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: {cpu: 500m, memory: 2Gi}
+      limits: {memory: 4Gi}
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: [ReadWriteOnce]
+          resources: {requests: {storage: 20Gi}}

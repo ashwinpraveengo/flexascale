@@ -1,0 +1,1 @@
+{"name": "app", "namespace": "operator-killed-3", "mode": "live", "poll_interval_seconds": 1.5, "lease_seconds": 6, "prometheus_url": "http://127.0.0.1:54865", "slo_latency_ms": null, "cooldown_seconds": 0, "max_replicas": 10, "stale_after_seconds": 120, "controller_rule": {"type": "limit_target", "target": 0.6, "down": 0.05}}

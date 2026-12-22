@@ -5,8 +5,9 @@
 # replaces the operator pod. A live operator restores frozen HPAs and releases the Lease on
 # SIGTERM, but by then its write permissions may already be gone, and the HPAs would stay frozen
 # (found in the in-cluster test, reports/final_readiness_report.md §9). This hook scales the
-# operator to 0 and waits for it to exit while the old Role is still in place; the Deployment's
-# `replicas: 1` brings it back on upgrade and rollback.
+# operator to 0, waits for it to exit while the old Role is still in place, and then checks that nothing is
+# frozen any more (flexascale/recovery/handback.py). If something is, the hook fails and Helm stops. The
+# Deployment's `replicas: 1` brings the operator back on upgrade and rollback.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -64,6 +65,46 @@ subjects:
     name: {{ .Release.Name }}-handback
     namespace: {{ .Release.Namespace }}
 ---
+# Read-only view of the application, to confirm that nothing is left frozen.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-handback-check
+  namespace: {{ .Values.policy.namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-upgrade,pre-rollback,pre-delete
+    helm.sh/hook-weight: "-10"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+rules:
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-handback-check
+  namespace: {{ .Values.policy.namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-upgrade,pre-rollback,pre-delete
+    helm.sh/hook-weight: "-10"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ .Release.Name }}-handback-check
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Release.Name }}-handback
+    namespace: {{ .Release.Namespace }}
+---
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -87,35 +128,32 @@ spec:
     spec:
       serviceAccountName: {{ .Release.Name }}-handback
       restartPolicy: Never
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65534
-        seccompProfile: {type: RuntimeDefault}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.recovery.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.recovery.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext: {{- include "flexascale.podSecurity" . | nindent 8 }}
       containers:
         - name: handback
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: {{ include "flexascale.image" (dict "root" . "img" .Values.recovery.image) | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command: ["/bin/sh", "-c"]
+          command: ["python", "-m", "flexascale.recovery.handback"]
           args:
-            - |
-              set -u
-              NS={{ .Release.Namespace }}; DEP={{ .Release.Name }}-operator
-              SEL=app.kubernetes.io/instance={{ .Release.Name }},app.kubernetes.io/component=operator
-              if ! kubectl -n "$NS" get deployment "$DEP" >/dev/null 2>&1; then
-                echo "no operator Deployment: nothing to hand back"; exit 0
-              fi
-              echo "scaling $DEP to 0 so that it restores every HPA and releases the Lease with its current permissions"
-              kubectl -n "$NS" scale deployment "$DEP" --replicas=0
-              kubectl -n "$NS" wait --for=delete pod -l "$SEL" --timeout={{ add .Values.operator.terminationGracePeriodSeconds 60 }}s \
-                || echo "warning: operator pod still present; continuing"
-              echo "hand-back done"
+            - --release-namespace={{ .Release.Namespace }}
+            - --operator={{ .Release.Name }}-operator
+            - --selector=app.kubernetes.io/instance={{ .Release.Name }},app.kubernetes.io/component=operator
+            - --namespace={{ .Values.policy.namespace }}
+            - --app={{ .Values.policy.name }}
+            - --timeout={{ add .Values.operator.terminationGracePeriodSeconds 60 }}
           env:
             - name: HOME
               value: /tmp
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities: {drop: ["ALL"]}
+          securityContext: {{- include "flexascale.containerSecurity" . | nindent 12 }}
           resources:
             requests: {cpu: 10m, memory: 32Mi}
             limits: {cpu: 200m, memory: 128Mi}

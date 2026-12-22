@@ -43,6 +43,7 @@ from flexascale.discovery.workloads import (
     WorkloadInfo,
 )
 from flexascale.evaluation.cost import percent_change, scaling_stability, summarize_resources
+from flexascale.evaluation.energy import NodeProfile, summarize_energy
 from flexascale.k8s.kube import Kube
 from flexascale.lab.processes import ProcessManager
 from flexascale.metrics.workload_metrics import WorkloadMetricsClient
@@ -987,6 +988,10 @@ class Experiment:
         resources = summarize_resources(
             [{"t": s["t"], "services": s["services"]} for s in samples if s.get("services")], self.policy.cost
         ) if len(samples) > 1 else None
+        energy = None
+        if resources and self.policy.cost.nodes is not None:  # only with a configured node type
+            energy = summarize_energy([{"t": s["t"], "services": s["services"]} for s in samples if s.get("services")],
+                                      NodeProfile.from_dict(self.policy.cost.nodes))
         cpu_vals = [svc["cpu_pct"] for s in samples for svc in s["services"].values() if svc.get("cpu_pct") is not None]
         mem_vals = [svc["memory_pct"] for s in samples for svc in s["services"].values() if svc.get("memory_pct") is not None]
         decisions = []
@@ -1029,6 +1034,7 @@ class Experiment:
             },
             "stability": scaling_stability(desired_series),
             "resources": resources.to_dict() if resources else None,
+            "energy": energy,
             "decisions": {
                 "total": len(decisions),
                 "applied": sum(1 for d in decisions if d.get("applied")),
@@ -1074,6 +1080,7 @@ class Lab:
         self.active: Optional[Experiment] = None
         self._lock = threading.Lock()
         self._discoveries: Dict[str, WorkloadDiscovery] = {}
+        self.graphs: Dict[str, Any] = {}
         self._live_cache: Dict[str, Any] = {}
         self._runs_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
         # Rolling history of /live results (only while someone polls them), for the live timeline outside experiments.
@@ -1200,7 +1207,7 @@ class Lab:
             "policy": {"mode": policy.mode, "slo_latency_ms": policy.slo_latency_ms, "cpu_target_pct": policy.cpu_target_pct,
                        "min_replicas": policy.min_replicas, "max_replicas": policy.max_replicas,
                        "confidence_threshold": policy.confidence_threshold, "deactivation_threshold": policy.deactivation_threshold,
-                       "model_path": policy.model_path, "poll_interval_seconds": policy.poll_interval_seconds,
+                       "model_path": policy.model_path, "controller_rule": policy.controller_rule or None, "poll_interval_seconds": policy.poll_interval_seconds,
                        "max_total_replicas": policy.max_total_replicas, "topology": [list(e) for e in policy.topology],
                        "cost": dataclasses.asdict(policy.cost), "auto": policy.auto, "auto_valid": not policy.validate()},
         }
@@ -1374,6 +1381,9 @@ class Lab:
             ("CPU allocation efficiency (%)", "resources.cpu_allocation_efficiency_pct", "higher"),
             ("Resource-cost proxy", "resources.resource_cost_proxy", "lower"),
             ("Estimated cost", "resources.estimated_cost", "lower"),
+            ("Node-hours (estimate)", "energy.node_hours", "lower"),
+            ("Node cost (estimate)", "energy.estimated_node_cost", "lower"),
+            ("Energy, kWh (estimate)", "energy.estimated_energy_kwh", "lower"),
             ("Scaling events", "stability.scaling_events", "context"),
             ("Oscillations (reversals)", "stability.oscillations", "lower"),
         ]

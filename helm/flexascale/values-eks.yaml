@@ -1,0 +1,12 @@
+# Placement on the EKS cluster of deploy/eks (use after an application's own values file):
+#   -f helm/flexascale/values-shop.yaml -f helm/flexascale/values-eks.yaml --set image.registry=<account>.dkr.ecr.<region>.amazonaws.com/flexascale
+operator:
+  nodeSelector: {flexascale.io/pool: infra}
+  tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+recovery:
+  replicas: 2
+  antiAffinity: required               # never both replicas on one node
+  nodeSelector: {flexascale.io/pool: infra}
+  tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+podMonitor: {enabled: true, labels: {release: monitoring}}
+prometheusRule: {enabled: true, labels: {release: monitoring}}

@@ -20,6 +20,8 @@ from __future__ import annotations
 from typing import Any, Dict, Tuple
 
 import torch
+
+from flexascale.rl import sb3_compat  # noqa: F401  (Windows: buffer zip members before torch.load)
 from gymnasium import spaces
 from stable_baselines3.common.policies import ActorCriticPolicy
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor

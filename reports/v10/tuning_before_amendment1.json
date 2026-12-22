@@ -1,0 +1,6049 @@
+{
+ "protocol": "docs/POLICY_V10.md",
+ "score": "mean over suites of reward / |default HPA reward|; higher is better, default = -1",
+ "families": {
+  "hpa_tuned": {
+   "selected": {
+    "family": "hpa_tuned",
+    "params": {
+     "target": 314.0,
+     "window": 15.0
+    }
+   },
+   "train_score": -0.6594947065655946,
+   "val_score": -0.6041373224141569,
+   "finalists": [
+    {
+     "params": {
+      "target": 309.0,
+      "window": 15.0
+     },
+     "train": -0.6576802986875397,
+     "val": -0.605141521877318
+    },
+    {
+     "params": {
+      "target": 284.0,
+      "window": 15.0
+     },
+     "train": -0.658535934756113,
+     "val": -0.6061856567781999
+    },
+    {
+     "params": {
+      "target": 295.0,
+      "window": 60.0
+     },
+     "train": -0.6591321154092747,
+     "val": -0.6066568146303024
+    },
+    {
+     "params": {
+      "target": 314.0,
+      "window": 15.0
+     },
+     "train": -0.6594947065655946,
+     "val": -0.6041373224141569
+    },
+    {
+     "params": {
+      "target": 237.0,
+      "window": 15.0
+     },
+     "train": -0.660057398397622,
+     "val": -0.6085488755952427
+    },
+    {
+     "params": {
+      "target": 325.0,
+      "window": 60.0
+     },
+     "train": -0.6612218123803193,
+     "val": -0.6052039282291618
+    },
+    {
+     "params": {
+      "target": 323.0,
+      "window": 60.0
+     },
+     "train": -0.6613155931012387,
+     "val": -0.6053501886708964
+    },
+    {
+     "params": {
+      "target": 271.0,
+      "window": 30.0
+     },
+     "train": -0.6614823652609089,
+     "val": -0.6072043995906456
+    }
+   ],
+   "all_first_round": [
+    {
+     "params": {
+      "target": 139.0,
+      "window": 300.0
+     },
+     "train": -0.7994719541137664
+    },
+    {
+     "params": {
+      "target": 54.0,
+      "window": 60.0
+     },
+     "train": -0.996660795505174
+    },
+    {
+     "params": {
+      "target": 281.0,
+      "window": 120.0
+     },
+     "train": -0.6855716048173747
+    },
+    {
+     "params": {
+      "target": 77.0,
+      "window": 60.0
+     },
+     "train": -0.8676353460313216
+    },
+    {
+     "params": {
+      "target": 108.0,
+      "window": 60.0
+     },
+     "train": -0.8346068554881226
+    },
+    {
+     "params": {
+      "target": 179.0,
+      "window": 300.0
+     },
+     "train": -0.730264929731184
+    },
+    {
+     "params": {
+      "target": 247.0,
+      "window": 120.0
+     },
+     "train": -0.6941853909774204
+    },
+    {
+     "params": {
+      "target": 137.0,
+      "window": 300.0
+     },
+     "train": -0.8011926228049412
+    },
+    {
+     "params": {
+      "target": 325.0,
+      "window": 60.0
+     },
+     "train": -0.6825082148433305
+    },
+    {
+     "params": {
+      "target": 368.0,
+      "window": 300.0
+     },
+     "train": -0.6998905142119871
+    },
+    {
+     "params": {
+      "target": 131.0,
+      "window": 60.0
+     },
+     "train": -0.7724322980325811
+    },
+    {
+     "params": {
+      "target": 89.0,
+      "window": 15.0
+     },
+     "train": -0.809888595670848
+    },
+    {
+     "params": {
+      "target": 66.0,
+      "window": 300.0
+     },
+     "train": -1.0526381587468943
+    },
+    {
+     "params": {
+      "target": 388.0,
+      "window": 120.0
+     },
+     "train": -0.698518084426022
+    },
+    {
+     "params": {
+      "target": 113.0,
+      "window": 15.0
+     },
+     "train": -0.795164809888299
+    },
+    {
+     "params": {
+      "target": 255.0,
+      "window": 30.0
+     },
+     "train": -0.6846901924593957
+    },
+    {
+     "params": {
+      "target": 58.0,
+      "window": 60.0
+     },
+     "train": -0.967534876336857
+    },
+    {
+     "params": {
+      "target": 237.0,
+      "window": 15.0
+     },
+     "train": -0.6736692910205734
+    },
+    {
+     "params": {
+      "target": 52.0,
+      "window": 300.0
+     },
+     "train": -1.1437474209309393
+    },
+    {
+     "params": {
+      "target": 116.0,
+      "window": 300.0
+     },
+     "train": -0.8540371430518662
+    },
+    {
+     "params": {
+      "target": 134.0,
+      "window": 120.0
+     },
+     "train": -0.7873010605312775
+    },
+    {
+     "params": {
+      "target": 81.0,
+      "window": 120.0
+     },
+     "train": -0.8787264675315097
+    },
+    {
+     "params": {
+      "target": 311.0,
+      "window": 300.0
+     },
+     "train": -0.6883587869153954
+    },
+    {
+     "params": {
+      "target": 71.0,
+      "window": 300.0
+     },
+     "train": -0.9975086505501233
+    },
+    {
+     "params": {
+      "target": 189.0,
+      "window": 120.0
+     },
+     "train": -0.7106018484305786
+    },
+    {
+     "params": {
+      "target": 295.0,
+      "window": 60.0
+     },
+     "train": -0.6823025972098135
+    },
+    {
+     "params": {
+      "target": 252.0,
+      "window": 120.0
+     },
+     "train": -0.6900912329295873
+    },
+    {
+     "params": {
+      "target": 261.0,
+      "window": 300.0
+     },
+     "train": -0.6879387856980589
+    },
+    {
+     "params": {
+      "target": 140.0,
+      "window": 15.0
+     },
+     "train": -0.7438590544280922
+    },
+    {
+     "params": {
+      "target": 323.0,
+      "window": 60.0
+     },
+     "train": -0.682815466458233
+    },
+    {
+     "params": {
+      "target": 68.0,
+      "window": 300.0
+     },
+     "train": -1.021024285794228
+    },
+    {
+     "params": {
+      "target": 165.0,
+      "window": 300.0
+     },
+     "train": -0.7450780697340343
+    },
+    {
+     "params": {
+      "target": 69.0,
+      "window": 60.0
+     },
+     "train": -0.9147896695790808
+    },
+    {
+     "params": {
+      "target": 135.0,
+      "window": 120.0
+     },
+     "train": -0.7843236558936226
+    },
+    {
+     "params": {
+      "target": 57.0,
+      "window": 60.0
+     },
+     "train": -0.9709141380150076
+    },
+    {
+     "params": {
+      "target": 52.0,
+      "window": 15.0
+     },
+     "train": -0.9652643917799164
+    },
+    {
+     "params": {
+      "target": 163.0,
+      "window": 120.0
+     },
+     "train": -0.7370281802278185
+    },
+    {
+     "params": {
+      "target": 217.0,
+      "window": 120.0
+     },
+     "train": -0.6866726700132934
+    },
+    {
+     "params": {
+      "target": 85.0,
+      "window": 30.0
+     },
+     "train": -0.8238594996171722
+    },
+    {
+     "params": {
+      "target": 109.0,
+      "window": 15.0
+     },
+     "train": -0.8072931345208398
+    },
+    {
+     "params": {
+      "target": 58.0,
+      "window": 15.0
+     },
+     "train": -0.9170993779962501
+    },
+    {
+     "params": {
+      "target": 366.0,
+      "window": 30.0
+     },
+     "train": -0.6974089167800681
+    },
+    {
+     "params": {
+      "target": 314.0,
+      "window": 15.0
+     },
+     "train": -0.6812936901800564
+    },
+    {
+     "params": {
+      "target": 65.0,
+      "window": 300.0
+     },
+     "train": -1.0483999800410067
+    },
+    {
+     "params": {
+      "target": 136.0,
+      "window": 15.0
+     },
+     "train": -0.7494338401941906
+    },
+    {
+     "params": {
+      "target": 95.0,
+      "window": 60.0
+     },
+     "train": -0.8593324093327231
+    },
+    {
+     "params": {
+      "target": 309.0,
+      "window": 15.0
+     },
+     "train": -0.6817644327476623
+    },
+    {
+     "params": {
+      "target": 198.0,
+      "window": 15.0
+     },
+     "train": -0.6849755117123107
+    },
+    {
+     "params": {
+      "target": 320.0,
+      "window": 60.0
+     },
+     "train": -0.6838491674498512
+    },
+    {
+     "params": {
+      "target": 246.0,
+      "window": 30.0
+     },
+     "train": -0.6874669101029274
+    },
+    {
+     "params": {
+      "target": 100.0,
+      "window": 60.0
+     },
+     "train": -0.8312959588789894
+    },
+    {
+     "params": {
+      "target": 72.0,
+      "window": 30.0
+     },
+     "train": -0.8687158062246775
+    },
+    {
+     "params": {
+      "target": 252.0,
+      "window": 300.0
+     },
+     "train": -0.6934000770846059
+    },
+    {
+     "params": {
+      "target": 376.0,
+      "window": 60.0
+     },
+     "train": -0.697964530779536
+    },
+    {
+     "params": {
+      "target": 63.0,
+      "window": 60.0
+     },
+     "train": -0.9494191592842091
+    },
+    {
+     "params": {
+      "target": 52.0,
+      "window": 15.0
+     },
+     "train": -0.9652643917799164
+    },
+    {
+     "params": {
+      "target": 143.0,
+      "window": 120.0
+     },
+     "train": -0.7671805084987459
+    },
+    {
+     "params": {
+      "target": 117.0,
+      "window": 30.0
+     },
+     "train": -0.7906771613287344
+    },
+    {
+     "params": {
+      "target": 208.0,
+      "window": 120.0
+     },
+     "train": -0.691129063070146
+    },
+    {
+     "params": {
+      "target": 95.0,
+      "window": 15.0
+     },
+     "train": -0.8289096738505745
+    },
+    {
+     "params": {
+      "target": 74.0,
+      "window": 120.0
+     },
+     "train": -0.9243611819339819
+    },
+    {
+     "params": {
+      "target": 272.0,
+      "window": 300.0
+     },
+     "train": -0.68929945342051
+    },
+    {
+     "params": {
+      "target": 247.0,
+      "window": 120.0
+     },
+     "train": -0.6941853909774204
+    },
+    {
+     "params": {
+      "target": 178.0,
+      "window": 60.0
+     },
+     "train": -0.7093225023899822
+    },
+    {
+     "params": {
+      "target": 176.0,
+      "window": 120.0
+     },
+     "train": -0.7223214422874754
+    },
+    {
+     "params": {
+      "target": 109.0,
+      "window": 300.0
+     },
+     "train": -0.8799886034986434
+    },
+    {
+     "params": {
+      "target": 156.0,
+      "window": 30.0
+     },
+     "train": -0.7248530795111838
+    },
+    {
+     "params": {
+      "target": 165.0,
+      "window": 15.0
+     },
+     "train": -0.7136624125177798
+    },
+    {
+     "params": {
+      "target": 60.0,
+      "window": 300.0
+     },
+     "train": -1.0709301039470756
+    },
+    {
+     "params": {
+      "target": 119.0,
+      "window": 30.0
+     },
+     "train": -0.7833047377013148
+    },
+    {
+     "params": {
+      "target": 271.0,
+      "window": 30.0
+     },
+     "train": -0.6824091765139827
+    },
+    {
+     "params": {
+      "target": 150.0,
+      "window": 15.0
+     },
+     "train": -0.7298836918961465
+    },
+    {
+     "params": {
+      "target": 53.0,
+      "window": 300.0
+     },
+     "train": -1.123723258810463
+    },
+    {
+     "params": {
+      "target": 75.0,
+      "window": 30.0
+     },
+     "train": -0.8549341838917978
+    },
+    {
+     "params": {
+      "target": 61.0,
+      "window": 15.0
+     },
+     "train": -0.9213443906531563
+    },
+    {
+     "params": {
+      "target": 247.0,
+      "window": 60.0
+     },
+     "train": -0.6905729299698381
+    },
+    {
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "train": -0.838692638192418
+    },
+    {
+     "params": {
+      "target": 95.0,
+      "window": 15.0
+     },
+     "train": -0.8289096738505745
+    },
+    {
+     "params": {
+      "target": 284.0,
+      "window": 15.0
+     },
+     "train": -0.6809119977565422
+    },
+    {
+     "params": {
+      "target": 370.0,
+      "window": 30.0
+     },
+     "train": -0.6974089167800681
+    }
+   ]
+  },
+  "hpa_per_service": {
+   "selected": {
+    "family": "hpa_per_service",
+    "params": {
+     "frac": 0.66,
+     "window": 60.0,
+     "mult": {
+      "api-gateway": 1.0,
+      "cart-service": 1.0,
+      "catalog-service": 1.0,
+      "fraud-service": 1.0,
+      "inventory-service": 1.0,
+      "notification-service": 1.0,
+      "order-service": 1.0,
+      "payment-service": 1.0,
+      "pricing-service": 1.0,
+      "promotion-service": 1.0,
+      "recommendation-service": 1.0,
+      "review-service": 1.0,
+      "search-service": 1.0,
+      "shipping-service": 1.0,
+      "user-service": 1.0,
+      "wishlist-service": 1.0
+     }
+    }
+   },
+   "train_score": -0.6617627166655328,
+   "val_score": -0.6044189810858164,
+   "finalists": [
+    {
+     "params": {
+      "frac": 0.81,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.55,
+       "cart-service": 1.02,
+       "catalog-service": 0.58,
+       "fraud-service": 0.84,
+       "inventory-service": 1.16,
+       "notification-service": 0.63,
+       "order-service": 0.59,
+       "payment-service": 0.92,
+       "pricing-service": 1.49,
+       "promotion-service": 1.81,
+       "recommendation-service": 1.17,
+       "review-service": 0.92,
+       "search-service": 1.68,
+       "shipping-service": 0.88,
+       "user-service": 0.83,
+       "wishlist-service": 0.64
+      }
+     },
+     "train": -0.657827791238893,
+     "val": -0.6119467337738299
+    },
+    {
+     "params": {
+      "frac": 0.56,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6591265662533501,
+     "val": -0.6069923886435474
+    },
+    {
+     "params": {
+      "frac": 0.68,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6603227802832209,
+     "val": -0.6063008253941932
+    },
+    {
+     "params": {
+      "frac": 0.54,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6605363524240111,
+     "val": -0.6067441166184104
+    },
+    {
+     "params": {
+      "frac": 0.44,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6617623249515168,
+     "val": -0.61502406416847
+    },
+    {
+     "params": {
+      "frac": 0.44,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6617623249515168,
+     "val": -0.61502406416847
+    },
+    {
+     "params": {
+      "frac": 0.66,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6617627166655328,
+     "val": -0.6044189810858164
+    },
+    {
+     "params": {
+      "frac": 0.58,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.8,
+       "cart-service": 0.81,
+       "catalog-service": 0.9,
+       "fraud-service": 0.96,
+       "inventory-service": 0.61,
+       "notification-service": 1.31,
+       "order-service": 1.07,
+       "payment-service": 0.72,
+       "pricing-service": 1.26,
+       "promotion-service": 1.76,
+       "recommendation-service": 1.28,
+       "review-service": 1.35,
+       "search-service": 0.95,
+       "shipping-service": 1.19,
+       "user-service": 0.91,
+       "wishlist-service": 1.44
+      }
+     },
+     "train": -0.6620399614091589,
+     "val": -0.6073525368442989
+    }
+   ],
+   "all_first_round": [
+    {
+     "params": {
+      "frac": 0.73,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.76,
+       "cart-service": 1.19,
+       "catalog-service": 1.46,
+       "fraud-service": 1.37,
+       "inventory-service": 0.6,
+       "notification-service": 1.0,
+       "order-service": 1.31,
+       "payment-service": 0.59,
+       "pricing-service": 1.63,
+       "promotion-service": 0.68,
+       "recommendation-service": 0.56,
+       "review-service": 1.3,
+       "search-service": 0.63,
+       "shipping-service": 1.37,
+       "user-service": 0.85,
+       "wishlist-service": 1.17
+      }
+     },
+     "train": -0.7154015641270023
+    },
+    {
+     "params": {
+      "frac": 0.19,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.05,
+       "cart-service": 0.76,
+       "catalog-service": 1.2,
+       "fraud-service": 0.96,
+       "inventory-service": 1.08,
+       "notification-service": 1.01,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 0.97,
+       "promotion-service": 1.28,
+       "recommendation-service": 0.78,
+       "review-service": 0.84,
+       "search-service": 1.25,
+       "shipping-service": 1.08,
+       "user-service": 0.88,
+       "wishlist-service": 0.78
+      }
+     },
+     "train": -0.8206445111469947
+    },
+    {
+     "params": {
+      "frac": 0.41,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.92,
+       "cart-service": 0.99,
+       "catalog-service": 0.92,
+       "fraud-service": 0.91,
+       "inventory-service": 1.1,
+       "notification-service": 0.8,
+       "order-service": 1.29,
+       "payment-service": 0.76,
+       "pricing-service": 0.84,
+       "promotion-service": 0.84,
+       "recommendation-service": 1.3,
+       "review-service": 0.77,
+       "search-service": 1.31,
+       "shipping-service": 0.77,
+       "user-service": 0.79,
+       "wishlist-service": 0.89
+      }
+     },
+     "train": -0.6942093722537278
+    },
+    {
+     "params": {
+      "frac": 0.73,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.04,
+       "cart-service": 1.07,
+       "catalog-service": 1.1,
+       "fraud-service": 1.27,
+       "inventory-service": 0.71,
+       "notification-service": 1.57,
+       "order-service": 1.41,
+       "payment-service": 0.93,
+       "pricing-service": 0.84,
+       "promotion-service": 1.51,
+       "recommendation-service": 1.26,
+       "review-service": 1.78,
+       "search-service": 0.66,
+       "shipping-service": 1.35,
+       "user-service": 1.55,
+       "wishlist-service": 1.32
+      }
+     },
+     "train": -0.7152631877259717
+    },
+    {
+     "params": {
+      "frac": 0.3,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.743442637290852
+    },
+    {
+     "params": {
+      "frac": 0.17,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.05,
+       "cart-service": 1.01,
+       "catalog-service": 0.9,
+       "fraud-service": 0.92,
+       "inventory-service": 1.05,
+       "notification-service": 0.91,
+       "order-service": 1.25,
+       "payment-service": 0.98,
+       "pricing-service": 1.13,
+       "promotion-service": 0.94,
+       "recommendation-service": 1.02,
+       "review-service": 1.21,
+       "search-service": 0.94,
+       "shipping-service": 1.21,
+       "user-service": 1.13,
+       "wishlist-service": 1.08
+      }
+     },
+     "train": -0.9032302040356995
+    },
+    {
+     "params": {
+      "frac": 0.45,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.17,
+       "cart-service": 0.9,
+       "catalog-service": 1.07,
+       "fraud-service": 1.2,
+       "inventory-service": 0.89,
+       "notification-service": 1.2,
+       "order-service": 1.14,
+       "payment-service": 1.3,
+       "pricing-service": 1.13,
+       "promotion-service": 1.32,
+       "recommendation-service": 1.29,
+       "review-service": 1.31,
+       "search-service": 1.18,
+       "shipping-service": 1.33,
+       "user-service": 0.96,
+       "wishlist-service": 1.08
+      }
+     },
+     "train": -0.69001285333148
+    },
+    {
+     "params": {
+      "frac": 0.27,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 0.88,
+       "cart-service": 0.94,
+       "catalog-service": 1.53,
+       "fraud-service": 0.69,
+       "inventory-service": 1.22,
+       "notification-service": 0.85,
+       "order-service": 1.47,
+       "payment-service": 1.24,
+       "pricing-service": 1.75,
+       "promotion-service": 0.6,
+       "recommendation-service": 1.28,
+       "review-service": 0.9,
+       "search-service": 1.74,
+       "shipping-service": 0.72,
+       "user-service": 1.39,
+       "wishlist-service": 0.65
+      }
+     },
+     "train": -0.7399468124479235
+    },
+    {
+     "params": {
+      "frac": 0.84,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.22,
+       "cart-service": 0.92,
+       "catalog-service": 1.06,
+       "fraud-service": 1.03,
+       "inventory-service": 1.3,
+       "notification-service": 1.19,
+       "order-service": 0.83,
+       "payment-service": 0.86,
+       "pricing-service": 1.18,
+       "promotion-service": 0.81,
+       "recommendation-service": 1.08,
+       "review-service": 1.3,
+       "search-service": 0.9,
+       "shipping-service": 1.21,
+       "user-service": 0.79,
+       "wishlist-service": 1.18
+      }
+     },
+     "train": -0.6978991756850593
+    },
+    {
+     "params": {
+      "frac": 0.53,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6837711652422035
+    },
+    {
+     "params": {
+      "frac": 0.82,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.01,
+       "cart-service": 0.76,
+       "catalog-service": 1.13,
+       "fraud-service": 1.23,
+       "inventory-service": 0.79,
+       "notification-service": 1.15,
+       "order-service": 1.16,
+       "payment-service": 0.98,
+       "pricing-service": 0.75,
+       "promotion-service": 1.18,
+       "recommendation-service": 0.75,
+       "review-service": 0.97,
+       "search-service": 1.28,
+       "shipping-service": 0.8,
+       "user-service": 1.3,
+       "wishlist-service": 1.18
+      }
+     },
+     "train": -0.7208961887697338
+    },
+    {
+     "params": {
+      "frac": 0.26,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.76201004441011
+    },
+    {
+     "params": {
+      "frac": 0.7,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6909655374091658
+    },
+    {
+     "params": {
+      "frac": 0.18,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.9408016223762085
+    },
+    {
+     "params": {
+      "frac": 0.33,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.1,
+       "cart-service": 0.88,
+       "catalog-service": 1.27,
+       "fraud-service": 1.18,
+       "inventory-service": 1.1,
+       "notification-service": 1.15,
+       "order-service": 1.04,
+       "payment-service": 0.82,
+       "pricing-service": 1.0,
+       "promotion-service": 0.79,
+       "recommendation-service": 0.88,
+       "review-service": 0.99,
+       "search-service": 1.31,
+       "shipping-service": 1.07,
+       "user-service": 0.79,
+       "wishlist-service": 0.89
+      }
+     },
+     "train": -0.7166130106287696
+    },
+    {
+     "params": {
+      "frac": 0.46,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 0.8,
+       "cart-service": 1.07,
+       "catalog-service": 0.85,
+       "fraud-service": 0.64,
+       "inventory-service": 0.93,
+       "notification-service": 1.03,
+       "order-service": 1.13,
+       "payment-service": 0.55,
+       "pricing-service": 1.49,
+       "promotion-service": 1.75,
+       "recommendation-service": 1.78,
+       "review-service": 0.71,
+       "search-service": 1.27,
+       "shipping-service": 1.24,
+       "user-service": 1.38,
+       "wishlist-service": 0.81
+      }
+     },
+     "train": -0.6918000361421406
+    },
+    {
+     "params": {
+      "frac": 0.37,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.76,
+       "cart-service": 1.18,
+       "catalog-service": 0.96,
+       "fraud-service": 1.08,
+       "inventory-service": 1.57,
+       "notification-service": 0.85,
+       "order-service": 1.04,
+       "payment-service": 1.31,
+       "pricing-service": 0.88,
+       "promotion-service": 0.93,
+       "recommendation-service": 1.6,
+       "review-service": 0.59,
+       "search-service": 1.68,
+       "shipping-service": 1.18,
+       "user-service": 0.64,
+       "wishlist-service": 0.61
+      }
+     },
+     "train": -0.7029234704714536
+    },
+    {
+     "params": {
+      "frac": 0.69,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6926677572134158
+    },
+    {
+     "params": {
+      "frac": 0.32,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.46,
+       "cart-service": 0.9,
+       "catalog-service": 1.18,
+       "fraud-service": 1.36,
+       "inventory-service": 1.04,
+       "notification-service": 1.81,
+       "order-service": 0.67,
+       "payment-service": 1.02,
+       "pricing-service": 0.57,
+       "promotion-service": 0.65,
+       "recommendation-service": 1.27,
+       "review-service": 1.71,
+       "search-service": 0.73,
+       "shipping-service": 0.9,
+       "user-service": 0.8,
+       "wishlist-service": 1.66
+      }
+     },
+     "train": -0.724866392829361
+    },
+    {
+     "params": {
+      "frac": 0.35,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.62,
+       "cart-service": 1.66,
+       "catalog-service": 1.45,
+       "fraud-service": 1.81,
+       "inventory-service": 1.09,
+       "notification-service": 1.15,
+       "order-service": 0.6,
+       "payment-service": 0.82,
+       "pricing-service": 0.67,
+       "promotion-service": 0.75,
+       "recommendation-service": 0.59,
+       "review-service": 1.44,
+       "search-service": 0.7,
+       "shipping-service": 0.68,
+       "user-service": 1.06,
+       "wishlist-service": 0.95
+      }
+     },
+     "train": -0.7131216569082972
+    },
+    {
+     "params": {
+      "frac": 0.53,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6850511900260035
+    },
+    {
+     "params": {
+      "frac": 0.45,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.28,
+       "cart-service": 0.94,
+       "catalog-service": 0.97,
+       "fraud-service": 1.11,
+       "inventory-service": 1.13,
+       "notification-service": 1.13,
+       "order-service": 1.18,
+       "payment-service": 1.01,
+       "pricing-service": 0.99,
+       "promotion-service": 1.29,
+       "recommendation-service": 1.1,
+       "review-service": 1.15,
+       "search-service": 1.12,
+       "shipping-service": 0.77,
+       "user-service": 0.98,
+       "wishlist-service": 0.77
+      }
+     },
+     "train": -0.6887860138138788
+    },
+    {
+     "params": {
+      "frac": 0.23,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.96,
+       "cart-service": 1.0,
+       "catalog-service": 1.23,
+       "fraud-service": 0.98,
+       "inventory-service": 1.12,
+       "notification-service": 1.14,
+       "order-service": 1.17,
+       "payment-service": 0.77,
+       "pricing-service": 1.27,
+       "promotion-service": 1.05,
+       "recommendation-service": 1.13,
+       "review-service": 0.77,
+       "search-service": 1.16,
+       "shipping-service": 0.82,
+       "user-service": 0.86,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.8432938644606915
+    },
+    {
+     "params": {
+      "frac": 0.64,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 0.64,
+       "cart-service": 0.55,
+       "catalog-service": 0.63,
+       "fraud-service": 1.33,
+       "inventory-service": 0.63,
+       "notification-service": 0.87,
+       "order-service": 0.8,
+       "payment-service": 1.53,
+       "pricing-service": 0.91,
+       "promotion-service": 1.56,
+       "recommendation-service": 1.62,
+       "review-service": 0.67,
+       "search-service": 1.46,
+       "shipping-service": 1.74,
+       "user-service": 1.43,
+       "wishlist-service": 0.96
+      }
+     },
+     "train": -0.7066749563182523
+    },
+    {
+     "params": {
+      "frac": 0.75,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.69,
+       "cart-service": 0.6,
+       "catalog-service": 0.93,
+       "fraud-service": 1.81,
+       "inventory-service": 0.8,
+       "notification-service": 0.93,
+       "order-service": 1.3,
+       "payment-service": 0.64,
+       "pricing-service": 0.73,
+       "promotion-service": 1.3,
+       "recommendation-service": 1.81,
+       "review-service": 0.66,
+       "search-service": 0.93,
+       "shipping-service": 0.56,
+       "user-service": 1.54,
+       "wishlist-service": 0.76
+      }
+     },
+     "train": -0.717467757975542
+    },
+    {
+     "params": {
+      "frac": 0.36,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.7299793932943648
+    },
+    {
+     "params": {
+      "frac": 0.84,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.696498955043996
+    },
+    {
+     "params": {
+      "frac": 0.66,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6822881425683652
+    },
+    {
+     "params": {
+      "frac": 0.5,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6900912329295873
+    },
+    {
+     "params": {
+      "frac": 0.58,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.8,
+       "cart-service": 0.81,
+       "catalog-service": 0.9,
+       "fraud-service": 0.96,
+       "inventory-service": 0.61,
+       "notification-service": 1.31,
+       "order-service": 1.07,
+       "payment-service": 0.72,
+       "pricing-service": 1.26,
+       "promotion-service": 1.76,
+       "recommendation-service": 1.28,
+       "review-service": 1.35,
+       "search-service": 0.95,
+       "shipping-service": 1.19,
+       "user-service": 0.91,
+       "wishlist-service": 1.44
+      }
+     },
+     "train": -0.6833604241058723
+    },
+    {
+     "params": {
+      "frac": 0.73,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 0.94,
+       "cart-service": 0.91,
+       "catalog-service": 1.33,
+       "fraud-service": 1.27,
+       "inventory-service": 0.85,
+       "notification-service": 1.02,
+       "order-service": 1.25,
+       "payment-service": 1.11,
+       "pricing-service": 1.03,
+       "promotion-service": 1.07,
+       "recommendation-service": 0.92,
+       "review-service": 0.82,
+       "search-service": 0.83,
+       "shipping-service": 1.01,
+       "user-service": 0.75,
+       "wishlist-service": 0.84
+      }
+     },
+     "train": -0.7180397592107038
+    },
+    {
+     "params": {
+      "frac": 0.56,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6810334921045108
+    },
+    {
+     "params": {
+      "frac": 0.6,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.689210307514695
+    },
+    {
+     "params": {
+      "frac": 0.64,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.06,
+       "cart-service": 1.04,
+       "catalog-service": 0.95,
+       "fraud-service": 0.87,
+       "inventory-service": 0.78,
+       "notification-service": 0.91,
+       "order-service": 0.84,
+       "payment-service": 0.84,
+       "pricing-service": 1.14,
+       "promotion-service": 0.87,
+       "recommendation-service": 1.08,
+       "review-service": 0.99,
+       "search-service": 0.87,
+       "shipping-service": 0.79,
+       "user-service": 1.03,
+       "wishlist-service": 1.21
+      }
+     },
+     "train": -0.6907997137301817
+    },
+    {
+     "params": {
+      "frac": 0.71,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.78,
+       "cart-service": 1.24,
+       "catalog-service": 0.77,
+       "fraud-service": 1.13,
+       "inventory-service": 0.9,
+       "notification-service": 0.83,
+       "order-service": 1.25,
+       "payment-service": 0.84,
+       "pricing-service": 1.1,
+       "promotion-service": 1.07,
+       "recommendation-service": 1.28,
+       "review-service": 1.2,
+       "search-service": 1.21,
+       "shipping-service": 1.01,
+       "user-service": 1.25,
+       "wishlist-service": 0.85
+      }
+     },
+     "train": -0.6853217971419433
+    },
+    {
+     "params": {
+      "frac": 0.68,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6808018636019443
+    },
+    {
+     "params": {
+      "frac": 0.34,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.7206945737674385
+    },
+    {
+     "params": {
+      "frac": 0.72,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.81,
+       "cart-service": 1.47,
+       "catalog-service": 0.77,
+       "fraud-service": 1.37,
+       "inventory-service": 1.55,
+       "notification-service": 1.51,
+       "order-service": 1.75,
+       "payment-service": 1.01,
+       "pricing-service": 1.55,
+       "promotion-service": 1.36,
+       "recommendation-service": 0.62,
+       "review-service": 1.35,
+       "search-service": 1.32,
+       "shipping-service": 0.58,
+       "user-service": 1.04,
+       "wishlist-service": 0.78
+      }
+     },
+     "train": -0.7152631877259717
+    },
+    {
+     "params": {
+      "frac": 0.16,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.8531417296536047
+    },
+    {
+     "params": {
+      "frac": 0.3,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.02,
+       "cart-service": 1.14,
+       "catalog-service": 1.15,
+       "fraud-service": 1.13,
+       "inventory-service": 0.88,
+       "notification-service": 0.83,
+       "order-service": 1.26,
+       "payment-service": 1.14,
+       "pricing-service": 0.89,
+       "promotion-service": 1.31,
+       "recommendation-service": 0.85,
+       "review-service": 0.85,
+       "search-service": 0.99,
+       "shipping-service": 1.3,
+       "user-service": 1.18,
+       "wishlist-service": 0.82
+      }
+     },
+     "train": -0.7257737427078536
+    },
+    {
+     "params": {
+      "frac": 0.46,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.68,
+       "cart-service": 0.87,
+       "catalog-service": 0.82,
+       "fraud-service": 0.85,
+       "inventory-service": 1.81,
+       "notification-service": 0.81,
+       "order-service": 1.22,
+       "payment-service": 0.71,
+       "pricing-service": 1.41,
+       "promotion-service": 0.86,
+       "recommendation-service": 1.09,
+       "review-service": 1.57,
+       "search-service": 1.15,
+       "shipping-service": 0.73,
+       "user-service": 1.49,
+       "wishlist-service": 0.78
+      }
+     },
+     "train": -0.6919022354973134
+    },
+    {
+     "params": {
+      "frac": 0.21,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.18,
+       "cart-service": 0.94,
+       "catalog-service": 0.74,
+       "fraud-service": 0.67,
+       "inventory-service": 1.17,
+       "notification-service": 0.71,
+       "order-service": 1.63,
+       "payment-service": 0.55,
+       "pricing-service": 0.71,
+       "promotion-service": 1.27,
+       "recommendation-service": 0.85,
+       "review-service": 1.48,
+       "search-service": 1.09,
+       "shipping-service": 0.78,
+       "user-service": 0.67,
+       "wishlist-service": 0.58
+      }
+     },
+     "train": -0.827112687211781
+    },
+    {
+     "params": {
+      "frac": 0.34,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.93,
+       "cart-service": 0.84,
+       "catalog-service": 1.19,
+       "fraud-service": 1.15,
+       "inventory-service": 0.8,
+       "notification-service": 1.08,
+       "order-service": 1.22,
+       "payment-service": 0.8,
+       "pricing-service": 0.87,
+       "promotion-service": 0.77,
+       "recommendation-service": 1.1,
+       "review-service": 1.0,
+       "search-service": 1.19,
+       "shipping-service": 1.34,
+       "user-service": 0.96,
+       "wishlist-service": 1.32
+      }
+     },
+     "train": -0.7334066229079251
+    },
+    {
+     "params": {
+      "frac": 0.54,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6813729209095687
+    },
+    {
+     "params": {
+      "frac": 0.81,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.55,
+       "cart-service": 1.02,
+       "catalog-service": 0.58,
+       "fraud-service": 0.84,
+       "inventory-service": 1.16,
+       "notification-service": 0.63,
+       "order-service": 0.59,
+       "payment-service": 0.92,
+       "pricing-service": 1.49,
+       "promotion-service": 1.81,
+       "recommendation-service": 1.17,
+       "review-service": 0.92,
+       "search-service": 1.68,
+       "shipping-service": 0.88,
+       "user-service": 0.83,
+       "wishlist-service": 0.64
+      }
+     },
+     "train": -0.6771880618642682
+    },
+    {
+     "params": {
+      "frac": 0.36,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.82,
+       "cart-service": 0.93,
+       "catalog-service": 1.22,
+       "fraud-service": 0.79,
+       "inventory-service": 1.05,
+       "notification-service": 0.8,
+       "order-service": 1.19,
+       "payment-service": 1.03,
+       "pricing-service": 1.07,
+       "promotion-service": 1.07,
+       "recommendation-service": 1.28,
+       "review-service": 1.33,
+       "search-service": 1.16,
+       "shipping-service": 0.94,
+       "user-service": 1.09,
+       "wishlist-service": 0.86
+      }
+     },
+     "train": -0.7210150167248432
+    },
+    {
+     "params": {
+      "frac": 0.8,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6967900080391054
+    },
+    {
+     "params": {
+      "frac": 0.21,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 0.98,
+       "cart-service": 1.29,
+       "catalog-service": 0.83,
+       "fraud-service": 0.97,
+       "inventory-service": 0.85,
+       "notification-service": 1.28,
+       "order-service": 0.89,
+       "payment-service": 0.94,
+       "pricing-service": 0.75,
+       "promotion-service": 1.1,
+       "recommendation-service": 1.33,
+       "review-service": 1.14,
+       "search-service": 0.8,
+       "shipping-service": 0.77,
+       "user-service": 1.05,
+       "wishlist-service": 0.99
+      }
+     },
+     "train": -0.8115170841872041
+    },
+    {
+     "params": {
+      "frac": 0.32,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.7,
+       "cart-service": 1.55,
+       "catalog-service": 0.64,
+       "fraud-service": 0.75,
+       "inventory-service": 1.26,
+       "notification-service": 1.58,
+       "order-service": 1.5,
+       "payment-service": 0.81,
+       "pricing-service": 1.34,
+       "promotion-service": 0.7,
+       "recommendation-service": 0.79,
+       "review-service": 0.65,
+       "search-service": 1.55,
+       "shipping-service": 1.41,
+       "user-service": 1.18,
+       "wishlist-service": 0.92
+      }
+     },
+     "train": -0.7378107033591497
+    },
+    {
+     "params": {
+      "frac": 0.47,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 0.91,
+       "cart-service": 0.89,
+       "catalog-service": 1.02,
+       "fraud-service": 0.86,
+       "inventory-service": 1.32,
+       "notification-service": 0.8,
+       "order-service": 0.99,
+       "payment-service": 0.76,
+       "pricing-service": 0.76,
+       "promotion-service": 0.84,
+       "recommendation-service": 0.77,
+       "review-service": 0.84,
+       "search-service": 0.96,
+       "shipping-service": 0.94,
+       "user-service": 0.77,
+       "wishlist-service": 1.17
+      }
+     },
+     "train": -0.6856295050912157
+    },
+    {
+     "params": {
+      "frac": 0.27,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 0.86,
+       "cart-service": 0.87,
+       "catalog-service": 0.99,
+       "fraud-service": 1.0,
+       "inventory-service": 0.75,
+       "notification-service": 0.79,
+       "order-service": 1.19,
+       "payment-service": 1.32,
+       "pricing-service": 1.14,
+       "promotion-service": 1.11,
+       "recommendation-service": 0.9,
+       "review-service": 0.76,
+       "search-service": 0.81,
+       "shipping-service": 0.91,
+       "user-service": 1.21,
+       "wishlist-service": 0.94
+      }
+     },
+     "train": -0.7615505299333004
+    },
+    {
+     "params": {
+      "frac": 0.79,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6978991756850593
+    },
+    {
+     "params": {
+      "frac": 0.17,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.38,
+       "cart-service": 1.08,
+       "catalog-service": 0.86,
+       "fraud-service": 0.96,
+       "inventory-service": 1.49,
+       "notification-service": 0.73,
+       "order-service": 0.63,
+       "payment-service": 1.03,
+       "pricing-service": 1.19,
+       "promotion-service": 1.42,
+       "recommendation-service": 1.27,
+       "review-service": 1.24,
+       "search-service": 1.35,
+       "shipping-service": 0.58,
+       "user-service": 0.74,
+       "wishlist-service": 1.26
+      }
+     },
+     "train": -0.7554536819260699
+    },
+    {
+     "params": {
+      "frac": 0.36,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6981968591777653
+    },
+    {
+     "params": {
+      "frac": 0.63,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 0.56,
+       "cart-service": 0.88,
+       "catalog-service": 0.73,
+       "fraud-service": 0.84,
+       "inventory-service": 0.85,
+       "notification-service": 1.14,
+       "order-service": 1.58,
+       "payment-service": 1.19,
+       "pricing-service": 0.59,
+       "promotion-service": 0.96,
+       "recommendation-service": 1.47,
+       "review-service": 1.73,
+       "search-service": 0.85,
+       "shipping-service": 0.55,
+       "user-service": 0.96,
+       "wishlist-service": 1.35
+      }
+     },
+     "train": -0.7077927495521269
+    },
+    {
+     "params": {
+      "frac": 0.39,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.69,
+       "cart-service": 1.54,
+       "catalog-service": 0.73,
+       "fraud-service": 1.08,
+       "inventory-service": 0.91,
+       "notification-service": 1.52,
+       "order-service": 0.75,
+       "payment-service": 1.0,
+       "pricing-service": 1.53,
+       "promotion-service": 1.53,
+       "recommendation-service": 0.63,
+       "review-service": 1.33,
+       "search-service": 1.2,
+       "shipping-service": 1.12,
+       "user-service": 0.71,
+       "wishlist-service": 0.96
+      }
+     },
+     "train": -0.7087926678496917
+    },
+    {
+     "params": {
+      "frac": 0.82,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.85,
+       "cart-service": 0.61,
+       "catalog-service": 1.05,
+       "fraud-service": 1.13,
+       "inventory-service": 1.36,
+       "notification-service": 0.56,
+       "order-service": 1.69,
+       "payment-service": 0.7,
+       "pricing-service": 0.97,
+       "promotion-service": 0.86,
+       "recommendation-service": 0.68,
+       "review-service": 0.58,
+       "search-service": 0.83,
+       "shipping-service": 1.19,
+       "user-service": 1.13,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.7208961887697338
+    },
+    {
+     "params": {
+      "frac": 0.81,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 1.27,
+       "cart-service": 1.1,
+       "catalog-service": 1.29,
+       "fraud-service": 1.18,
+       "inventory-service": 0.86,
+       "notification-service": 0.82,
+       "order-service": 0.93,
+       "payment-service": 1.15,
+       "pricing-service": 0.94,
+       "promotion-service": 1.18,
+       "recommendation-service": 1.33,
+       "review-service": 0.92,
+       "search-service": 0.94,
+       "shipping-service": 0.8,
+       "user-service": 0.92,
+       "wishlist-service": 1.06
+      }
+     },
+     "train": -0.6978991756850593
+    },
+    {
+     "params": {
+      "frac": 0.82,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.7,
+       "cart-service": 0.77,
+       "catalog-service": 0.78,
+       "fraud-service": 1.18,
+       "inventory-service": 1.64,
+       "notification-service": 0.71,
+       "order-service": 0.92,
+       "payment-service": 1.39,
+       "pricing-service": 1.15,
+       "promotion-service": 0.56,
+       "recommendation-service": 0.84,
+       "review-service": 1.79,
+       "search-service": 1.09,
+       "shipping-service": 1.68,
+       "user-service": 1.09,
+       "wishlist-service": 0.67
+      }
+     },
+     "train": -0.70585914559852
+    },
+    {
+     "params": {
+      "frac": 0.5,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6850164994607361
+    },
+    {
+     "params": {
+      "frac": 0.83,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6992716054710245
+    },
+    {
+     "params": {
+      "frac": 0.77,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6998905142119871
+    },
+    {
+     "params": {
+      "frac": 0.44,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6761626059869087
+    },
+    {
+     "params": {
+      "frac": 0.39,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 0.94,
+       "cart-service": 0.95,
+       "catalog-service": 1.02,
+       "fraud-service": 0.85,
+       "inventory-service": 1.14,
+       "notification-service": 1.01,
+       "order-service": 0.96,
+       "payment-service": 1.28,
+       "pricing-service": 1.19,
+       "promotion-service": 1.25,
+       "recommendation-service": 1.28,
+       "review-service": 1.1,
+       "search-service": 1.13,
+       "shipping-service": 1.12,
+       "user-service": 1.1,
+       "wishlist-service": 0.78
+      }
+     },
+     "train": -0.6970093744847712
+    },
+    {
+     "params": {
+      "frac": 0.37,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.66,
+       "cart-service": 1.25,
+       "catalog-service": 0.94,
+       "fraud-service": 1.03,
+       "inventory-service": 1.13,
+       "notification-service": 0.74,
+       "order-service": 0.95,
+       "payment-service": 1.08,
+       "pricing-service": 1.26,
+       "promotion-service": 1.14,
+       "recommendation-service": 0.8,
+       "review-service": 0.95,
+       "search-service": 1.81,
+       "shipping-service": 1.54,
+       "user-service": 0.71,
+       "wishlist-service": 1.01
+      }
+     },
+     "train": -0.69597934427662
+    },
+    {
+     "params": {
+      "frac": 0.32,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.7195233590371742
+    },
+    {
+     "params": {
+      "frac": 0.44,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6761626059869087
+    },
+    {
+     "params": {
+      "frac": 0.32,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.7195233590371742
+    },
+    {
+     "params": {
+      "frac": 0.67,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.98,
+       "cart-service": 1.1,
+       "catalog-service": 0.75,
+       "fraud-service": 1.29,
+       "inventory-service": 0.89,
+       "notification-service": 1.13,
+       "order-service": 1.15,
+       "payment-service": 1.13,
+       "pricing-service": 0.99,
+       "promotion-service": 0.76,
+       "recommendation-service": 1.04,
+       "review-service": 0.75,
+       "search-service": 1.26,
+       "shipping-service": 0.82,
+       "user-service": 1.29,
+       "wishlist-service": 1.32
+      }
+     },
+     "train": -0.6898467093895121
+    },
+    {
+     "params": {
+      "frac": 0.71,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6871301113519998
+    },
+    {
+     "params": {
+      "frac": 0.58,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.61,
+       "cart-service": 0.98,
+       "catalog-service": 1.28,
+       "fraud-service": 1.25,
+       "inventory-service": 1.66,
+       "notification-service": 0.55,
+       "order-service": 1.22,
+       "payment-service": 0.7,
+       "pricing-service": 1.12,
+       "promotion-service": 0.72,
+       "recommendation-service": 0.78,
+       "review-service": 1.44,
+       "search-service": 1.3,
+       "shipping-service": 0.56,
+       "user-service": 1.35,
+       "wishlist-service": 1.62
+      }
+     },
+     "train": -0.6979560970365659
+    },
+    {
+     "params": {
+      "frac": 0.79,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.79,
+       "cart-service": 1.16,
+       "catalog-service": 0.79,
+       "fraud-service": 1.15,
+       "inventory-service": 1.29,
+       "notification-service": 0.63,
+       "order-service": 1.77,
+       "payment-service": 0.86,
+       "pricing-service": 1.71,
+       "promotion-service": 0.58,
+       "recommendation-service": 0.8,
+       "review-service": 0.98,
+       "search-service": 1.29,
+       "shipping-service": 1.2,
+       "user-service": 1.17,
+       "wishlist-service": 0.58
+      }
+     },
+     "train": -0.7141003148634146
+    },
+    {
+     "params": {
+      "frac": 0.39,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 0.64,
+       "cart-service": 0.71,
+       "catalog-service": 1.12,
+       "fraud-service": 1.79,
+       "inventory-service": 0.81,
+       "notification-service": 0.99,
+       "order-service": 0.68,
+       "payment-service": 1.69,
+       "pricing-service": 0.76,
+       "promotion-service": 1.23,
+       "recommendation-service": 1.12,
+       "review-service": 1.04,
+       "search-service": 0.59,
+       "shipping-service": 0.83,
+       "user-service": 0.79,
+       "wishlist-service": 1.18
+      }
+     },
+     "train": -0.7380575535829639
+    },
+    {
+     "params": {
+      "frac": 0.57,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 1.2,
+       "cart-service": 0.88,
+       "catalog-service": 0.87,
+       "fraud-service": 0.75,
+       "inventory-service": 0.98,
+       "notification-service": 1.21,
+       "order-service": 1.26,
+       "payment-service": 0.99,
+       "pricing-service": 0.88,
+       "promotion-service": 1.06,
+       "recommendation-service": 0.74,
+       "review-service": 1.03,
+       "search-service": 1.02,
+       "shipping-service": 0.9,
+       "user-service": 0.78,
+       "wishlist-service": 1.03
+      }
+     },
+     "train": -0.6929440152665638
+    },
+    {
+     "params": {
+      "frac": 0.68,
+      "window": 120.0,
+      "mult": {
+       "api-gateway": 0.99,
+       "cart-service": 0.8,
+       "catalog-service": 1.0,
+       "fraud-service": 0.79,
+       "inventory-service": 0.75,
+       "notification-service": 1.15,
+       "order-service": 0.9,
+       "payment-service": 1.03,
+       "pricing-service": 0.75,
+       "promotion-service": 0.95,
+       "recommendation-service": 0.79,
+       "review-service": 0.87,
+       "search-service": 1.28,
+       "shipping-service": 1.32,
+       "user-service": 1.22,
+       "wishlist-service": 1.17
+      }
+     },
+     "train": -0.6863358562324514
+    },
+    {
+     "params": {
+      "frac": 0.73,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 0.81,
+       "cart-service": 0.79,
+       "catalog-service": 0.79,
+       "fraud-service": 0.8,
+       "inventory-service": 1.16,
+       "notification-service": 1.02,
+       "order-service": 0.79,
+       "payment-service": 0.84,
+       "pricing-service": 0.86,
+       "promotion-service": 0.75,
+       "recommendation-service": 0.93,
+       "review-service": 1.17,
+       "search-service": 0.95,
+       "shipping-service": 0.97,
+       "user-service": 0.82,
+       "wishlist-service": 0.94
+      }
+     },
+     "train": -0.6976669135381574
+    },
+    {
+     "params": {
+      "frac": 0.51,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.0,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.0,
+       "order-service": 1.0,
+       "payment-service": 1.0,
+       "pricing-service": 1.0,
+       "promotion-service": 1.0,
+       "recommendation-service": 1.0,
+       "review-service": 1.0,
+       "search-service": 1.0,
+       "shipping-service": 1.0,
+       "user-service": 1.0,
+       "wishlist-service": 1.0
+      }
+     },
+     "train": -0.6846901924593957
+    },
+    {
+     "params": {
+      "frac": 0.43,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.87,
+       "cart-service": 1.07,
+       "catalog-service": 0.8,
+       "fraud-service": 1.03,
+       "inventory-service": 0.95,
+       "notification-service": 1.05,
+       "order-service": 1.29,
+       "payment-service": 0.76,
+       "pricing-service": 1.19,
+       "promotion-service": 0.8,
+       "recommendation-service": 0.99,
+       "review-service": 0.93,
+       "search-service": 0.89,
+       "shipping-service": 1.06,
+       "user-service": 1.11,
+       "wishlist-service": 1.12
+      }
+     },
+     "train": -0.6917966251284119
+    },
+    {
+     "params": {
+      "frac": 0.4,
+      "window": 300.0,
+      "mult": {
+       "api-gateway": 1.35,
+       "cart-service": 0.79,
+       "catalog-service": 1.12,
+       "fraud-service": 0.9,
+       "inventory-service": 0.8,
+       "notification-service": 1.19,
+       "order-service": 1.29,
+       "payment-service": 0.75,
+       "pricing-service": 1.27,
+       "promotion-service": 1.1,
+       "recommendation-service": 0.91,
+       "review-service": 0.75,
+       "search-service": 0.9,
+       "shipping-service": 0.99,
+       "user-service": 0.97,
+       "wishlist-service": 1.19
+      }
+     },
+     "train": -0.7259992753584338
+    },
+    {
+     "params": {
+      "frac": 0.32,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 0.82,
+       "cart-service": 1.67,
+       "catalog-service": 1.1,
+       "fraud-service": 0.64,
+       "inventory-service": 0.83,
+       "notification-service": 0.98,
+       "order-service": 0.7,
+       "payment-service": 0.99,
+       "pricing-service": 0.75,
+       "promotion-service": 0.62,
+       "recommendation-service": 0.75,
+       "review-service": 0.81,
+       "search-service": 1.01,
+       "shipping-service": 0.82,
+       "user-service": 1.54,
+       "wishlist-service": 0.8
+      }
+     },
+     "train": -0.7141505585543689
+    }
+   ]
+  },
+  "hpa_custom": {
+   "selected": {
+    "family": "hpa_custom",
+    "params": {
+     "target": 244.0,
+     "window": 15.0,
+     "inflight": 30.5
+    }
+   },
+   "train_score": -0.5719377014913135,
+   "val_score": -0.5718230488183468,
+   "finalists": [
+    {
+     "params": {
+      "target": 317.0,
+      "window": 15.0,
+      "inflight": 25.0
+     },
+     "train": -0.5664487447061783,
+     "val": -0.5811178124926016
+    },
+    {
+     "params": {
+      "target": 263.0,
+      "window": 15.0,
+      "inflight": 26.0
+     },
+     "train": -0.5685719401023865,
+     "val": -0.5798137908492748
+    },
+    {
+     "params": {
+      "target": 244.0,
+      "window": 15.0,
+      "inflight": 30.5
+     },
+     "train": -0.5719377014913135,
+     "val": -0.5718230488183468
+    },
+    {
+     "params": {
+      "target": 216.0,
+      "window": 60.0,
+      "inflight": 33.2
+     },
+     "train": -0.5756853144486671,
+     "val": -0.5940776336941104
+    },
+    {
+     "params": {
+      "target": 394.0,
+      "window": 300.0,
+      "inflight": 32.6
+     },
+     "train": -0.5872432894655484,
+     "val": -0.6116039259572068
+    },
+    {
+     "params": {
+      "target": 239.0,
+      "window": 300.0,
+      "inflight": 33.9
+     },
+     "train": -0.5973838928691558,
+     "val": -0.6046208222035553
+    },
+    {
+     "params": {
+      "target": 246.0,
+      "window": 300.0,
+      "inflight": 34.1
+     },
+     "train": -0.6054567857940953,
+     "val": -0.601538757188021
+    },
+    {
+     "params": {
+      "target": 154.0,
+      "window": 15.0,
+      "inflight": 24.3
+     },
+     "train": -0.6132482083309843,
+     "val": -0.6350320157770484
+    }
+   ],
+   "all_first_round": [
+    {
+     "params": {
+      "target": 216.0,
+      "window": 15.0,
+      "inflight": 7.3
+     },
+     "train": -0.7337010511355633
+    },
+    {
+     "params": {
+      "target": 56.0,
+      "window": 120.0,
+      "inflight": 3.5
+     },
+     "train": -1.2918887246004136
+    },
+    {
+     "params": {
+      "target": 207.0,
+      "window": 120.0,
+      "inflight": 1.0
+     },
+     "train": -1.2186614060128413
+    },
+    {
+     "params": {
+      "target": 329.0,
+      "window": 30.0,
+      "inflight": 5.1
+     },
+     "train": -0.7878135485782511
+    },
+    {
+     "params": {
+      "target": 57.0,
+      "window": 120.0,
+      "inflight": 1.4
+     },
+     "train": -1.4254559251168122
+    },
+    {
+     "params": {
+      "target": 255.0,
+      "window": 60.0,
+      "inflight": 2.7
+     },
+     "train": -0.9468958997816265
+    },
+    {
+     "params": {
+      "target": 135.0,
+      "window": 120.0,
+      "inflight": 5.0
+     },
+     "train": -0.9283140413007
+    },
+    {
+     "params": {
+      "target": 76.0,
+      "window": 60.0,
+      "inflight": 3.9
+     },
+     "train": -1.0750751982081284
+    },
+    {
+     "params": {
+      "target": 303.0,
+      "window": 15.0,
+      "inflight": 4.7
+     },
+     "train": -0.7852754168836519
+    },
+    {
+     "params": {
+      "target": 81.0,
+      "window": 15.0,
+      "inflight": 15.2
+     },
+     "train": -0.8612525687361005
+    },
+    {
+     "params": {
+      "target": 50.0,
+      "window": 300.0,
+      "inflight": 5.0
+     },
+     "train": -1.3959291206228999
+    },
+    {
+     "params": {
+      "target": 61.0,
+      "window": 120.0,
+      "inflight": 14.5
+     },
+     "train": -1.1026241282305114
+    },
+    {
+     "params": {
+      "target": 128.0,
+      "window": 60.0,
+      "inflight": 11.0
+     },
+     "train": -0.7942941931767525
+    },
+    {
+     "params": {
+      "target": 53.0,
+      "window": 15.0,
+      "inflight": 1.0
+     },
+     "train": -1.337083845754614
+    },
+    {
+     "params": {
+      "target": 106.0,
+      "window": 300.0,
+      "inflight": 7.7
+     },
+     "train": -0.9701257036114685
+    },
+    {
+     "params": {
+      "target": 216.0,
+      "window": 60.0,
+      "inflight": 33.2
+     },
+     "train": -0.6299212103250315
+    },
+    {
+     "params": {
+      "target": 394.0,
+      "window": 300.0,
+      "inflight": 32.6
+     },
+     "train": -0.6220211163897494
+    },
+    {
+     "params": {
+      "target": 127.0,
+      "window": 30.0,
+      "inflight": 39.0
+     },
+     "train": -0.68952521026902
+    },
+    {
+     "params": {
+      "target": 300.0,
+      "window": 60.0,
+      "inflight": 2.5
+     },
+     "train": -0.9543968582617435
+    },
+    {
+     "params": {
+      "target": 135.0,
+      "window": 300.0,
+      "inflight": 31.3
+     },
+     "train": -0.7364810971410168
+    },
+    {
+     "params": {
+      "target": 68.0,
+      "window": 120.0,
+      "inflight": 5.6
+     },
+     "train": -1.131064445017066
+    },
+    {
+     "params": {
+      "target": 300.0,
+      "window": 60.0,
+      "inflight": 4.3
+     },
+     "train": -0.849873064963349
+    },
+    {
+     "params": {
+      "target": 53.0,
+      "window": 60.0,
+      "inflight": 3.9
+     },
+     "train": -1.221816802672632
+    },
+    {
+     "params": {
+      "target": 277.0,
+      "window": 60.0,
+      "inflight": 2.9
+     },
+     "train": -0.9253364747635947
+    },
+    {
+     "params": {
+      "target": 52.0,
+      "window": 60.0,
+      "inflight": 23.5
+     },
+     "train": -1.0719024865327296
+    },
+    {
+     "params": {
+      "target": 208.0,
+      "window": 30.0,
+      "inflight": 1.2
+     },
+     "train": -1.052413654440126
+    },
+    {
+     "params": {
+      "target": 71.0,
+      "window": 30.0,
+      "inflight": 9.0
+     },
+     "train": -0.9607752434470113
+    },
+    {
+     "params": {
+      "target": 199.0,
+      "window": 30.0,
+      "inflight": 5.4
+     },
+     "train": -0.7930878419380801
+    },
+    {
+     "params": {
+      "target": 307.0,
+      "window": 300.0,
+      "inflight": 9.7
+     },
+     "train": -0.7892020268104862
+    },
+    {
+     "params": {
+      "target": 100.0,
+      "window": 60.0,
+      "inflight": 6.4
+     },
+     "train": -0.9097858390208238
+    },
+    {
+     "params": {
+      "target": 194.0,
+      "window": 120.0,
+      "inflight": 1.0
+     },
+     "train": -1.2201316134119855
+    },
+    {
+     "params": {
+      "target": 281.0,
+      "window": 15.0,
+      "inflight": 1.2
+     },
+     "train": -1.0215660975646246
+    },
+    {
+     "params": {
+      "target": 119.0,
+      "window": 30.0,
+      "inflight": 6.7
+     },
+     "train": -0.8272801859647775
+    },
+    {
+     "params": {
+      "target": 334.0,
+      "window": 60.0,
+      "inflight": 1.4
+     },
+     "train": -1.04690313373887
+    },
+    {
+     "params": {
+      "target": 145.0,
+      "window": 300.0,
+      "inflight": 1.2
+     },
+     "train": -1.3124954109056717
+    },
+    {
+     "params": {
+      "target": 57.0,
+      "window": 120.0,
+      "inflight": 5.8
+     },
+     "train": -1.2113451715393324
+    },
+    {
+     "params": {
+      "target": 58.0,
+      "window": 30.0,
+      "inflight": 1.6
+     },
+     "train": -1.2618516060758092
+    },
+    {
+     "params": {
+      "target": 78.0,
+      "window": 15.0,
+      "inflight": 6.0
+     },
+     "train": -0.948487493449501
+    },
+    {
+     "params": {
+      "target": 317.0,
+      "window": 15.0,
+      "inflight": 25.0
+     },
+     "train": -0.6267343162391812
+    },
+    {
+     "params": {
+      "target": 244.0,
+      "window": 15.0,
+      "inflight": 30.5
+     },
+     "train": -0.6142529304039243
+    },
+    {
+     "params": {
+      "target": 74.0,
+      "window": 30.0,
+      "inflight": 10.3
+     },
+     "train": -0.9328942542778282
+    },
+    {
+     "params": {
+      "target": 389.0,
+      "window": 15.0,
+      "inflight": 6.1
+     },
+     "train": -0.74990344518053
+    },
+    {
+     "params": {
+      "target": 58.0,
+      "window": 15.0,
+      "inflight": 5.9
+     },
+     "train": -1.0634309807070979
+    },
+    {
+     "params": {
+      "target": 88.0,
+      "window": 30.0,
+      "inflight": 16.8
+     },
+     "train": -0.8415413084665385
+    },
+    {
+     "params": {
+      "target": 221.0,
+      "window": 30.0,
+      "inflight": 9.3
+     },
+     "train": -0.7121054296046371
+    },
+    {
+     "params": {
+      "target": 374.0,
+      "window": 60.0,
+      "inflight": 9.8
+     },
+     "train": -0.7262065665089817
+    },
+    {
+     "params": {
+      "target": 117.0,
+      "window": 120.0,
+      "inflight": 5.3
+     },
+     "train": -0.949692933122976
+    },
+    {
+     "params": {
+      "target": 136.0,
+      "window": 15.0,
+      "inflight": 1.4
+     },
+     "train": -1.0434051101196546
+    },
+    {
+     "params": {
+      "target": 279.0,
+      "window": 60.0,
+      "inflight": 12.0
+     },
+     "train": -0.7082438808712785
+    },
+    {
+     "params": {
+      "target": 68.0,
+      "window": 120.0,
+      "inflight": 3.0
+     },
+     "train": -1.2242034632167258
+    },
+    {
+     "params": {
+      "target": 79.0,
+      "window": 120.0,
+      "inflight": 14.0
+     },
+     "train": -0.9594628100042124
+    },
+    {
+     "params": {
+      "target": 237.0,
+      "window": 30.0,
+      "inflight": 2.0
+     },
+     "train": -0.9645308671391217
+    },
+    {
+     "params": {
+      "target": 146.0,
+      "window": 15.0,
+      "inflight": 6.4
+     },
+     "train": -0.7907678152253411
+    },
+    {
+     "params": {
+      "target": 154.0,
+      "window": 15.0,
+      "inflight": 24.3
+     },
+     "train": -0.663363108989235
+    },
+    {
+     "params": {
+      "target": 135.0,
+      "window": 300.0,
+      "inflight": 4.1
+     },
+     "train": -1.0290699021606307
+    },
+    {
+     "params": {
+      "target": 239.0,
+      "window": 300.0,
+      "inflight": 33.9
+     },
+     "train": -0.640408616422304
+    },
+    {
+     "params": {
+      "target": 67.0,
+      "window": 300.0,
+      "inflight": 17.5
+     },
+     "train": -1.108342357055953
+    },
+    {
+     "params": {
+      "target": 190.0,
+      "window": 120.0,
+      "inflight": 3.9
+     },
+     "train": -0.9282982095945701
+    },
+    {
+     "params": {
+      "target": 155.0,
+      "window": 60.0,
+      "inflight": 6.0
+     },
+     "train": -0.8303233566363962
+    },
+    {
+     "params": {
+      "target": 263.0,
+      "window": 15.0,
+      "inflight": 26.0
+     },
+     "train": -0.6254406739133361
+    },
+    {
+     "params": {
+      "target": 109.0,
+      "window": 60.0,
+      "inflight": 8.3
+     },
+     "train": -0.8612494448663286
+    },
+    {
+     "params": {
+      "target": 294.0,
+      "window": 30.0,
+      "inflight": 13.2
+     },
+     "train": -0.6847064639125896
+    },
+    {
+     "params": {
+      "target": 179.0,
+      "window": 300.0,
+      "inflight": 1.2
+     },
+     "train": -1.2966898045372808
+    },
+    {
+     "params": {
+      "target": 381.0,
+      "window": 120.0,
+      "inflight": 18.1
+     },
+     "train": -0.6831624760879095
+    },
+    {
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.0
+     },
+     "train": -0.8688825525864425
+    },
+    {
+     "params": {
+      "target": 87.0,
+      "window": 120.0,
+      "inflight": 1.1
+     },
+     "train": -1.3205363057007167
+    },
+    {
+     "params": {
+      "target": 398.0,
+      "window": 30.0,
+      "inflight": 5.6
+     },
+     "train": -0.7774568482307923
+    },
+    {
+     "params": {
+      "target": 240.0,
+      "window": 30.0,
+      "inflight": 3.5
+     },
+     "train": -0.8592644176806058
+    },
+    {
+     "params": {
+      "target": 96.0,
+      "window": 300.0,
+      "inflight": 1.5
+     },
+     "train": -1.3090913766734025
+    },
+    {
+     "params": {
+      "target": 82.0,
+      "window": 300.0,
+      "inflight": 3.0
+     },
+     "train": -1.2151421739749655
+    },
+    {
+     "params": {
+      "target": 342.0,
+      "window": 15.0,
+      "inflight": 2.1
+     },
+     "train": -0.9245115075976874
+    },
+    {
+     "params": {
+      "target": 170.0,
+      "window": 300.0,
+      "inflight": 1.9
+     },
+     "train": -1.1817789243512549
+    },
+    {
+     "params": {
+      "target": 303.0,
+      "window": 60.0,
+      "inflight": 8.1
+     },
+     "train": -0.7575945887387322
+    },
+    {
+     "params": {
+      "target": 117.0,
+      "window": 15.0,
+      "inflight": 3.5
+     },
+     "train": -0.9124734890698841
+    },
+    {
+     "params": {
+      "target": 87.0,
+      "window": 30.0,
+      "inflight": 24.5
+     },
+     "train": -0.8199510423667181
+    },
+    {
+     "params": {
+      "target": 239.0,
+      "window": 300.0,
+      "inflight": 1.0
+     },
+     "train": -1.335215443887176
+    },
+    {
+     "params": {
+      "target": 69.0,
+      "window": 120.0,
+      "inflight": 22.0
+     },
+     "train": -0.9829902760253857
+    },
+    {
+     "params": {
+      "target": 50.0,
+      "window": 60.0,
+      "inflight": 3.2
+     },
+     "train": -1.2874776005990383
+    },
+    {
+     "params": {
+      "target": 246.0,
+      "window": 300.0,
+      "inflight": 34.1
+     },
+     "train": -0.6500885237470588
+    },
+    {
+     "params": {
+      "target": 132.0,
+      "window": 30.0,
+      "inflight": 3.5
+     },
+     "train": -0.9179629340733158
+    }
+   ]
+  },
+  "limit_rule": {
+   "selected": {
+    "family": "limit_rule",
+    "params": {
+     "up": 0.74,
+     "down": 0.7
+    }
+   },
+   "train_score": -0.6531193556789134,
+   "val_score": -0.6001735172114561,
+   "finalists": [
+    {
+     "params": {
+      "up": 0.58,
+      "down": 0.52
+     },
+     "train": -0.6517396220447895,
+     "val": -0.6040062025899622
+    },
+    {
+     "params": {
+      "up": 0.6,
+      "down": 0.46
+     },
+     "train": -0.6518738364437306,
+     "val": -0.6044732584696718
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.48
+     },
+     "train": -0.652016482283284,
+     "val": -0.601575866411041
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.45
+     },
+     "train": -0.6522035759313857,
+     "val": -0.6023307828501393
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.44
+     },
+     "train": -0.6522737810835045,
+     "val": -0.6023466676129643
+    },
+    {
+     "params": {
+      "up": 0.64,
+      "down": 0.57
+     },
+     "train": -0.6523732766336211,
+     "val": -0.6017873716485419
+    },
+    {
+     "params": {
+      "up": 0.59,
+      "down": 0.45
+     },
+     "train": -0.652564912870346,
+     "val": -0.6048722633394966
+    },
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.7
+     },
+     "train": -0.6531193556789134,
+     "val": -0.6001735172114561
+    }
+   ],
+   "all_first_round": [
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.7
+     },
+     "train": -0.668038617374255
+    },
+    {
+     "params": {
+      "up": 0.8,
+      "down": 0.49
+     },
+     "train": -0.686638107520808
+    },
+    {
+     "params": {
+      "up": 0.36,
+      "down": 0.32
+     },
+     "train": -0.710902491024893
+    },
+    {
+     "params": {
+      "up": 0.79,
+      "down": 0.26
+     },
+     "train": -0.6876562766119774
+    },
+    {
+     "params": {
+      "up": 0.35,
+      "down": 0.23
+     },
+     "train": -0.7302520272982811
+    },
+    {
+     "params": {
+      "up": 0.57,
+      "down": 0.11
+     },
+     "train": -0.6763374781549935
+    },
+    {
+     "params": {
+      "up": 0.46,
+      "down": 0.07
+     },
+     "train": -0.6935738945264758
+    },
+    {
+     "params": {
+      "up": 0.78,
+      "down": 0.3
+     },
+     "train": -0.6750452007053157
+    },
+    {
+     "params": {
+      "up": 0.81,
+      "down": 0.22
+     },
+     "train": -0.687137520432607
+    },
+    {
+     "params": {
+      "up": 0.82,
+      "down": 0.61
+     },
+     "train": -0.6835775332209063
+    },
+    {
+     "params": {
+      "up": 0.57,
+      "down": 0.13
+     },
+     "train": -0.6756857788423569
+    },
+    {
+     "params": {
+      "up": 0.5,
+      "down": 0.15
+     },
+     "train": -0.6847198572585156
+    },
+    {
+     "params": {
+      "up": 0.33,
+      "down": 0.07
+     },
+     "train": -0.7685866573447475
+    },
+    {
+     "params": {
+      "up": 0.9,
+      "down": 0.68
+     },
+     "train": -0.6878737570933907
+    },
+    {
+     "params": {
+      "up": 0.54,
+      "down": 0.39
+     },
+     "train": -0.6760336540608834
+    },
+    {
+     "params": {
+      "up": 0.37,
+      "down": 0.06
+     },
+     "train": -0.7458601437273268
+    },
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.41
+     },
+     "train": -0.6714967868189198
+    },
+    {
+     "params": {
+      "up": 0.58,
+      "down": 0.52
+     },
+     "train": -0.6665003612547857
+    },
+    {
+     "params": {
+      "up": 0.69,
+      "down": 0.37
+     },
+     "train": -0.6735924455096441
+    },
+    {
+     "params": {
+      "up": 0.6,
+      "down": 0.46
+     },
+     "train": -0.6669310794141238
+    },
+    {
+     "params": {
+      "up": 0.56,
+      "down": 0.44
+     },
+     "train": -0.6701595333164274
+    },
+    {
+     "params": {
+      "up": 0.71,
+      "down": 0.38
+     },
+     "train": -0.6737407468700551
+    },
+    {
+     "params": {
+      "up": 0.75,
+      "down": 0.7
+     },
+     "train": -0.6721749347362301
+    },
+    {
+     "params": {
+      "up": 0.87,
+      "down": 0.82
+     },
+     "train": -0.6876092121390894
+    },
+    {
+     "params": {
+      "up": 0.87,
+      "down": 0.54
+     },
+     "train": -0.6883791925762405
+    },
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.3
+     },
+     "train": -0.6750878273308839
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.45
+     },
+     "train": -0.6707746886178646
+    },
+    {
+     "params": {
+      "up": 0.3,
+      "down": 0.09
+     },
+     "train": -0.7836394068113642
+    },
+    {
+     "params": {
+      "up": 0.49,
+      "down": 0.44
+     },
+     "train": -0.6713921025269154
+    },
+    {
+     "params": {
+      "up": 0.8,
+      "down": 0.28
+     },
+     "train": -0.6876562766119774
+    },
+    {
+     "params": {
+      "up": 0.85,
+      "down": 0.25
+     },
+     "train": -0.691238351929747
+    },
+    {
+     "params": {
+      "up": 0.63,
+      "down": 0.32
+     },
+     "train": -0.6774040464550181
+    },
+    {
+     "params": {
+      "up": 0.37,
+      "down": 0.25
+     },
+     "train": -0.72089359827415
+    },
+    {
+     "params": {
+      "up": 0.45,
+      "down": 0.25
+     },
+     "train": -0.6907836826101742
+    },
+    {
+     "params": {
+      "up": 0.69,
+      "down": 0.11
+     },
+     "train": -0.6776755720071667
+    },
+    {
+     "params": {
+      "up": 0.82,
+      "down": 0.23
+     },
+     "train": -0.6861580131353126
+    },
+    {
+     "params": {
+      "up": 0.69,
+      "down": 0.12
+     },
+     "train": -0.6771197108287413
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.44
+     },
+     "train": -0.6707746886178646
+    },
+    {
+     "params": {
+      "up": 0.36,
+      "down": 0.11
+     },
+     "train": -0.7424428672250688
+    },
+    {
+     "params": {
+      "up": 0.54,
+      "down": 0.25
+     },
+     "train": -0.6806750536026943
+    },
+    {
+     "params": {
+      "up": 0.34,
+      "down": 0.08
+     },
+     "train": -0.7572970095927879
+    },
+    {
+     "params": {
+      "up": 0.69,
+      "down": 0.09
+     },
+     "train": -0.6776755720071667
+    },
+    {
+     "params": {
+      "up": 0.46,
+      "down": 0.43
+     },
+     "train": -0.6740423868677737
+    },
+    {
+     "params": {
+      "up": 0.36,
+      "down": 0.2
+     },
+     "train": -0.7258481652908172
+    },
+    {
+     "params": {
+      "up": 0.8,
+      "down": 0.57
+     },
+     "train": -0.6851103301297656
+    },
+    {
+     "params": {
+      "up": 0.35,
+      "down": 0.13
+     },
+     "train": -0.7463484880838372
+    },
+    {
+     "params": {
+      "up": 0.55,
+      "down": 0.38
+     },
+     "train": -0.6757596934680435
+    },
+    {
+     "params": {
+      "up": 0.55,
+      "down": 0.21
+     },
+     "train": -0.68143443274699
+    },
+    {
+     "params": {
+      "up": 0.87,
+      "down": 0.61
+     },
+     "train": -0.6879354629870521
+    },
+    {
+     "params": {
+      "up": 0.77,
+      "down": 0.12
+     },
+     "train": -0.6813443771621239
+    },
+    {
+     "params": {
+      "up": 0.54,
+      "down": 0.49
+     },
+     "train": -0.6700529424958184
+    },
+    {
+     "params": {
+      "up": 0.77,
+      "down": 0.4
+     },
+     "train": -0.6755202544150233
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.48
+     },
+     "train": -0.6706980181104956
+    },
+    {
+     "params": {
+      "up": 0.72,
+      "down": 0.3
+     },
+     "train": -0.6747554980641253
+    },
+    {
+     "params": {
+      "up": 0.82,
+      "down": 0.51
+     },
+     "train": -0.6852931850588811
+    },
+    {
+     "params": {
+      "up": 0.41,
+      "down": 0.25
+     },
+     "train": -0.7066342328794666
+    },
+    {
+     "params": {
+      "up": 0.45,
+      "down": 0.25
+     },
+     "train": -0.6907836826101742
+    },
+    {
+     "params": {
+      "up": 0.68,
+      "down": 0.2
+     },
+     "train": -0.6752047135861111
+    },
+    {
+     "params": {
+      "up": 0.59,
+      "down": 0.45
+     },
+     "train": -0.6677065152666878
+    },
+    {
+     "params": {
+      "up": 0.73,
+      "down": 0.26
+     },
+     "train": -0.6755144785317112
+    },
+    {
+     "params": {
+      "up": 0.31,
+      "down": 0.13
+     },
+     "train": -0.7698768299817119
+    },
+    {
+     "params": {
+      "up": 0.43,
+      "down": 0.32
+     },
+     "train": -0.687859608086646
+    },
+    {
+     "params": {
+      "up": 0.85,
+      "down": 0.34
+     },
+     "train": -0.6907531336359859
+    },
+    {
+     "params": {
+      "up": 0.32,
+      "down": 0.11
+     },
+     "train": -0.7651569601456187
+    },
+    {
+     "params": {
+      "up": 0.32,
+      "down": 0.12
+     },
+     "train": -0.7639856139462067
+    },
+    {
+     "params": {
+      "up": 0.71,
+      "down": 0.21
+     },
+     "train": -0.6750768198502333
+    },
+    {
+     "params": {
+      "up": 0.87,
+      "down": 0.35
+     },
+     "train": -0.6899069699672827
+    },
+    {
+     "params": {
+      "up": 0.78,
+      "down": 0.18
+     },
+     "train": -0.6753512343641899
+    },
+    {
+     "params": {
+      "up": 0.61,
+      "down": 0.36
+     },
+     "train": -0.6777348075455141
+    },
+    {
+     "params": {
+      "up": 0.47,
+      "down": 0.1
+     },
+     "train": -0.6913330961445071
+    },
+    {
+     "params": {
+      "up": 0.79,
+      "down": 0.6
+     },
+     "train": -0.6849224556828334
+    },
+    {
+     "params": {
+      "up": 0.33,
+      "down": 0.3
+     },
+     "train": -0.7257751963240646
+    },
+    {
+     "params": {
+      "up": 0.66,
+      "down": 0.43
+     },
+     "train": -0.6727103374236344
+    },
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.38
+     },
+     "train": -0.6741961644106107
+    },
+    {
+     "params": {
+      "up": 0.79,
+      "down": 0.3
+     },
+     "train": -0.6871710583182162
+    },
+    {
+     "params": {
+      "up": 0.64,
+      "down": 0.57
+     },
+     "train": -0.6711297398928343
+    },
+    {
+     "params": {
+      "up": 0.71,
+      "down": 0.36
+     },
+     "train": -0.6737407468700551
+    },
+    {
+     "params": {
+      "up": 0.74,
+      "down": 0.54
+     },
+     "train": -0.6694360586304694
+    },
+    {
+     "params": {
+      "up": 0.62,
+      "down": 0.51
+     },
+     "train": -0.6743050618991552
+    },
+    {
+     "params": {
+      "up": 0.43,
+      "down": 0.17
+     },
+     "train": -0.7014344274646599
+    }
+   ]
+  },
+  "hybrid": {
+   "selected": {
+    "family": "hybrid",
+    "params": {
+     "cpu_target": 0.77,
+     "cpu_down": 0.41,
+     "horizon_s": 40.0,
+     "max_growth": 1.0,
+     "latency_ok": 1.34,
+     "latency_up": 1.66,
+     "min_overlap": 1.08,
+     "min_excess_ms": 150.0,
+     "downstream_share": 0.54,
+     "min_improvement": 0.25,
+     "backoff_s": 300.0,
+     "settle_s": 75.0,
+     "latency_step": 1,
+     "down_window_s": 30.0,
+     "shared_mode": "serial"
+    }
+   },
+   "train_score": -0.610548139924477,
+   "val_score": -0.6010518302751647,
+   "finalists": [
+    {
+     "params": {
+      "cpu_target": 0.75,
+      "cpu_down": 0.61,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.15,
+      "latency_up": 1.25,
+      "min_overlap": 0.69,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.75,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.5884954303381594,
+     "val": -0.6327673426273924
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.46,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.36,
+      "latency_up": 1.37,
+      "min_overlap": 1.73,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.71,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.5915796866115733,
+     "val": -0.6239105430820147
+    },
+    {
+     "params": {
+      "cpu_target": 0.73,
+      "cpu_down": 0.44,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.25,
+      "latency_up": 1.74,
+      "min_overlap": 2.2,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.5,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.605228329406138,
+     "val": -0.624512073784684
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.41,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.34,
+      "latency_up": 1.66,
+      "min_overlap": 1.08,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.54,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.610548139924477,
+     "val": -0.6010518302751647
+    },
+    {
+     "params": {
+      "cpu_target": 0.68,
+      "cpu_down": 0.59,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.24,
+      "latency_up": 3.78,
+      "min_overlap": 1.31,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.78,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6182256628866171,
+     "val": -0.6277373750526339
+    },
+    {
+     "params": {
+      "cpu_target": 0.78,
+      "cpu_down": 0.29,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.41,
+      "latency_up": 2.57,
+      "min_overlap": 1.86,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.74,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6228569485773477,
+     "val": -0.6403274562550431
+    },
+    {
+     "params": {
+      "cpu_target": 0.64,
+      "cpu_down": 0.19,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.61,
+      "latency_up": 2.07,
+      "min_overlap": 0.67,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.35,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6257912852987078,
+     "val": -0.6502287690981018
+    },
+    {
+     "params": {
+      "cpu_target": 0.87,
+      "cpu_down": 0.4,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.2,
+      "latency_up": 3.81,
+      "min_overlap": 4.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.63,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6324699275545038,
+     "val": -0.6319609483754366
+    }
+   ],
+   "all_first_round": [
+    {
+     "params": {
+      "cpu_target": 0.56,
+      "cpu_down": 0.14,
+      "horizon_s": 0.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.98,
+      "latency_up": 4.01,
+      "min_overlap": 0.57,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.41,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6757008622401073
+    },
+    {
+     "params": {
+      "cpu_target": 0.82,
+      "cpu_down": 0.43,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.44,
+      "latency_up": 3.84,
+      "min_overlap": 0.34,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.59,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6584592343814214
+    },
+    {
+     "params": {
+      "cpu_target": 0.78,
+      "cpu_down": 0.29,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.41,
+      "latency_up": 2.57,
+      "min_overlap": 1.86,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.74,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6297895677151938
+    },
+    {
+     "params": {
+      "cpu_target": 0.51,
+      "cpu_down": 0.12,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.99,
+      "latency_up": 4.82,
+      "min_overlap": 0.73,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.39,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7670187249366892
+    },
+    {
+     "params": {
+      "cpu_target": 0.42,
+      "cpu_down": 0.22,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.4,
+      "latency_up": 2.13,
+      "min_overlap": 0.7,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.4,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7614129044352927
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.53,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.72,
+      "latency_up": 3.63,
+      "min_overlap": 1.22,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.64,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7188013544913284
+    },
+    {
+     "params": {
+      "cpu_target": 0.4,
+      "cpu_down": 0.32,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.77,
+      "latency_up": 2.74,
+      "min_overlap": 2.25,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.42,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7596054074154549
+    },
+    {
+     "params": {
+      "cpu_target": 0.69,
+      "cpu_down": 0.34,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.59,
+      "latency_up": 2.25,
+      "min_overlap": 4.05,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.68,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7289605842249158
+    },
+    {
+     "params": {
+      "cpu_target": 0.68,
+      "cpu_down": 0.59,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.24,
+      "latency_up": 3.78,
+      "min_overlap": 1.31,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.78,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6567007200091096
+    },
+    {
+     "params": {
+      "cpu_target": 0.68,
+      "cpu_down": 0.53,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.79,
+      "latency_up": 5.73,
+      "min_overlap": 4.1,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.31,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6627190735039615
+    },
+    {
+     "params": {
+      "cpu_target": 0.81,
+      "cpu_down": 0.63,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.93,
+      "latency_up": 7.04,
+      "min_overlap": 1.94,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.32,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7061320903447511
+    },
+    {
+     "params": {
+      "cpu_target": 0.78,
+      "cpu_down": 0.58,
+      "horizon_s": 0.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.35,
+      "latency_up": 3.72,
+      "min_overlap": 1.61,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.7,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7234750940826323
+    },
+    {
+     "params": {
+      "cpu_target": 0.81,
+      "cpu_down": 0.54,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 2.0,
+      "latency_up": 4.07,
+      "min_overlap": 0.49,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.67,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7789979296296393
+    },
+    {
+     "params": {
+      "cpu_target": 0.64,
+      "cpu_down": 0.19,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.61,
+      "latency_up": 2.07,
+      "min_overlap": 0.67,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.35,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6516191237576375
+    },
+    {
+     "params": {
+      "cpu_target": 0.8,
+      "cpu_down": 0.52,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.39,
+      "latency_up": 5.46,
+      "min_overlap": 0.68,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.78,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6668224764015319
+    },
+    {
+     "params": {
+      "cpu_target": 0.48,
+      "cpu_down": 0.38,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.22,
+      "latency_up": 1.68,
+      "min_overlap": 0.36,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.35,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7161881186539208
+    },
+    {
+     "params": {
+      "cpu_target": 0.43,
+      "cpu_down": 0.34,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.99,
+      "latency_up": 5.03,
+      "min_overlap": 4.9,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.48,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 45.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "block"
+     },
+     "train": -0.7542535753851253
+    },
+    {
+     "params": {
+      "cpu_target": 0.37,
+      "cpu_down": 0.27,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.16,
+      "latency_up": 4.43,
+      "min_overlap": 1.2,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.7,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8608354890389943
+    },
+    {
+     "params": {
+      "cpu_target": 0.69,
+      "cpu_down": 0.58,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.61,
+      "latency_up": 6.16,
+      "min_overlap": 3.7,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.66,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6918041527449539
+    },
+    {
+     "params": {
+      "cpu_target": 0.47,
+      "cpu_down": 0.23,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.97,
+      "latency_up": 7.25,
+      "min_overlap": 2.09,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.76,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.7379938914134838
+    },
+    {
+     "params": {
+      "cpu_target": 0.63,
+      "cpu_down": 0.35,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.97,
+      "latency_up": 3.31,
+      "min_overlap": 2.41,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.56,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6903101570776324
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.22,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.19,
+      "latency_up": 2.16,
+      "min_overlap": 0.86,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.4,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7205375853802484
+    },
+    {
+     "params": {
+      "cpu_target": 0.89,
+      "cpu_down": 0.78,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.25,
+      "latency_up": 2.59,
+      "min_overlap": 3.99,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.33,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7138091247700865
+    },
+    {
+     "params": {
+      "cpu_target": 0.45,
+      "cpu_down": 0.19,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.92,
+      "latency_up": 6.36,
+      "min_overlap": 0.73,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.75,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8140420526800557
+    },
+    {
+     "params": {
+      "cpu_target": 0.54,
+      "cpu_down": 0.29,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.68,
+      "latency_up": 5.7,
+      "min_overlap": 4.92,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.54,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.7518132312525513
+    },
+    {
+     "params": {
+      "cpu_target": 0.78,
+      "cpu_down": 0.55,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.81,
+      "latency_up": 5.41,
+      "min_overlap": 4.16,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.49,
+      "min_improvement": 0.15,
+      "backoff_s": 300.0,
+      "settle_s": 45.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6737762882660832
+    },
+    {
+     "params": {
+      "cpu_target": 0.84,
+      "cpu_down": 0.25,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.77,
+      "latency_up": 5.32,
+      "min_overlap": 2.38,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.47,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7570155355880134
+    },
+    {
+     "params": {
+      "cpu_target": 0.61,
+      "cpu_down": 0.41,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.41,
+      "latency_up": 1.5,
+      "min_overlap": 0.59,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.67,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6923248200602131
+    },
+    {
+     "params": {
+      "cpu_target": 0.58,
+      "cpu_down": 0.27,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.64,
+      "latency_up": 4.57,
+      "min_overlap": 1.85,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.63,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7074810691348207
+    },
+    {
+     "params": {
+      "cpu_target": 0.58,
+      "cpu_down": 0.34,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.59,
+      "latency_up": 6.14,
+      "min_overlap": 2.89,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.37,
+      "min_improvement": 0.15,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6968281379486911
+    },
+    {
+     "params": {
+      "cpu_target": 0.84,
+      "cpu_down": 0.26,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.88,
+      "latency_up": 3.66,
+      "min_overlap": 0.32,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.58,
+      "min_improvement": 0.15,
+      "backoff_s": 300.0,
+      "settle_s": 45.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6533682762070633
+    },
+    {
+     "params": {
+      "cpu_target": 0.73,
+      "cpu_down": 0.46,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.24,
+      "latency_up": 3.27,
+      "min_overlap": 1.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.57,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6842150004497136
+    },
+    {
+     "params": {
+      "cpu_target": 0.89,
+      "cpu_down": 0.24,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.6,
+      "latency_up": 1.68,
+      "min_overlap": 0.35,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.47,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6426378716699097
+    },
+    {
+     "params": {
+      "cpu_target": 0.68,
+      "cpu_down": 0.4,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.6,
+      "latency_up": 4.79,
+      "min_overlap": 0.37,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.46,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.690923731611793
+    },
+    {
+     "params": {
+      "cpu_target": 0.89,
+      "cpu_down": 0.55,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.57,
+      "latency_up": 3.89,
+      "min_overlap": 0.96,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.54,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7050037067357051
+    },
+    {
+     "params": {
+      "cpu_target": 0.5,
+      "cpu_down": 0.25,
+      "horizon_s": 0.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.47,
+      "latency_up": 5.69,
+      "min_overlap": 1.43,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.46,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7340120415637327
+    },
+    {
+     "params": {
+      "cpu_target": 0.6,
+      "cpu_down": 0.56,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.29,
+      "latency_up": 3.35,
+      "min_overlap": 0.77,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.56,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8179327442437616
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.46,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.36,
+      "latency_up": 1.37,
+      "min_overlap": 1.73,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.71,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6512228949513194
+    },
+    {
+     "params": {
+      "cpu_target": 0.87,
+      "cpu_down": 0.2,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.57,
+      "latency_up": 4.53,
+      "min_overlap": 0.43,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.34,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7373023291832879
+    },
+    {
+     "params": {
+      "cpu_target": 0.56,
+      "cpu_down": 0.17,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.27,
+      "latency_up": 3.73,
+      "min_overlap": 2.89,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.7,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7844308981643255
+    },
+    {
+     "params": {
+      "cpu_target": 0.75,
+      "cpu_down": 0.28,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.73,
+      "latency_up": 5.03,
+      "min_overlap": 1.99,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.43,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "block"
+     },
+     "train": -0.7236264748593072
+    },
+    {
+     "params": {
+      "cpu_target": 0.7,
+      "cpu_down": 0.46,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.68,
+      "latency_up": 3.96,
+      "min_overlap": 3.19,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.68,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7625020015924586
+    },
+    {
+     "params": {
+      "cpu_target": 0.38,
+      "cpu_down": 0.27,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.49,
+      "latency_up": 3.32,
+      "min_overlap": 0.46,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.47,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7693537067747817
+    },
+    {
+     "params": {
+      "cpu_target": 0.74,
+      "cpu_down": 0.23,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.55,
+      "latency_up": 3.63,
+      "min_overlap": 2.2,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.38,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6686027250425236
+    },
+    {
+     "params": {
+      "cpu_target": 0.36,
+      "cpu_down": 0.33,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.78,
+      "latency_up": 5.77,
+      "min_overlap": 0.34,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.4,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7615974806736258
+    },
+    {
+     "params": {
+      "cpu_target": 0.54,
+      "cpu_down": 0.28,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.49,
+      "latency_up": 2.87,
+      "min_overlap": 0.35,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.3,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7644306426851037
+    },
+    {
+     "params": {
+      "cpu_target": 0.47,
+      "cpu_down": 0.32,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.12,
+      "latency_up": 3.03,
+      "min_overlap": 2.53,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.4,
+      "min_improvement": 0.15,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6962386222524163
+    },
+    {
+     "params": {
+      "cpu_target": 0.87,
+      "cpu_down": 0.4,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.2,
+      "latency_up": 3.81,
+      "min_overlap": 4.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.63,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6777364605336696
+    },
+    {
+     "params": {
+      "cpu_target": 0.85,
+      "cpu_down": 0.44,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.33,
+      "latency_up": 3.89,
+      "min_overlap": 1.03,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.34,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6913988345511982
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.41,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.34,
+      "latency_up": 1.66,
+      "min_overlap": 1.08,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.54,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6105786412317965
+    },
+    {
+     "params": {
+      "cpu_target": 0.48,
+      "cpu_down": 0.17,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.84,
+      "latency_up": 2.95,
+      "min_overlap": 2.69,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.56,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.708441470403312
+    },
+    {
+     "params": {
+      "cpu_target": 0.74,
+      "cpu_down": 0.41,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.12,
+      "latency_up": 3.8,
+      "min_overlap": 3.31,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.57,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 2,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6796702008601803
+    },
+    {
+     "params": {
+      "cpu_target": 0.49,
+      "cpu_down": 0.14,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.71,
+      "latency_up": 5.48,
+      "min_overlap": 1.24,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.58,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "block"
+     },
+     "train": -0.8040874729697775
+    },
+    {
+     "params": {
+      "cpu_target": 0.47,
+      "cpu_down": 0.24,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.45,
+      "latency_up": 2.65,
+      "min_overlap": 4.69,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.59,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6887908888002211
+    },
+    {
+     "params": {
+      "cpu_target": 0.75,
+      "cpu_down": 0.61,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.15,
+      "latency_up": 1.25,
+      "min_overlap": 0.69,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.75,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.627110402252876
+    },
+    {
+     "params": {
+      "cpu_target": 0.63,
+      "cpu_down": 0.59,
+      "horizon_s": 0.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.48,
+      "latency_up": 5.19,
+      "min_overlap": 1.95,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.55,
+      "min_improvement": 0.15,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6743761723586562
+    },
+    {
+     "params": {
+      "cpu_target": 0.47,
+      "cpu_down": 0.28,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.56,
+      "latency_up": 3.63,
+      "min_overlap": 1.47,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.33,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7546485324562046
+    },
+    {
+     "params": {
+      "cpu_target": 0.43,
+      "cpu_down": 0.22,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.72,
+      "latency_up": 6.86,
+      "min_overlap": 0.57,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.49,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.8109475313432385
+    },
+    {
+     "params": {
+      "cpu_target": 0.45,
+      "cpu_down": 0.38,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.57,
+      "latency_up": 2.97,
+      "min_overlap": 1.31,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.44,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.859897410313665
+    },
+    {
+     "params": {
+      "cpu_target": 0.36,
+      "cpu_down": 0.27,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.13,
+      "latency_up": 3.0,
+      "min_overlap": 0.59,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.34,
+      "min_improvement": 0.15,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8303196258108189
+    },
+    {
+     "params": {
+      "cpu_target": 0.82,
+      "cpu_down": 0.19,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.23,
+      "latency_up": 2.16,
+      "min_overlap": 0.97,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.77,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8003733035020092
+    },
+    {
+     "params": {
+      "cpu_target": 0.69,
+      "cpu_down": 0.46,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.47,
+      "latency_up": 4.63,
+      "min_overlap": 1.41,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.46,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6967737164308939
+    },
+    {
+     "params": {
+      "cpu_target": 0.77,
+      "cpu_down": 0.38,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.52,
+      "latency_up": 4.74,
+      "min_overlap": 4.29,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.63,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.687577885176362
+    },
+    {
+     "params": {
+      "cpu_target": 0.59,
+      "cpu_down": 0.43,
+      "horizon_s": 0.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.19,
+      "latency_up": 2.78,
+      "min_overlap": 0.74,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.34,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6802220253110431
+    },
+    {
+     "params": {
+      "cpu_target": 0.38,
+      "cpu_down": 0.15,
+      "horizon_s": 40.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.45,
+      "latency_up": 5.23,
+      "min_overlap": 2.34,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.69,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8279700717828384
+    },
+    {
+     "params": {
+      "cpu_target": 0.66,
+      "cpu_down": 0.14,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.48,
+      "latency_up": 2.86,
+      "min_overlap": 4.03,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.4,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6870351657974166
+    },
+    {
+     "params": {
+      "cpu_target": 0.61,
+      "cpu_down": 0.35,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.97,
+      "latency_up": 5.64,
+      "min_overlap": 0.68,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.37,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6848056350961862
+    },
+    {
+     "params": {
+      "cpu_target": 0.73,
+      "cpu_down": 0.44,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.25,
+      "latency_up": 1.74,
+      "min_overlap": 2.2,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.5,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6192264293615314
+    },
+    {
+     "params": {
+      "cpu_target": 0.49,
+      "cpu_down": 0.12,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.31,
+      "latency_up": 2.31,
+      "min_overlap": 0.81,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.46,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8153271005335131
+    },
+    {
+     "params": {
+      "cpu_target": 0.56,
+      "cpu_down": 0.52,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.68,
+      "latency_up": 3.81,
+      "min_overlap": 1.08,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.47,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "block"
+     },
+     "train": -0.6556632132984536
+    },
+    {
+     "params": {
+      "cpu_target": 0.42,
+      "cpu_down": 0.3,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.45,
+      "latency_up": 4.23,
+      "min_overlap": 1.98,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.68,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7862268087688064
+    },
+    {
+     "params": {
+      "cpu_target": 0.76,
+      "cpu_down": 0.53,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.51,
+      "latency_up": 2.8,
+      "min_overlap": 3.01,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.78,
+      "min_improvement": 0.1,
+      "backoff_s": 600.0,
+      "settle_s": 60.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.6778770856606431
+    },
+    {
+     "params": {
+      "cpu_target": 0.49,
+      "cpu_down": 0.45,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.1,
+      "latency_up": 3.67,
+      "min_overlap": 1.44,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.76,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7343828095795221
+    },
+    {
+     "params": {
+      "cpu_target": 0.5,
+      "cpu_down": 0.37,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.13,
+      "latency_up": 3.02,
+      "min_overlap": 0.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.79,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7073043553060723
+    },
+    {
+     "params": {
+      "cpu_target": 0.52,
+      "cpu_down": 0.23,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.4,
+      "latency_up": 1.99,
+      "min_overlap": 0.31,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.35,
+      "min_improvement": 0.25,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.7374432482922431
+    },
+    {
+     "params": {
+      "cpu_target": 0.64,
+      "cpu_down": 0.16,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.94,
+      "latency_up": 4.42,
+      "min_overlap": 0.45,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.55,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "down_window_s": 120.0,
+      "shared_mode": "off"
+     },
+     "train": -0.8057117141684967
+    },
+    {
+     "params": {
+      "cpu_target": 0.44,
+      "cpu_down": 0.4,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.8,
+      "latency_up": 6.57,
+      "min_overlap": 0.63,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.75,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 45.0,
+      "latency_step": 2,
+      "down_window_s": 30.0,
+      "shared_mode": "off"
+     },
+     "train": -0.7361445436029515
+    },
+    {
+     "params": {
+      "cpu_target": 0.46,
+      "cpu_down": 0.14,
+      "horizon_s": 40.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.28,
+      "latency_up": 3.31,
+      "min_overlap": 0.74,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.76,
+      "min_improvement": 0.15,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 3,
+      "down_window_s": 60.0,
+      "shared_mode": "block"
+     },
+     "train": -0.7593606831291769
+    },
+    {
+     "params": {
+      "cpu_target": 0.73,
+      "cpu_down": 0.47,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.33,
+      "latency_up": 4.32,
+      "min_overlap": 1.88,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.38,
+      "min_improvement": 0.4,
+      "backoff_s": 600.0,
+      "settle_s": 45.0,
+      "latency_step": 1,
+      "down_window_s": 60.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6541719113326047
+    },
+    {
+     "params": {
+      "cpu_target": 0.57,
+      "cpu_down": 0.2,
+      "horizon_s": 0.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.12,
+      "latency_up": 2.3,
+      "min_overlap": 0.51,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.5,
+      "min_improvement": 0.1,
+      "backoff_s": 300.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "down_window_s": 30.0,
+      "shared_mode": "serial"
+     },
+     "train": -0.6283119852468296
+    }
+   ]
+  }
+ }
+}

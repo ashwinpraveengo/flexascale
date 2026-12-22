@@ -23,6 +23,7 @@ export const api = {
   overview: () => request('/api/lab/overview'),
   scenarios: () => request('/api/lab/scenarios'),
   live: (app: string) => request(`/api/lab/apps/${encodeURIComponent(app)}/live`).then(withLeaseOwnership),
+  operations: (app: string) => request(`/api/lab/apps/${encodeURIComponent(app)}/operations`),
   active: () => request('/api/lab/experiments/active'),
   runs: () => request('/api/lab/experiments'),
   run: (id: string) => request(`/api/lab/experiments/${encodeURIComponent(id)}`),

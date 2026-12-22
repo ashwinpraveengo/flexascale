@@ -31,23 +31,27 @@ import time
 from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
 from flexascale.config.app_policy import AppPolicy
 from flexascale.config.safety_config import SafetyConfig
+from flexascale.control.hybrid import HybridConfig, HybridController, Sample, Verdict
+from flexascale.discovery.graph_discovery import DiscoveryConfig, GraphDiscovery, GraphSnapshot
 from flexascale.discovery.workloads import WorkloadDiscovery, WorkloadInfo
 from flexascale.k8s.kube import Kube
-from flexascale.metrics.workload_metrics import WorkloadMetrics, WorkloadMetricsClient
-from flexascale.operator.auto_mode import AutoArbiter, AutoConfig, hpa_recommendation
+from flexascale.k8s.rest import make_kube
+from flexascale.metrics.workload_metrics import WorkloadMetrics, WorkloadMetricsClient, deployment_of
+from flexascale.operator.auto_mode import NOT_FIXED_BY_REPLICAS, AutoArbiter, AutoConfig, hpa_recommendation
 from flexascale.rl.features_v3 import FeatureTracker
-from flexascale.rl.policy_runtime import PolicyOutput, PolicyRuntime
+from flexascale.rl.policy_output import PolicyOutput
 from flexascale.safety.hpa_manager import HPAManager
 from flexascale.safety.lease import ControllerLease
 from flexascale.safety.lock import ControlMode, ScalingLockManager
-from flexascale.simulator.dependency_env import v2_features
-from flexascale.state.graph_inference import LiveGraphInference
+
+if TYPE_CHECKING:
+    from flexascale.rl.policy_runtime import PolicyRuntime
 
 logger = logging.getLogger(__name__)
 
@@ -108,7 +112,7 @@ class AppOperator:
         self.arbiter: Optional[AutoArbiter] = (
             AutoArbiter(AutoConfig.from_dict(policy.auto), policy.cpu_target_pct) if auto else None)
         self.auto_state: Dict[str, Dict[str, Any]] = {}
-        self.kube = kube or Kube()
+        self.kube = kube or make_kube()
         self.discovery = WorkloadDiscovery(policy, kube=self.kube)
         self.metrics = metrics or WorkloadMetricsClient(
             policy.prometheus_url, stale_after_seconds=policy.stale_after_seconds
@@ -120,6 +124,8 @@ class AppOperator:
         self.tracker: Optional[FeatureTracker] = None
         if self.runtime is None and load_model and not self.rule:
             try:
+                from flexascale.rl.policy_runtime import PolicyRuntime  # needs PyTorch; rules do not
+
                 self.runtime = PolicyRuntime(policy.model_path)
             except Exception as exc:
                 self.model_error = f"{type(exc).__name__}: {exc}"
@@ -139,9 +145,19 @@ class AppOperator:
             dry_run=not policy.live,
         )
         self.lock_manager = ScalingLockManager(self.safety_config, sync_k8s=policy.live, kube=self.kube)
-        self.hpa = HPAManager(self.safety_config, mock=not policy.live, kube=self.kube, holder=f"flexascale-{policy.name}")
         self.lease = ControllerLease(policy.namespace, policy.name, identity=identity, duration_seconds=policy.lease_seconds, kube=self.kube)
-        self.graph = LiveGraphInference(services=[], initial_edges=[])
+        self.hpa = HPAManager(self.safety_config, mock=not policy.live, kube=self.kube,
+                              holder=f"flexascale-{policy.name}", fence=self.lease.fence if policy.live else None)
+        self.graph: Any = None  # legacy traffic-based inference, created when first needed
+        cfg = DiscoveryConfig.from_dict(policy.discovery)
+        self.graph_discovery: Optional[GraphDiscovery] = GraphDiscovery(
+            policy.namespace, cfg, self.kube, lambda q: self.metrics.query(q), manual=policy.topology) if cfg.enabled else None
+        self.graph_snapshot: Optional[GraphSnapshot] = None
+        self.hybrid: Optional[HybridController] = (
+            HybridController(HybridConfig.from_dict(self.rule)) if self.rule.get("type") == "hybrid" else None)
+        self._verdicts: Dict[str, Verdict] = {}
+        self.last_step_seconds: Optional[float] = None
+        self._created = time.time()
 
         self.decision_log = Path(decision_log) if decision_log else None
         self.status_file = Path(status_file) if status_file else None
@@ -177,6 +193,8 @@ class AppOperator:
             else:
                 event["result"] = "lease_acquired"
                 event["lease_identity"] = self.lease.identity
+                event["lease_token"] = self.lease.token
+                event["restored_from_previous_term"] = self.hpa.restore_all_frozen(own_only=True)
                 self.effective_mode = "live"
         else:
             event["result"] = "observe_only"
@@ -191,9 +209,12 @@ class AppOperator:
         if self.policy.live and self.effective_mode == "live":
             for sid in list(self.lock_manager._locks):
                 self.lock_manager.release_rl_lock(sid, reason=reason)
-            restored = self.hpa.restore_all_frozen()
-            restored += self.hpa.restore_unmanaged_replicas()
-            self.lease.release()
+            if self.lease.renew():  # still the owner: nobody else can have frozen these
+                restored = self.hpa.restore_all_frozen(own_only=True)
+                restored += self.hpa.restore_unmanaged_replicas(own_only=True)
+                self.lease.release()
+            elif self.lease.token:  # ownership over or unknown: undo only our own term's freezes
+                restored = self.hpa.restore_all_frozen(only_token=self.lease.token)
         self.effective_mode = "observe"
         event = {"type": "event", "event": "operator_shutdown", "ts": time.time(), "reason": reason,
                  "restored_hpas": restored}
@@ -228,6 +249,9 @@ class AppOperator:
     # ------------------------------------------------------------------
 
     def _edges(self, names: Sequence[str]) -> List[Tuple[str, str]]:
+        if self.graph_discovery is not None:
+            self.graph_snapshot = self.graph_discovery.refresh(names)
+            return self.graph_snapshot.pairs()
         if self.policy.topology:
             return [(u, v) for u, v in self.policy.topology if u in names and v in names]
         try:
@@ -236,6 +260,10 @@ class AppOperator:
             flows = MetricsClient(self.policy.prometheus_url).query_inter_service_traffic(self.policy.namespace)
         except Exception:
             flows = []
+        if self.graph is None:
+            from flexascale.state.graph_inference import LiveGraphInference
+
+            self.graph = LiveGraphInference(services=[], initial_edges=[])
         self.graph.update_from_cluster(services=list(names), traffic_flows=flows or None, telemetry_rps=None)
         return [(u, v) for u, v in self.graph.get_active_edges() if u in names and v in names]
 
@@ -244,19 +272,41 @@ class AppOperator:
             return
         for sid in list(self.lock_manager._locks):
             self.lock_manager.release_rl_lock(sid, reason=reason)
-        self.hpa.restore_all_frozen()
+        if self.lease.locally_valid():
+            self.hpa.restore_all_frozen(own_only=True)
+        elif self.lease.token:
+            self.hpa.restore_all_frozen(only_token=self.lease.token)
+
+    def _maintain_lease(self, result: StepResult, now: float) -> bool:
+        """Renew, notice a lost term, or start a new one. Returns whether this step may write to the cluster."""
+        if not self.policy.live or (self.runtime is None and not self.rule):
+            return False
+        if self.effective_mode == "live":
+            if self.lease.renew():
+                return True
+            if not self.lease.lost and self.lease.locally_valid():
+                # The API is unreachable but our term cannot have expired yet: hold everything, write nothing.
+                result.events.append({"type": "event", "event": "lease_renew_failed", "ts": now, "error": self.lease.last_error})
+                return False
+            self._fallback_all("lease_lost")
+            self.effective_mode = "observe"
+            result.events.append({"type": "event", "event": "lease_lost", "ts": now, "error": self.lease.last_error})
+            return False
+        if self.lease.acquire():
+            restored = self.hpa.restore_all_frozen(own_only=True)
+            self.effective_mode = "live"
+            result.events.append({"type": "event", "event": "lease_acquired", "ts": now, "lease_token": self.lease.token,
+                                  "restored_from_previous_term": restored})
+            return True
+        return False
 
     def step(self) -> StepResult:
         self.step_count += 1
         now = time.time()
         result = StepResult(step=self.step_count, timestamp=now, mode=self.effective_mode)
 
-        if self.policy.live and self.effective_mode == "live" and not self.lease.renew():
-            self._fallback_all("lease_lost")
-            self.effective_mode = "observe"
-            result.events.append({"type": "event", "event": "lease_lost", "ts": now, "error": self.lease.last_error})
+        live = self._maintain_lease(result, now)
         result.mode = self.effective_mode
-        live = self.effective_mode == "live"
 
         workloads = self.discovery.discover(force_refresh=True)
         if not workloads:
@@ -277,11 +327,16 @@ class AppOperator:
             n: np.asarray(WorkloadMetricsClient.observation(telemetry[n], by_name[n].desired_replicas), dtype=np.float32)
             for n in names
         }
+        before = self.graph_snapshot
         edges = self._edges(names)
+        if self.graph_discovery is not None and self.graph_snapshot is not before:
+            result.events += self.graph_discovery.events
         self._planned_total = sum(w.desired_replicas for w in workloads)
         policy_inputs = self._policy_inputs(names, telemetry, by_name, features, now)
 
-        if self.rule:
+        if self.hybrid is not None:
+            output = self._hybrid_output(names, telemetry, by_name, edges, now)
+        elif self.rule:
             output = self._rule_output(names, telemetry, by_name)
         elif self.runtime is not None and getattr(self.runtime, "graph", False):
             output = self.runtime.predict_graph(policy_inputs, edges)
@@ -299,8 +354,35 @@ class AppOperator:
                 decision["policy_input"] = [round(float(v), 4) for v in policy_inputs[name]]
             result.decisions.append(decision)
 
+        self.last_step_seconds = time.time() - now
         self._finish(result)
         return result
+
+    def _hybrid_output(self, names: Sequence[str], telemetry: Dict[str, WorkloadMetrics], by_name: Dict[str, WorkloadInfo],
+                       edges: Sequence[Tuple[str, str]], now: float) -> PolicyOutput:
+        """``controller_rule: {type: hybrid}``: ``control/hybrid.py`` on live telemetry and the discovered graph."""
+        snap, p = self.graph_snapshot, self.policy
+        in_progress: Dict[str, float] = {}
+        if p.queue_query:
+            for row in self.metrics.query(p.queue_query.replace("{ns}", p.namespace)) or []:
+                dep = deployment_of(row.get("metric", {}).get("pod", ""), names)
+                if dep:
+                    in_progress[dep] = in_progress.get(dep, 0.0) + float(row["value"][1])
+        samples: Dict[str, Sample] = {}
+        for n in names:
+            m, w = telemetry[n], by_name[n]
+            lo, hi = p.bounds_for(n)
+            samples[n] = Sample(
+                cpu_cores=None if m.stale else m.cpu_cores, rps=m.request_rate, latency_ms=m.latency_mean_ms, ready=w.ready_replicas,
+                desired=w.desired_replicas, cpu_limit=w.cpu_limit_cores or 1.0, min_replicas=lo, max_replicas=hi,
+                slo_ratio=p.slo_ratio(n, m.latency_mean_ms, m.latency_p95_ms, m.latency_p99_ms)[0], in_progress=in_progress.get(n))
+        calls: Dict[str, List[Tuple[str, Optional[float]]]] = {}
+        for u, v in edges:
+            rate, rps = (snap.edges[(u, v)].rate if snap else None), telemetry[u].request_rate
+            calls.setdefault(u, []).append((v, rate / rps if rate is not None and rps else None))
+        self._verdicts = self.hybrid.update(now, samples, calls, snap.datastores if snap else None)
+        return PolicyOutput(actions=[1] * len(names), confidences=[1.0] * len(names), mode="rule_hybrid",
+                            windows=[[n] for n in names], deltas=[self._verdicts[n].delta for n in names])
 
     def _rps_trend(self, name: str, rps: Optional[float], now: float) -> float:
         """Request rate now / rate ~60 s ago (1.0 when unknown), as in the v2 simulator."""
@@ -378,6 +460,8 @@ class AppOperator:
                     for n in names}
         if self.runtime is None or getattr(self.runtime, "observation_version", 1) < 2:
             return features
+        from flexascale.simulator.dependency_env import v2_features
+
         out: Dict[str, np.ndarray] = {}
         for n in names:
             m = telemetry[n]
@@ -410,7 +494,8 @@ class AppOperator:
             lease_held=(self.effective_mode == "live") if live else True,
             confidence=confidence, activation=p.confidence_threshold, deactivation=p.deactivation_threshold,
             current=current, flexascale_proposal=int(proposed), cpu_pct=m.cpu_pct, latency_ms=m.latency_mean_ms,
-            slo_ms=p.slo_for(name), lo=lo, hi=hi)
+            slo_ms=p.slo_for(name), lo=lo, hi=hi, slo_ratio=record.get("slo_ratio"), slo_kind=record.get("slo_kind"),
+            bottleneck=(record.get("bottleneck") or {}).get("class"))
         record["auto"] = dec.to_dict()
         self.auto_state[name] = record["auto"]
         return dec
@@ -458,6 +543,14 @@ class AppOperator:
             "hpa": workload.hpa.name if workload.hpa else None,
         }
 
+        ratio, kind = p.slo_ratio(name, m.latency_mean_ms, m.latency_p95_ms, m.latency_p99_ms)
+        if ratio is not None:
+            record["slo_ratio"], record["slo_kind"] = round(ratio, 3), kind
+        record["latency_p95_ms"], record["latency_p99_ms"] = m.latency_p95_ms, m.latency_p99_ms
+        v = self._verdicts.get(name)
+        if v is not None:
+            record["bottleneck"] = {"class": v.bottleneck, "reason": v.reason, **v.details}
+
         # What native HPA's rule would ask for from the same telemetry (one sync, no stabilisation): an
         # estimate for the dashboard timeline, labelled as such, never used to scale.
         if m.cpu_pct is not None:
@@ -497,8 +590,9 @@ class AppOperator:
                     proposed, _ = current, reasons.append("scale_down_blocked_cpu")
                 elif (m.memory_pct or 0.0) >= p.scale_down_block_memory_pct:
                     proposed, _ = current, reasons.append("scale_down_blocked_memory")
-                elif p.slo_for(name) and (m.latency_mean_ms or 0.0) > p.slo_for(name):
-                    proposed, _ = current, reasons.append("scale_down_blocked_slo")
+                elif ratio is not None and ratio > 1.0 and not (v is not None and v.bottleneck in NOT_FIXED_BY_REPLICAS):
+                    # Over its SLO: keep capacity, unless the replicas are known not to be what is missing.
+                    proposed, _ = current, reasons.append("scale_down_blocked_slo" if kind == "mean" else f"scale_down_blocked_slo_{kind}")
                 elif now - self._last_scale_down.get(name, 0.0) < p.scale_down_cooldown_seconds:
                     proposed, _ = current, reasons.append("scale_down_cooldown")
                 elif workload.ready_replicas < current:
@@ -614,9 +708,42 @@ class AppOperator:
             "lease_identity": self.lease.identity,
             "last_error": self.last_error,
             "services": [d["service"] for d in (self.last_result.decisions if self.last_result else [])],
+            "last_decisions": [{k: d.get(k) for k in ("service", "current_replicas", "proposed_replicas", "applied", "controller", "safety_reasons", "bottleneck")}
+                               for d in (self.last_result.decisions if self.last_result else [])],
+            "controller_rule": self.rule or None,
+            "graph": self.graph_snapshot.to_dict() if self.graph_snapshot else None,
+            "last_step_seconds": self.last_step_seconds,
             "auto": self.arbiter is not None,
             "auto_state": self.auto_state if self.arbiter is not None else None,
         }
+
+    # -- probes and metrics (scripts/run_operator.py --health-port) --
+
+    def alive(self) -> bool:
+        """The loop makes progress. Missing telemetry or a lost lease is no reason to restart the pod."""
+        last = self.last_result.timestamp if self.last_result else self._created
+        return time.time() - last < max(60.0, 6 * self.policy.poll_interval_seconds)
+
+    def ready(self) -> bool:
+        return self.last_result is not None and self.discovery.last_error is None
+
+    def prometheus_metrics(self) -> str:
+        base = f'app="{self.policy.name}",namespace="{self.policy.namespace}"'
+        out = ["# TYPE flexascale_operator_info gauge", f'flexascale_operator_info{{{base},mode="{self.effective_mode}"}} 1',
+               "# TYPE flexascale_operator_steps_total counter", f"flexascale_operator_steps_total{{{base}}} {self.step_count}"]
+        if self.last_step_seconds is not None:
+            out += ["# TYPE flexascale_operator_step_seconds gauge", f"flexascale_operator_step_seconds{{{base}}} {self.last_step_seconds:.4f}"]
+        if self.graph_snapshot is not None:
+            out += ["# TYPE flexascale_graph_edges gauge", f"flexascale_graph_edges{{{base}}} {len(self.graph_snapshot.edges)}",
+                    "# TYPE flexascale_graph_unknown_services gauge", f"flexascale_graph_unknown_services{{{base}}} {len(self.graph_snapshot.unknown)}"]
+        rows = self.last_result.decisions if self.last_result else []
+        for name, value in (("owned", lambda d: int(d["controller"] == "flexascale" and d["mode"] == "live")),
+                            ("proposed_replicas", lambda d: d["proposed_replicas"]), ("slo_ratio", lambda d: d.get("slo_ratio"))):
+            vals = [(d["service"], value(d)) for d in rows]
+            if any(v is not None for _, v in vals):
+                out.append(f"# TYPE flexascale_service_{name} gauge")
+                out += [f'flexascale_service_{name}{{{base},service="{s}"}} {v}' for s, v in vals if v is not None]
+        return "\n".join(out) + "\n"
 
     def _write_status(self) -> None:
         if self.status_file is None:

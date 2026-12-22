@@ -8,11 +8,12 @@ import { AutoPage } from './pages/AutoPage';
 import { Models } from './pages/Models';
 import { Experiments } from './pages/Experiments';
 import { TopologyPage } from './pages/TopologyPage';
+import { Operations } from './pages/Operations';
 import { useActiveExperiment } from './timeline/feeds';
 
-type Page = 'overview' | 'topology' | 'live' | 'auto' | 'compare' | 'experiments' | 'models';
+type Page = 'overview' | 'topology' | 'operations' | 'live' | 'auto' | 'compare' | 'experiments' | 'models';
 const GROUPS: { label: string; pages: { id: Page; label: string; icon: string }[] }[] = [
-  { label: 'Observe', pages: [{ id: 'overview', label: 'Overview', icon: 'overview' }, { id: 'topology', label: 'Service topology', icon: 'graph' }] },
+  { label: 'Observe', pages: [{ id: 'overview', label: 'Overview', icon: 'overview' }, { id: 'topology', label: 'Service topology', icon: 'graph' }, { id: 'operations', label: 'Recovery & energy', icon: 'shield' }] },
   { label: 'Operate', pages: [{ id: 'live', label: 'Live lab', icon: 'live' }, { id: 'auto', label: 'Auto mode', icon: 'auto' }] },
   { label: 'Analyze', pages: [{ id: 'compare', label: 'Comparison', icon: 'compare' }, { id: 'experiments', label: 'Experiments', icon: 'history' }, { id: 'models', label: 'Models', icon: 'model' }] },
 ];
@@ -20,6 +21,7 @@ const PAGES = GROUPS.flatMap((g) => g.pages);
 const SUBTITLE: Record<Page, string> = {
   overview: 'Cluster, application and autoscaling health',
   topology: 'Discovered microservices and their call graph',
+  operations: 'Ownership, recovery service, discovered graph, energy and cost',
   live: 'Run HPA, FlexaScale and Auto under the same workload',
   auto: 'Per-service controller ownership and its reasons',
   compare: 'Paired benchmark against native HPA',
@@ -77,8 +79,13 @@ export default function App() {
   const cluster = overview.data?.cluster;
   const apps: Json[] = overview.data?.apps || [];
   const appInfo = apps.find((a) => a.name === app);
+  // Whatever applications this lab is configured with; the shop is only the first guess.
+  useEffect(() => {
+    if (apps.length && !appInfo) setApp(apps[0].name);
+  }, [apps, appInfo]);
   const shopUrl = exp?.app_url || appInfo?.url;
   const last = exp?.samples?.[exp.samples.length - 1];
+  const rule = live.data?.policy?.controller_rule?.type as string | undefined;
   const deployed = String(live.data?.policy?.model_path || '').replace(/\\/g, '/').split('/')[1];
   const liveAge = useAge(live.data?.timestamp);
   const apiDown = !!(overview.error && live.error);
@@ -111,10 +118,10 @@ export default function App() {
         <div className="mt-auto space-y-2 text-xs">
           <div className="card-flat p-3 space-y-1.5">
             <div className="eyebrow">Deployed policy</div>
-            <div className="font-semibold">{deployed || '—'}</div>
+            <div className="font-semibold">{rule ? `${rule} controller` : deployed || '—'}</div>
             <div className="muted">{live.data?.policy?.mode === 'observe' ? 'observe by default; live only during experiments' : live.data?.policy?.mode}</div>
           </div>
-          {shopUrl && <a className="btn w-full justify-between text-xs" href={shopUrl} target="_blank" rel="noreferrer">Open the shop <Icon name="external" size={13} /></a>}
+          {shopUrl && <a className="btn w-full justify-between text-xs" href={shopUrl} target="_blank" rel="noreferrer">Open the application <Icon name="external" size={13} /></a>}
         </div>
       </aside>
 
@@ -125,7 +132,7 @@ export default function App() {
             <div className="lg:hidden"><Brand compact /></div>
             <div className="min-w-0 hidden sm:block">
               <h1 className="text-lg font-semibold leading-tight tracking-tight">{current?.label}</h1>
-              <p className="text-xs muted">{SUBTITLE[page]} · real telemetry; missing values shown as “—”, never estimated</p>
+              <p className="text-xs muted">{SUBTITLE[page]} · real telemetry; missing values shown as “—”, estimates labelled</p>
             </div>
             <div className="ml-auto flex items-center gap-2 flex-wrap justify-end">
               {running && (
@@ -157,6 +164,7 @@ export default function App() {
           )}
           {page === 'overview' && <Overview overview={overview.data} live={live.data} liveErr={live.error} active={active} app={app} bench={bench.data} onNavigate={go} />}
           {page === 'topology' && <TopologyPage live={live.data} liveErr={live.error} />}
+          {page === 'operations' && <Operations app={app} live={live.data} />}
           {page === 'live' && <LiveLab meta={meta.data} live={live.data} liveErr={live.error} active={active} app={app} shopUrl={shopUrl}
             grafana={cluster?.grafana_url} prometheus={cluster?.prometheus_url} reloadActive={activeRes.reload} />}
           {page === 'compare' && <Compare app={app} />}

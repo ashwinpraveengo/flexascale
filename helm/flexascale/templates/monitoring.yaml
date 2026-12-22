@@ -1,0 +1,44 @@
+{{- if .Values.podMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+    {{- with .Values.podMonitor.labels }}{{- toYaml . | nindent 4 }}{{- end }}
+spec:
+  selector:
+    matchLabels: {app.kubernetes.io/name: flexascale, app.kubernetes.io/instance: {{ .Release.Name }}}
+  podMetricsEndpoints:
+    - {port: metrics, interval: 15s}
+{{- end }}
+{{- if .Values.prometheusRule.enabled }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+    {{- with .Values.prometheusRule.labels }}{{- toYaml . | nindent 4 }}{{- end }}
+spec:
+  groups:
+    - name: flexascale
+      rules:
+        - alert: FlexaScaleNoRecoveryReplica
+          expr: absent(flexascale_recovery_active{app="{{ .Values.policy.name }}"} == 1)
+          for: 2m
+          labels: {severity: critical}
+          annotations: {summary: "No active FlexaScale recovery replica: frozen HPAs would not be restored if the operator died"}
+        - alert: FlexaScaleHPAsLeftFrozen
+          expr: max(flexascale_recovery_frozen_objects{app="{{ .Values.policy.name }}"} and on() (max(flexascale_recovery_lease_idle_seconds{app="{{ .Values.policy.name }}"}) > {{ mul .Values.policy.lease_seconds 3 }})) > 0
+          for: 1m
+          labels: {severity: critical}
+          annotations: {summary: "HPAs are frozen and nobody renews the FlexaScale lease"}
+        - alert: FlexaScaleRecovered
+          expr: increase(flexascale_recovery_recoveries_total{app="{{ .Values.policy.name }}"}[15m]) > 0
+          labels: {severity: warning}
+          annotations: {summary: "The recovery service gave HPAs back: the operator had stopped renewing its lease"}
+{{- end }}

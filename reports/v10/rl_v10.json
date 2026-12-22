@@ -1,0 +1,37 @@
+{
+ "selected": "models/flexascale_v10/s1/best_model.zip",
+ "validation": {
+  "1": {
+   "steps": 300000,
+   "cost_at_slo": 0.8993624005899528,
+   "shop": {
+    "replica_hours": 2.0790972222222224,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.2132638888888887,
+    "slo_violation_s": 30.25
+   },
+   "apps": {
+    "replica_hours": 2.634236111111111,
+    "slo_violation_s": 92.5
+   }
+  },
+  "2": {
+   "steps": 0,
+   "cost_at_slo": 0.9300676189105449,
+   "shop": {
+    "replica_hours": 2.1361805555555557,
+    "slo_violation_s": 0.0
+   },
+   "load": {
+    "replica_hours": 2.212916666666666,
+    "slo_violation_s": 30.5
+   },
+   "apps": {
+    "replica_hours": 2.8531249999999995,
+    "slo_violation_s": 93.5
+   }
+  }
+ }
+}

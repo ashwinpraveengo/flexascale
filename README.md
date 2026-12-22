@@ -9,6 +9,10 @@
 > * `docs/learning/FLEXASCALE_DASHBOARD_COMPLETE_GUIDE.md` — how to operate every page and control of the dashboard.
 > * `reports/final_readiness_report.md` §00 — the final verification status of every component.
 
+> **0.7 (2026-12-22, in progress):** independent recovery service, dependency discovery, latency-aware hybrid controller, new Helm
+> chart, EKS files. The controller is tested in simulation only and does not consistently beat a tuned HPA. Status and
+> evidence: [docs/PROGRESS.md](docs/PROGRESS.md).
+
 > **Final release (2026-10-26).** Review/presentation quick start: `./scripts/start_review.sh --demo`, then open
 > http://127.0.0.1:8090/ (FlexaScale control center; see the top of [RUNNING.md](RUNNING.md)). Project summary, demo runbook and
 > viva notes are in `docs/`. Verified status of every component: `reports/final_readiness_report.md`.

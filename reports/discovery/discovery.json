@@ -1,0 +1,52 @@
+{
+ "when": "2026-12-22T21:17:31+0530",
+ "environment": "services as local processes, objects in a real kube-apiserver v1.31 (envtest); a counting proxy stands in for the mesh",
+ "all_passed": true,
+ "wall_s": 45.3,
+ "results": [
+  {
+   "application": "shop",
+   "services": 16,
+   "source": "per-service call counts in Istio's format; the gateway's own counter",
+   "edges_before_traffic": [],
+   "calls_made_between_services": 24,
+   "edges_observed": 24,
+   "missed": [],
+   "invented": [],
+   "in_hand_written_topology_but_not_exercised": [
+    [
+     "cart-service",
+     "inventory-service"
+    ]
+   ],
+   "observed_but_missing_from_hand_written_topology": [],
+   "no_evidence": [],
+   "datastores": {},
+   "passed": true,
+   "load": {
+    "requests": 328,
+    "failed": 5
+   },
+   "without_a_mesh": {
+    "edges_observed": 9,
+    "all_true": true,
+    "reported_without_evidence": 6
+   }
+  },
+  {
+   "application": "bookstore",
+   "services": 5,
+   "source": "the services' own OpenTelemetry HTTP client metric",
+   "edges_before_traffic": [],
+   "calls_made_between_services": 5,
+   "edges_observed": 5,
+   "missed": [],
+   "invented": [],
+   "in_hand_written_topology_but_not_exercised": [],
+   "observed_but_missing_from_hand_written_topology": [],
+   "no_evidence": [],
+   "datastores": {},
+   "passed": true
+  }
+ ]
+}

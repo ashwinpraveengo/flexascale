@@ -7,6 +7,11 @@ time. Acquisition and renewal use ``kubectl replace`` with the Lease's
 concurrency enforced by the API server). An expired lease (holder stopped
 renewing) can be taken over; a live lease held by someone else cannot.
 
+Every ownership term has a fencing token, ``<identity>:<leaseTransitions>``. HPAs
+are frozen under that token, and each write is preceded by :meth:`ControllerLease.fence`,
+which re-reads the Lease. A process that was paused past its lease (or cut off from
+the API) therefore cannot keep writing after someone else has taken over.
+
 This complements the per-Deployment HPA freeze: the Lease prevents two
 FlexaScale instances from fighting, the freeze prevents FlexaScale and the
 HPA controller from fighting.
@@ -80,6 +85,66 @@ class ControllerLease:
         self.kube = kube or Kube()
         self.held = False
         self.last_error: Optional[str] = None
+        self.transitions: Optional[int] = None
+        self.lost = False
+        """True once another holder (or a released/expired term) was *observed*; False for a mere API failure."""
+        self._deadline = float("-inf")
+
+    @property
+    def token(self) -> Optional[str]:
+        """Fencing token of the current term."""
+        return f"{self.identity}:{self.transitions}" if self.transitions is not None else None
+
+    def locally_valid(self) -> bool:
+        """The last confirmed renewal is recent enough that nobody can have taken the lease (monotonic clock)."""
+        return self.held and time.monotonic() < self._deadline
+
+    def _won(self, obj: Dict[str, Any], started: float) -> bool:
+        self.held, self.lost, self.last_error = True, False, None
+        self.transitions = int(obj["spec"].get("leaseTransitions", 0) or 0)
+        self._deadline = started + self.duration
+        return True
+
+    def _is_mine(self, obj: Optional[Dict[str, Any]]) -> bool:
+        spec = (obj or {}).get("spec", {})
+        return (spec.get("holderIdentity") or None) == self.identity and self.transitions is not None \
+            and int(spec.get("leaseTransitions", 0) or 0) == self.transitions
+
+    def renew(self) -> bool:
+        """
+        Extend the *current* term. Unlike :meth:`acquire` it never starts a new one. On False, ``lost`` tells whether
+        the term is over (someone else holds or released the lease) or the API just could not be reached.
+        """
+        started = time.monotonic()
+        obj, err = self.kube.lookup("lease", self.namespace, self.name)
+        if err is not None:
+            self.last_error = err
+            return False
+        if not self._is_mine(obj):
+            holder = ((obj or {}).get("spec", {}) or {}).get("holderIdentity")
+            self.held, self.lost = False, True
+            self.last_error = f"lease held by '{holder}'" if holder else "lease released or deleted"
+            return False
+        manifest = self._manifest(obj, self.identity, acquire=False)
+        res = self.kube.replace(manifest)
+        if res.ok:
+            return self._won(manifest, started)
+        self.last_error = res.stderr
+        return False
+
+    def fence(self) -> Optional[str]:
+        """The token if the API server confirms this term still owns the lease, else None. Call right before writing."""
+        if not self.locally_valid():
+            return None
+        obj, err = self.kube.lookup("lease", self.namespace, self.name)
+        if err is not None:
+            self.last_error = err
+            return None
+        if not self._is_mine(obj):
+            self.held, self.lost = False, True
+            self.last_error = "lease lost"
+            return None
+        return self.token
 
     def _get(self) -> Optional[Dict[str, Any]]:
         return self.kube.get_json("lease", self.namespace, name=self.name)
@@ -114,13 +179,19 @@ class ControllerLease:
         return {"apiVersion": "coordination.k8s.io/v1", "kind": "Lease", "metadata": metadata, "spec": spec}
 
     def acquire(self) -> bool:
-        """Take or renew the lease. Returns False when another live holder owns it."""
-        obj = self._get()
+        """Take the lease (a new term) or renew it if it is already ours. False when a live holder owns it."""
+        started = time.monotonic()
+        obj, err = self.kube.lookup("lease", self.namespace, self.name)
+        if err is not None:
+            self.last_error = err
+            return False
         if obj is None:
-            res = self.kube.create(self._manifest(None, self.identity, acquire=True))
-            self.held = res.ok
-            self.last_error = None if res.ok else res.stderr
-            return self.held
+            manifest = self._manifest(None, self.identity, acquire=True)
+            res = self.kube.create(manifest)
+            if res.ok:
+                return self._won(manifest, started)
+            self.held, self.last_error = False, res.stderr
+            return False
 
         spec = obj.get("spec", {})
         holder = spec.get("holderIdentity") or None
@@ -133,14 +204,13 @@ class ControllerLease:
             self.last_error = f"lease held by '{holder}'"
             return False
 
-        res = self.kube.replace(self._manifest(obj, self.identity, acquire=not mine))
-        self.held = res.ok
-        self.last_error = None if res.ok else res.stderr
-        if not res.ok:
-            logger.warning("[LEASE] %s on %s/%s failed: %s", "renew" if mine else "acquire", self.namespace, self.name, res.stderr)
-        return self.held
-
-    renew = acquire
+        manifest = self._manifest(obj, self.identity, acquire=not mine)
+        res = self.kube.replace(manifest)
+        if res.ok:
+            return self._won(manifest, started)
+        self.held, self.last_error = False, res.stderr
+        logger.warning("[LEASE] %s on %s/%s failed: %s", "renew" if mine else "acquire", self.namespace, self.name, res.stderr)
+        return False
 
     def release(self) -> bool:
         """Give the lease up (only if we hold it)."""

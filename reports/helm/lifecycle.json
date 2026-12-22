@@ -1,0 +1,135 @@
+{
+  "when": "2026-12-22T18:46:00+0530",
+  "environment": "helm v3.16 against a real kube-apiserver v1.31 (envtest); pods as local processes",
+  "not_verified": [
+    "container images",
+    "scheduling and anti-affinity",
+    "kubelet probes",
+    "node failure"
+  ],
+  "wall_s": 41.9,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "install without the required values is refused",
+      "passed": true
+    },
+    {
+      "check": "install in observe mode",
+      "passed": true,
+      "detail": "NAME: fs"
+    },
+    {
+      "check": "observe: operator is ready and sees every service",
+      "passed": true
+    },
+    {
+      "check": "observe: nothing is changed",
+      "passed": true
+    },
+    {
+      "check": "observe: the operator's account cannot write",
+      "passed": true
+    },
+    {
+      "check": "upgrade to live",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "live: every HPA is owned by FlexaScale",
+      "passed": true,
+      "seen": {
+        "billing": [
+          2,
+          2,
+          "flexascale-orders"
+        ],
+        "edge": [
+          2,
+          2,
+          "flexascale-orders"
+        ],
+        "stock": [
+          2,
+          2,
+          "flexascale-orders"
+        ]
+      }
+    },
+    {
+      "check": "live: two recovery replicas, one active",
+      "passed": true
+    },
+    {
+      "check": "live: no access to secrets, other namespaces, other leases, or delete",
+      "passed": true
+    },
+    {
+      "check": "operator killed: recovery restores every HPA (chart's own RBAC)",
+      "passed": true,
+      "seconds": 7.8
+    },
+    {
+      "check": "recovery wrote Kubernetes events",
+      "passed": true
+    },
+    {
+      "check": "restarted operator takes over again as a new term",
+      "passed": true
+    },
+    {
+      "check": "upgrade to Auto mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback to observe hands everything back",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "uninstall while live leaves the application as it was",
+      "passed": true,
+      "seen": {
+        "billing": [
+          1,
+          4,
+          null
+        ],
+        "edge": [
+          2,
+          9,
+          null
+        ],
+        "stock": [
+          1,
+          6,
+          null
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "check": "every Helm change stopped the operator cleanly, and the operator itself restored the HPAs",
+      "passed": true,
+      "killed": [],
+      "shutdowns": [
+        3,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "check": "the application's Deployments still exist",
+      "passed": true,
+      "replicas": {
+        "billing": 2,
+        "edge": 2,
+        "stock": 2
+      }
+    }
+  ]
+}

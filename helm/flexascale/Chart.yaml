@@ -1,9 +1,9 @@
 apiVersion: v2
 name: flexascale
-description: FlexaScale - GNN + PPO autoscaling operator for Kubernetes microservices (observation-only by default)
+description: FlexaScale - latency- and dependency-aware autoscaling operator with an independent recovery service for Kubernetes microservices (observation-only by default)
 type: application
-version: 0.5.1
-appVersion: "0.6.0"
+version: 0.7.0
+appVersion: "0.7.0"
 keywords:
   - autoscaling
   - reinforcement-learning

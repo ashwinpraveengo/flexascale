@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: {{ include "flexascale.image" (dict "root" . "img" .Values.image) | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command:
             - python3

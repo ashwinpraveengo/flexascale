@@ -72,6 +72,10 @@ class ServiceSpec:
     min_replicas: int = 1
     max_replicas: int = 10
     serial: bool = False        # one request at a time per replica (blocking handler)
+    # v10: requests that hold the pod while waiting, e.g. a synchronous database call in an async handler.
+    concurrency: float = 0.0    # requests a pod can work on at once (0 = not modelled, as in v7-v9)
+    hold_ms: float = 0.0        # time a request occupies the pod besides the shared datastore
+    db_ms: float = 0.0          # time it needs in the shared datastore at no load
 
 
 @dataclass
@@ -82,6 +86,10 @@ class AppSpec:
     fanout: Dict[str, float] = field(default_factory=dict)
     """'caller->callee' -> fraction of the caller's requests that call the callee (excess-latency weight)."""
     entry: str = "api-gateway"
+    db_servers: float = 0.0
+    """v10: parallel queries the shared datastore can execute (0 = no shared datastore, as in v7-v9)."""
+    db_conn_penalty: float = 0.0
+    """v10: relative slowdown of every query per open request beyond ``db_servers`` (contention, context switches)."""
 
     def index(self) -> Dict[str, int]:
         return {s.name: i for i, s in enumerate(self.services)}
@@ -99,7 +107,8 @@ class AppSpec:
     def from_json(cls, d: Dict[str, Any]) -> "AppSpec":
         return cls(name=d["name"], services=[ServiceSpec(**s) for s in d["services"]],
                    edges=[tuple(e) for e in d["edges"]], fanout=dict(d.get("fanout") or {}),
-                   entry=d.get("entry", "api-gateway"))
+                   entry=d.get("entry", "api-gateway"), db_servers=float(d.get("db_servers", 0.0)),
+                   db_conn_penalty=float(d.get("db_conn_penalty", 0.0)))
 
     @classmethod
     def load(cls, path: str | Path) -> "AppSpec":
@@ -181,6 +190,14 @@ class TwinSim:
         self.serial = np.array([s.serial for s in app.services])
         self.lo = np.array([s.min_replicas for s in app.services])
         self.hi = np.array([s.max_replicas for s in app.services])
+        self.conc = np.array([s.concurrency for s in app.services], dtype=float)
+        self.hold = np.array([s.hold_ms for s in app.services]) / 1000.0
+        self.db = np.array([s.db_ms for s in app.services]) / 1000.0
+        self.blocking = bool((self.conc > 0).any())
+        self.loop_q = np.zeros(self.n)             # requests waiting for a free slot
+        self.db_factor = 1.0
+        self.capacity_scale: Dict[str, float] = {}
+        """Fault injection: service name -> multiplier on its request times (e.g. a degraded payment provider); 'db' too."""
         self.startup = startup_ticks
         # callers before callees is not guaranteed; latency is resolved callees-first by topological order
         self.callees: List[List[Tuple[int, float]]] = [[] for _ in range(self.n)]
@@ -198,6 +215,8 @@ class TwinSim:
         self.prom_rps = MetricView(self.n, PROM_WINDOW_TICKS, PROM_SCRAPE_TICKS, phase=ph)
         self.prom_lat = MetricView(self.n, PROM_WINDOW_TICKS, PROM_SCRAPE_TICKS, phase=ph)
         self.prom_lat.hist.clear()
+        self.prom_p95 = MetricView(1, PROM_WINDOW_TICKS, PROM_SCRAPE_TICKS, phase=ph)  # end-to-end p95, as from a histogram
+        self.prom_p95.hist.clear()
         self.ms_cpu = MetricView(self.n, MS_RESOLUTION_TICKS, MS_RESOLUTION_TICKS, idle=idle_cpu,
                                  phase=int(self.rng.integers(0, MS_RESOLUTION_TICKS)))
         self.log: Dict[str, List[Any]] = {k: [] for k in ("desired", "ready", "cpu", "lat", "e2e_p95", "e2e_mean",
@@ -269,6 +288,9 @@ class TwinSim:
             self._throttle = min(1.0, factor)
             lam = np.where(keep, lam, lam * self._throttle)
         ready = np.maximum(self.ready(), 0)
+        lam_in, loop_ms = lam, np.zeros(self.n)
+        if self.blocking:
+            lam, loop_ms = self._event_loop(lam, ready, t)
         cap = ready * self.limit                       # cores
         work = self.c * lam * TICK_S + self.idle * ready * TICK_S + self.backlog
         served = np.minimum(work, cap * TICK_S)
@@ -286,17 +308,20 @@ class TwinSim:
         # serial handlers: a burst within a tick queues behind one request per replica
         burst = np.where(self.serial & (ready > 0), svc_ms * np.maximum(0.0, lam * TICK_S / np.maximum(ready, 1) - 1) / 2.0
                          * np.minimum(1.0, self.c * lam / np.maximum(cap, 1e-9)), 0.0)
-        own = self.base + ps + 1000.0 * wait_s + burst
+        own = self.base + ps + 1000.0 * wait_s + burst + loop_ms
         lat = own.copy()
         for i in self.order:
             for j, f in self.callees[i]:
                 lat[i] += f * max(0.0, lat[j] - self.base[j])
         fail = np.clip((wait_s - REQUEST_TIMEOUT_S) / REQUEST_TIMEOUT_S, 0.0, 1.0)
-        e2e_mean, e2e_p95, fail_frac = self._e2e(lat, fail, lam)
+        if self.blocking:
+            fail = np.maximum(fail, np.clip((loop_ms / 1000.0 - REQUEST_TIMEOUT_S) / REQUEST_TIMEOUT_S, 0.0, 1.0))
+        e2e_mean, e2e_p95, fail_frac = self._e2e(lat, fail, lam_in)
         self._prev_e2e_mean = e2e_mean
         self.prom_cpu.update(cpu_used)
         self.prom_rps.update(lam)
         self.prom_lat.update(lat, weights=lam)
+        self.prom_p95.update(np.array([e2e_p95]), weights=np.array([max(e2e_now, 1e-9)]))
         self.ms_cpu.update(cpu_used)
         for k, v in (("desired", np.array([len(p) for p in self.pods])), ("ready", ready), ("cpu", cpu_used), ("lat", lat),
                      ("e2e_p95", e2e_p95), ("e2e_mean", e2e_mean), ("fail_frac", fail_frac), ("rps", float(self.wl.e2e_rps[t]) * self._throttle),
@@ -305,6 +330,35 @@ class TwinSim:
             self.log[k].append(v)
         self.t += 1
         return {"u": u, "lat": lat, "e2e_p95": e2e_p95}
+
+    def _event_loop(self, lam: np.ndarray, ready: np.ndarray, t: int) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        Requests occupy a slot of their pod for ``hold + db`` seconds; database time grows with the total query load and
+        with the number of open requests. Returns the rate that is actually served (a choked service serves, and
+        therefore burns, less: the trap of docs/POLICY_V8.md) and the extra latency in ms.
+        """
+        scale = np.array([self.capacity_scale.get(s.name, 1.0) for s in self.app.services])
+        on = self.conc > 0
+        slots = np.where(on, np.maximum(ready, 0) * self.conc, np.inf)
+        hold = np.where(on, (self.hold + self.db * self.db_factor) * scale, 0.0)
+        cap = np.where(on, slots * TICK_S / np.maximum(hold, 1e-6), np.inf)
+        users, e2e = float(self.wl.users[t]), max(float(self.wl.e2e_rps[t]), 1e-9)
+        arrive = self.loop_q + lam * TICK_S
+        served = np.minimum(arrive, cap)
+        waiting = users * np.minimum(1.0, self.wl.rates[t] / e2e)     # closed loop: one outstanding request per user
+        self.loop_q = np.where(on, np.minimum(arrive - served, waiting), 0.0)
+        u = np.where(on, served / np.maximum(cap, 1e-9), 0.0)
+        extra = np.where(on, hold * u / (1.0 - np.minimum(u, 0.95)) * 0.5 + self.loop_q * hold / np.maximum(slots, 1e-9), 0.0)
+        extra = extra + (hold - (self.hold + self.db))                # slower queries, degraded dependency
+        rate = np.where(on, served / TICK_S, lam)
+        if self.app.db_servers > 0:
+            load = float((rate * self.db).sum()) / self.app.db_servers * self.capacity_scale.get("db", 1.0)
+            busy = np.minimum(np.where(np.isfinite(slots), slots, 0.0), rate * hold + self.loop_q)
+            open_req = float(busy[self.db > 0].sum())
+            target = (1.0 / (1.0 - min(load, 0.95)) + self.app.db_conn_penalty * max(0.0, open_req - self.app.db_servers)) \
+                * self.capacity_scale.get("db", 1.0)
+            self.db_factor += 0.5 * (target - self.db_factor)          # settles over a few ticks
+        return rate, 1000.0 * np.maximum(0.0, np.where(on, extra, 0.0))
 
     def _e2e(self, lat: np.ndarray, fail: np.ndarray, lam: np.ndarray) -> Tuple[float, float, float]:
         if self.wl.classes:
@@ -358,7 +412,7 @@ class TwinSim:
     def prometheus(self) -> Dict[str, np.ndarray]:
         """What the FlexaScale operator reads: 1-minute rates, scraped every 30 s (per service totals)."""
         return {"cpu_cores": self.prom_cpu.value.copy(), "rps": self.prom_rps.value.copy(),
-                "latency_ms": self.prom_lat.value.copy()}
+                "latency_ms": self.prom_lat.value.copy(), "e2e_p95_ms": self.prom_p95.value.copy()}
 
     def metrics_server_cpu_pct(self) -> np.ndarray:
         """What native HPA reads: mean CPU per ready pod as % of request, 60 s resolution."""

@@ -1,0 +1,796 @@
+{
+ "protocol": "docs/POLICY_V10.md section 7",
+ "families": {
+  "hpa_tuned": {
+   "selected": {
+    "cost_at_slo": {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 58.0,
+      "window": 15.0
+     },
+     "val": -1.108163310238771,
+     "val_before": -1.716120382808354
+    }
+   },
+   "finalists": [
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 58.0,
+      "window": 15.0
+     },
+     "val": -1.108163310238771
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 64.0,
+      "window": 15.0
+     },
+     "val": -1.137011560855341
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 78.0,
+      "window": 60.0
+     },
+     "val": -1.623089465536484
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "val": -1.716120382808354
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "val": -1.716120382808354
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "val": -1.716120382808354
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "val": -1.716120382808354
+    },
+    {
+     "family": "hpa_tuned",
+     "params": {
+      "target": 93.0,
+      "window": 15.0
+     },
+     "val": -1.716120382808354
+    }
+   ]
+  },
+  "hpa_per_service": {
+   "selected": {
+    "cost_at_slo": {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.2,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.01,
+       "order-service": 0.66,
+       "payment-service": 0.81,
+       "pricing-service": 1.8,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 1.37,
+       "search-service": 0.77,
+       "shipping-service": 1.04,
+       "user-service": 0.88,
+       "wishlist-service": 1.16
+      }
+     },
+     "val": -1.0449788664313835,
+     "val_before": -1.0814681539189748
+    }
+   },
+   "finalists": [
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.09,
+       "cart-service": 1.27,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 1.01,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 1.01,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 0.61,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 0.88,
+       "wishlist-service": 0.78
+      }
+     },
+     "val": -1.0878332876399444
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.03,
+       "cart-service": 1.27,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 0.68,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 0.68,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 1.06,
+       "search-service": 0.9,
+       "shipping-service": 0.79,
+       "user-service": 0.88,
+       "wishlist-service": 0.78
+      }
+     },
+     "val": -1.0895422127449743
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.03,
+       "cart-service": 1.14,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 0.77,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 0.68,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 0.98,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 0.88,
+       "wishlist-service": 0.78
+      }
+     },
+     "val": -1.0918659047625243
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.0,
+       "cart-service": 1.0,
+       "catalog-service": 1.2,
+       "fraud-service": 1.0,
+       "inventory-service": 1.0,
+       "notification-service": 1.01,
+       "order-service": 0.66,
+       "payment-service": 0.81,
+       "pricing-service": 1.8,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 1.37,
+       "search-service": 0.77,
+       "shipping-service": 1.04,
+       "user-service": 0.88,
+       "wishlist-service": 1.16
+      }
+     },
+     "val": -1.0449788664313835
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 0.93,
+       "cart-service": 1.27,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 0.94,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 0.68,
+       "promotion-service": 1.26,
+       "recommendation-service": 1.33,
+       "review-service": 0.61,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 0.88,
+       "wishlist-service": 0.76
+      }
+     },
+     "val": -1.0958523187837346
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 15.0,
+      "mult": {
+       "api-gateway": 1.6,
+       "cart-service": 1.27,
+       "catalog-service": 1.0,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 1.01,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 1.63,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 0.61,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 0.88,
+       "wishlist-service": 1.24
+      }
+     },
+     "val": -1.088104509492213
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 60.0,
+      "mult": {
+       "api-gateway": 0.96,
+       "cart-service": 1.27,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.06,
+       "notification-service": 1.18,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 1.08,
+       "promotion-service": 1.15,
+       "recommendation-service": 1.33,
+       "review-service": 0.77,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 1.2,
+       "wishlist-service": 1.25
+      }
+     },
+     "val": -1.0937364133226408
+    },
+    {
+     "family": "hpa_per_service",
+     "params": {
+      "frac": 0.16,
+      "window": 30.0,
+      "mult": {
+       "api-gateway": 1.6,
+       "cart-service": 1.27,
+       "catalog-service": 1.59,
+       "fraud-service": 0.72,
+       "inventory-service": 1.13,
+       "notification-service": 1.01,
+       "order-service": 0.78,
+       "payment-service": 0.81,
+       "pricing-service": 0.68,
+       "promotion-service": 1.28,
+       "recommendation-service": 1.33,
+       "review-service": 0.61,
+       "search-service": 1.25,
+       "shipping-service": 0.66,
+       "user-service": 0.88,
+       "wishlist-service": 0.78
+      }
+     },
+     "val": -1.0814681539189748
+    }
+   ]
+  },
+  "hpa_custom": {
+   "selected": {
+    "cost_at_slo": {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.2
+     },
+     "val": -0.9306719841921187,
+     "val_before": -0.9562757245797457
+    }
+   },
+   "finalists": [
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 2.8
+     },
+     "val": -0.9594229290423356
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.2
+     },
+     "val": -0.9306719841921187
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.2
+     },
+     "val": -0.9306719841921187
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.2
+     },
+     "val": -0.9306719841921187
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.3
+     },
+     "val": -0.9562757245797457
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.3
+     },
+     "val": -0.9562757245797457
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.3
+     },
+     "val": -0.9562757245797457
+    },
+    {
+     "family": "hpa_custom",
+     "params": {
+      "target": 201.0,
+      "window": 15.0,
+      "inflight": 3.3
+     },
+     "val": -0.9562757245797457
+    }
+   ]
+  },
+  "limit_rule": {
+   "selected": {
+    "cost_at_slo": {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.17,
+      "down": 0.13
+     },
+     "val": -1.568405031996906,
+     "val_before": -1.6536858213899617
+    }
+   },
+   "finalists": [
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.17,
+      "down": 0.13
+     },
+     "val": -1.568405031996906
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.19,
+      "down": 0.14
+     },
+     "val": -1.5790138941838818
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.2,
+      "down": 0.09
+     },
+     "val": -1.6550092739075706
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.19,
+      "down": 0.05
+     },
+     "val": -1.604268329959763
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.21,
+      "down": 0.17
+     },
+     "val": -1.6519228985767473
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.21,
+      "down": 0.16
+     },
+     "val": -1.6536858213899617
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.21,
+      "down": 0.16
+     },
+     "val": -1.6536858213899617
+    },
+    {
+     "family": "limit_rule",
+     "params": {
+      "up": 0.21,
+      "down": 0.16
+     },
+     "val": -1.6536858213899617
+    }
+   ]
+  },
+  "hybrid": {
+   "selected": {
+    "cost_at_slo": {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.1,
+      "slo_margin": 1.0,
+      "slo_cpu_target": 0.12,
+      "slo_min_excess_ms": 5.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 4.81,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.49,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 1.6,
+      "down_window_s": 60.0,
+      "shared_mode": "serial",
+      "relax_target": 0.52,
+      "relax_use": 0.25,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.929037709799289,
+     "val_before": -0.9695674527243445
+    }
+   },
+   "finalists": [
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.189,
+      "slo_margin": 0.8,
+      "slo_cpu_target": null,
+      "slo_min_excess_ms": 5.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 1.89,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.72,
+      "min_improvement": 0.25,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 2.0,
+      "down_window_s": 60.0,
+      "shared_mode": "block",
+      "relax_target": 0.58,
+      "relax_use": 0.35,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.9644615878671685
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.41,
+      "cpu_down": 0.068,
+      "slo_margin": 0.6,
+      "slo_cpu_target": 0.112,
+      "slo_min_excess_ms": 15.0,
+      "capacity_plan": true,
+      "horizon_s": 60.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.4,
+      "latency_up": 3.5,
+      "min_overlap": 0.66,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.53,
+      "min_improvement": 0.4,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "target_inflation": 2.0,
+      "down_window_s": 30.0,
+      "shared_mode": "off",
+      "relax_target": 0.75,
+      "relax_use": 0.25,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.2,
+      "risk_check": true,
+      "risk_improvement": 0.2
+     },
+     "signal": "p95",
+     "val": -1.0142348013408045
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.31,
+      "cpu_down": 0.125,
+      "slo_margin": 0.6,
+      "slo_cpu_target": null,
+      "slo_min_excess_ms": 15.0,
+      "capacity_plan": false,
+      "horizon_s": 60.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.61,
+      "latency_up": 2.94,
+      "min_overlap": 2.11,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.76,
+      "min_improvement": 0.1,
+      "backoff_s": 1200.0,
+      "settle_s": 75.0,
+      "latency_step": 1,
+      "target_inflation": 2.5,
+      "down_window_s": 30.0,
+      "shared_mode": "block",
+      "relax_target": 0.77,
+      "relax_use": 0.25,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.1,
+      "risk_check": false,
+      "risk_improvement": 0.1
+     },
+     "signal": "p95",
+     "val": -0.9783825022756214
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.189,
+      "slo_margin": 0.8,
+      "slo_cpu_target": null,
+      "slo_min_excess_ms": 40.0,
+      "capacity_plan": true,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 1.44,
+      "min_excess_ms": 40.0,
+      "downstream_share": 0.72,
+      "min_improvement": 0.4,
+      "backoff_s": 300.0,
+      "settle_s": 60.0,
+      "latency_step": 2,
+      "target_inflation": 2.0,
+      "down_window_s": 60.0,
+      "shared_mode": "block",
+      "relax_target": 0.52,
+      "relax_use": 0.35,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.1,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.9655379324778318
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.1,
+      "slo_margin": 1.0,
+      "slo_cpu_target": 0.12,
+      "slo_min_excess_ms": 5.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 0.5,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 4.81,
+      "min_excess_ms": 150.0,
+      "downstream_share": 0.49,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 1.6,
+      "down_window_s": 60.0,
+      "shared_mode": "serial",
+      "relax_target": 0.52,
+      "relax_use": 0.25,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.929037709799289
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.189,
+      "slo_margin": 0.8,
+      "slo_cpu_target": null,
+      "slo_min_excess_ms": 40.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 0.43,
+      "min_excess_ms": 20.0,
+      "downstream_share": 0.72,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 1.3,
+      "down_window_s": 60.0,
+      "shared_mode": "off",
+      "relax_target": 0.52,
+      "relax_use": 0.35,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.9294602582026787
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.1,
+      "slo_margin": 0.8,
+      "slo_cpu_target": 0.12,
+      "slo_min_excess_ms": 5.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 4.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.72,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 2.0,
+      "down_window_s": 60.0,
+      "shared_mode": "block",
+      "relax_target": 0.52,
+      "relax_use": 0.35,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.2
+     },
+     "signal": "p95",
+     "val": -0.948642606296094
+    },
+    {
+     "family": "hybrid",
+     "params": {
+      "cpu_target": 0.27,
+      "cpu_down": 0.189,
+      "slo_margin": 0.8,
+      "slo_cpu_target": null,
+      "slo_min_excess_ms": 40.0,
+      "capacity_plan": false,
+      "horizon_s": 20.0,
+      "max_growth": 1.0,
+      "latency_ok": 1.95,
+      "latency_up": 6.19,
+      "min_overlap": 4.81,
+      "min_excess_ms": 80.0,
+      "downstream_share": 0.72,
+      "min_improvement": 0.25,
+      "backoff_s": 1200.0,
+      "settle_s": 60.0,
+      "latency_step": 3,
+      "target_inflation": 2.0,
+      "down_window_s": 60.0,
+      "shared_mode": "block",
+      "relax_target": 0.52,
+      "relax_use": 0.35,
+      "relax_memory_s": 900.0,
+      "risk_share": 0.05,
+      "risk_check": false,
+      "risk_improvement": 0.05
+     },
+     "signal": "p95",
+     "val": -0.9695674527243445
+    }
+   ]
+  }
+ }
+}

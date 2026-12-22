@@ -1,0 +1,164 @@
+{{- if and .Values.recovery.enabled (eq .Values.policy.mode "live") }}
+{{- $sel := dict "app.kubernetes.io/name" "flexascale" "app.kubernetes.io/instance" .Release.Name "app.kubernetes.io/component" "recovery" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-recovery
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+    app.kubernetes.io/component: recovery
+spec:
+  replicas: {{ .Values.recovery.replicas }}
+  strategy:
+    rollingUpdate: {maxUnavailable: 1, maxSurge: 0}   # with required anti-affinity a surge pod may have no node
+  selector:
+    matchLabels: {{- toYaml $sel | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "flexascale.labels" . | nindent 8 }}
+        app.kubernetes.io/component: recovery
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8081"
+    spec:
+      serviceAccountName: {{ .Release.Name }}-recovery
+      terminationGracePeriodSeconds: 10
+      {{- with .Values.recovery.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.recovery.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      # A lost node should not hold these pods for the default 5 minutes.
+      tolerations:
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
+        {{- with .Values.recovery.tolerations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      affinity:
+        podAntiAffinity:
+          {{- if eq .Values.recovery.antiAffinity "required" }}
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector: {matchLabels: {{ toJson $sel }}}
+          {{- end }}
+          preferredDuringSchedulingIgnoredDuringExecution:
+            {{- if eq .Values.recovery.antiAffinity "preferred" }}
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector: {matchLabels: {{ toJson $sel }}}
+            {{- end }}
+            # ... and at least one of them away from the operator
+            - weight: 50
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/instance: {{ .Release.Name }}
+                    app.kubernetes.io/component: operator
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {{ toJson $sel }}}
+      securityContext: {{- include "flexascale.podSecurity" . | nindent 8 }}
+      containers:
+        - name: recovery
+          image: {{ include "flexascale.image" (dict "root" . "img" .Values.recovery.image) | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - --namespace={{ .Values.policy.namespace }}
+            - --app={{ .Values.policy.name }}
+            - --grace-seconds={{ .Values.recovery.graceSeconds }}
+            - --poll-seconds={{ .Values.recovery.pollSeconds }}
+            - --leader-lease-seconds={{ .Values.recovery.leaderLeaseSeconds }}
+            - --port=8081
+          env:
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          ports:
+            - {name: metrics, containerPort: 8081}
+          readinessProbe:
+            httpGet: {path: /readyz, port: metrics}
+            periodSeconds: 5
+          livenessProbe:              # an API outage does not fail this probe: restarting would not help
+            httpGet: {path: /healthz, port: metrics}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext: {{- include "flexascale.containerSecurity" . | nindent 12 }}
+          resources: {{- toYaml .Values.recovery.resources | nindent 12 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-recovery
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {{- toYaml $sel | nindent 6 }}
+{{- if .Values.rbac.create }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-recovery
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+---
+# Only what a restore needs, only in the application's namespace. Separate from the operator's account.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-recovery
+  namespace: {{ .Values.policy.namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    verbs: ["patch"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    resourceNames: ["flexascale-{{ .Values.policy.name }}", "flexascale-{{ .Values.policy.name }}-recovery"]
+    verbs: ["get", "update"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-recovery
+  namespace: {{ .Values.policy.namespace }}
+  labels:
+    {{- include "flexascale.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ .Release.Name }}-recovery
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Release.Name }}-recovery
+    namespace: {{ .Release.Namespace }}
+{{- end }}
+{{- end }}

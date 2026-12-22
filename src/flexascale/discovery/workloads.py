@@ -19,15 +19,18 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional
 
 from flexascale.config.app_policy import DATASTORE_IMAGE_MARKERS, AppPolicy
+from flexascale.k8s import annotations
 from flexascale.k8s.kube import Kube, parse_cpu, parse_memory
 
 logger = logging.getLogger(__name__)
 
-ANNOTATION_ORIGINAL_MIN = "flexascale.io/original-min-replicas"
-ANNOTATION_ORIGINAL_MAX = "flexascale.io/original-max-replicas"
-ANNOTATION_FROZEN_BY = "flexascale.io/frozen-by"
+ANNOTATION_ORIGINAL_MIN = annotations.ORIGINAL_MIN
+ANNOTATION_ORIGINAL_MAX = annotations.ORIGINAL_MAX
+ANNOTATION_FROZEN_BY = annotations.FROZEN_BY
+ANNOTATION_FROZEN_AT = annotations.FROZEN_AT
+ANNOTATION_OWNER_TOKEN = annotations.OWNER_TOKEN
 # Set on a Deployment with no HPA before FlexaScale first scales it; consumed on restore.
-ANNOTATION_ORIGINAL_REPLICAS = "flexascale.io/original-replicas"
+ANNOTATION_ORIGINAL_REPLICAS = annotations.ORIGINAL_REPLICAS
 # Set on an HPA whose spec.behavior the lab changed for one run (JSON, "null" = unset); consumed on restore.
 ANNOTATION_ORIGINAL_BEHAVIOR = "flexascale.io/original-behavior"
 # Set on an HPA whose spec.metrics (CPU target) the lab changed for one run (JSON list); consumed on restore.
@@ -45,6 +48,7 @@ class HPAInfo:
     original_min_replicas: Optional[int] = None
     original_max_replicas: Optional[int] = None
     frozen_by: Optional[str] = None
+    owner_token: Optional[str] = None
 
     @property
     def frozen(self) -> bool:
@@ -72,6 +76,7 @@ class HPAInfo:
             original_min_replicas=_int(ann.get(ANNOTATION_ORIGINAL_MIN)),
             original_max_replicas=_int(ann.get(ANNOTATION_ORIGINAL_MAX)),
             frozen_by=ann.get(ANNOTATION_FROZEN_BY),
+            owner_token=ann.get(ANNOTATION_OWNER_TOKEN),
         )
 
 
@@ -96,7 +101,7 @@ class WorkloadInfo:
 
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)
-        data["hpa"] = asdict(self.hpa) if self.hpa else None
+        data["hpa"] = {**asdict(self.hpa), "frozen": self.hpa.frozen} if self.hpa else None  # asdict skips properties
         return data
 
 

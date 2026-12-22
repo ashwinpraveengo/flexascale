@@ -12,11 +12,15 @@ from __future__ import annotations
 import json
 import logging
 import subprocess
-from typing import Any
+import time
+from datetime import datetime, timezone
+from typing import Any, Callable, Optional
 
 from flexascale.config.safety_config import SafetyConfig
 from flexascale.discovery.workloads import (
+    ANNOTATION_FROZEN_AT,
     ANNOTATION_FROZEN_BY,
+    ANNOTATION_OWNER_TOKEN,
     ANNOTATION_ORIGINAL_BEHAVIOR,
     ANNOTATION_ORIGINAL_MAX,
     ANNOTATION_ORIGINAL_METRICS,
@@ -42,12 +46,19 @@ class HPAManager:
         mock: bool = False,
         kube: Kube | None = None,
         holder: str = "flexascale",
+        fence: Optional[Callable[[], Optional[str]]] = None,
     ) -> None:
+        """
+        ``fence`` (normally ``ControllerLease.fence``) returns the current fencing token, or None when the caller no
+        longer owns the application. With it, every write is conditional: read the object, confirm the lease, then
+        write against the version that was read. A takeover in between changes the object and the write fails.
+        """
         self.config = config or SafetyConfig()
         self.mock = mock
         self.kube = kube or Kube()
         self.holder = holder
         self.last_note: str = ""
+        self.fence = fence
 
         # In-memory state for mock mode / unit tests
         self._mock_replicas: dict[str, int] = {
@@ -112,19 +123,61 @@ class HPAManager:
                 return False
             self.last_note = "no_hpa"
             return True
-        annotations = {ANNOTATION_FROZEN_BY: self.holder}
-        if not hpa.frozen:
-            annotations[ANNOTATION_ORIGINAL_MIN] = str(hpa.min_replicas)
-            annotations[ANNOTATION_ORIGINAL_MAX] = str(hpa.max_replicas)
-        patch = {
-            "metadata": {"annotations": annotations},
-            "spec": {"minReplicas": int(target_replicas), "maxReplicas": int(target_replicas)},
-        }
-        res = self.kube.patch("hpa", hpa.name, self.config.namespace, patch)
-        if not res.ok:
-            logger.error("[HPA] Failed to freeze HPA '%s': %s", hpa.name, res.stderr)
-        self.last_note = "frozen" if res.ok else f"freeze_failed: {res.stderr[:120]}"
-        return res.ok
+        def build(obj: dict[str, Any], token: str | None) -> dict[str, Any] | None:
+            info = HPAInfo.from_object(obj)
+            if info.frozen and info.owner_token == token and info.frozen_by == self.holder \
+                    and info.min_replicas == info.max_replicas == int(target_replicas):
+                return None  # already frozen at this count by this term
+            annotations = {ANNOTATION_FROZEN_BY: self.holder}
+            if token:
+                annotations[ANNOTATION_OWNER_TOKEN] = token
+            if not info.frozen:
+                annotations[ANNOTATION_ORIGINAL_MIN] = str(info.min_replicas)
+                annotations[ANNOTATION_ORIGINAL_MAX] = str(info.max_replicas)
+                annotations[ANNOTATION_FROZEN_AT] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+            return {"metadata": {"annotations": annotations},
+                    "spec": {"minReplicas": int(target_replicas), "maxReplicas": int(target_replicas)}}
+
+        ok = self._write("hpa", hpa.name, build)
+        if not ok:
+            logger.error("[HPA] Failed to freeze HPA '%s': %s", hpa.name, self._write_error)
+        self.last_note = "frozen" if ok else f"freeze_failed: {self._write_error[:120]}"
+        return ok
+
+    _write_error = ""
+
+    def _write(self, kind: str, name: str, build: Callable[[dict[str, Any], Optional[str]], Optional[dict[str, Any]]],
+               fenced: bool = True) -> bool:
+        """
+        Conditional merge patch: read -> confirm lease -> patch against the version read; retried on a conflict (the
+        HPA controller updates status every 15 s, which also changes the version). ``build`` returns None for a no-op.
+        """
+        self._write_error = ""
+        for attempt in range(5):
+            obj, err = self.kube.lookup(kind, self.config.namespace, name)
+            if obj is None:
+                self._write_error = err or "not found"
+                return False
+            token = None
+            if fenced and self.fence is not None:
+                token = self.fence()
+                if token is None:
+                    self._write_error = "fenced: this controller no longer holds the application lease"
+                    return False
+            patch = build(obj, token)
+            if patch is None:
+                return True
+            rv = obj.get("metadata", {}).get("resourceVersion")
+            if rv:
+                patch.setdefault("metadata", {})["resourceVersion"] = rv
+            res = self.kube.patch(kind, name, self.config.namespace, patch)
+            if res.ok:
+                return True
+            self._write_error = res.stderr
+            if not res.conflict:
+                return False
+            time.sleep(0.02 * (attempt + 1))
+        return False
 
     def scale_deployment(self, service_id: str, target_replicas: int) -> bool:
         """
@@ -140,7 +193,18 @@ class HPAManager:
             self._mock_replicas[service_id] = target_replicas
             return True
 
-        res = self.kube.scale(service_id, self.config.namespace, target_replicas)
+        rv = None
+        for attempt in range(5):
+            if self.fence is not None:
+                obj, err = self.kube.lookup("deployment", self.config.namespace, service_id)
+                if obj is None or self.fence() is None:
+                    logger.error("Not scaling '%s': %s", service_id, err or "lease no longer held")
+                    return False
+                rv = obj.get("metadata", {}).get("resourceVersion")
+            res = self.kube.scale(service_id, self.config.namespace, target_replicas, resource_version=rv)
+            if res.ok or not (rv and res.conflict):
+                break
+            time.sleep(0.02 * (attempt + 1))
         if not res.ok:
             logger.error("Failed to scale deployment '%s': %s", service_id, res.stderr)
         return res.ok
@@ -199,44 +263,54 @@ class HPAManager:
                 return HPAInfo.from_object(obj)
         return None
 
-    def restore_hpa(self, hpa: HPAInfo) -> bool:
-        """Restore original bounds of an HPA frozen by FlexaScale and drop the markers."""
+    def restore_hpa(self, hpa: HPAInfo, only_token: str | None = None) -> bool:
+        """
+        Restore original bounds of an HPA frozen by FlexaScale and drop the markers (one atomic patch, idempotent).
+
+        With ``only_token`` the HPA is touched only while it still carries that token, and no lease is needed: undoing
+        one's own freeze is always safe, undoing someone else's never is.
+        """
         if not hpa.frozen:
             return True
-        patch = {
-            "metadata": {
-                "annotations": {
-                    ANNOTATION_ORIGINAL_MIN: None,
-                    ANNOTATION_ORIGINAL_MAX: None,
-                    ANNOTATION_FROZEN_BY: None,
-                }
-            },
-            "spec": {
-                "minReplicas": int(hpa.original_min_replicas),
-                "maxReplicas": int(hpa.original_max_replicas or hpa.original_min_replicas),
-            },
-        }
-        res = self.kube.patch("hpa", hpa.name, self.config.namespace, patch)
-        if res.ok:
-            logger.info(
-                "[HPA] Restored '%s' to original bounds min=%s max=%s",
-                hpa.name,
-                hpa.original_min_replicas,
-                hpa.original_max_replicas,
-            )
-        else:
-            logger.error("[HPA] Failed to restore '%s': %s", hpa.name, res.stderr)
-        self.last_note = "restored" if res.ok else f"restore_failed: {res.stderr[:120]}"
-        return res.ok
+        touched = {"done": False}
 
-    def restore_all_frozen(self) -> list[str]:
-        """Restore every HPA in the namespace that carries FlexaScale freeze markers."""
+        def build(obj: dict[str, Any], _token: str | None) -> dict[str, Any] | None:
+            info = HPAInfo.from_object(obj)
+            if not info.frozen or (only_token is not None and info.owner_token != only_token):
+                return None
+            touched["done"] = True
+            return {
+                "metadata": {"annotations": {k: None for k in (
+                    ANNOTATION_ORIGINAL_MIN, ANNOTATION_ORIGINAL_MAX, ANNOTATION_FROZEN_BY,
+                    ANNOTATION_FROZEN_AT, ANNOTATION_OWNER_TOKEN)}},
+                "spec": {"minReplicas": int(info.original_min_replicas),
+                         "maxReplicas": int(info.original_max_replicas or info.original_min_replicas)},
+            }
+
+        ok = self._write("hpa", hpa.name, build, fenced=only_token is None)
+        if ok and touched["done"]:
+            logger.info("[HPA] Restored '%s' to original bounds min=%s max=%s", hpa.name,
+                        hpa.original_min_replicas, hpa.original_max_replicas)
+        elif not ok:
+            logger.error("[HPA] Failed to restore '%s': %s", hpa.name, self._write_error)
+        self.last_note = "restored" if ok else f"restore_failed: {self._write_error[:120]}"
+        return ok
+
+    def restore_all_frozen(self, own_only: bool = False, only_token: str | None = None) -> list[str]:
+        """
+        Restore every HPA in the namespace that carries FlexaScale freeze markers; with ``own_only`` just this
+        application's (another FlexaScale application may share the namespace), with ``only_token`` just one term's.
+        """
         restored = []
         if self.mock or self.config.dry_run:
             return restored
         for obj in self.kube.list_items("hpa", self.config.namespace) or []:
             hpa = HPAInfo.from_object(obj)
-            if hpa.frozen and self.restore_hpa(hpa):
+            if not hpa.frozen or (own_only and hpa.frozen_by not in (None, self.holder)):
+                continue
+            if only_token is not None and hpa.owner_token != only_token:
+                continue
+            if self.restore_hpa(hpa, only_token=only_token):
                 restored.append(hpa.name)
         return restored
 
@@ -361,15 +435,20 @@ class HPAManager:
         if ANNOTATION_ORIGINAL_REPLICAS in (dep.get("metadata", {}).get("annotations") or {}):
             return True
         replicas = int(dep.get("spec", {}).get("replicas", 1))
-        patch = {"metadata": {"annotations": {ANNOTATION_ORIGINAL_REPLICAS: str(replicas),
-                                              ANNOTATION_FROZEN_BY: self.holder}}}
-        res = self.kube.patch("deployment", service_id, self.config.namespace, patch)
-        if not res.ok:
-            logger.error("[HPA] Failed to record original replicas of '%s': %s", service_id, res.stderr)
-            self.last_note = f"record_failed: {res.stderr[:120]}"
-        return res.ok
 
-    def restore_unmanaged_replicas(self) -> list[str]:
+        def build(_obj: dict[str, Any], token: str | None) -> dict[str, Any]:
+            ann = {ANNOTATION_ORIGINAL_REPLICAS: str(replicas), ANNOTATION_FROZEN_BY: self.holder}
+            if token:
+                ann[ANNOTATION_OWNER_TOKEN] = token
+            return {"metadata": {"annotations": ann}}
+
+        ok = self._write("deployment", service_id, build)
+        if not ok:
+            logger.error("[HPA] Failed to record original replicas of '%s': %s", service_id, self._write_error)
+            self.last_note = f"record_failed: {self._write_error[:120]}"
+        return ok
+
+    def restore_unmanaged_replicas(self, own_only: bool = False) -> list[str]:
         """
         Scale every Deployment FlexaScale scaled without an HPA back to its recorded count.
 
@@ -384,12 +463,15 @@ class HPAManager:
             original = (meta.get("annotations") or {}).get(ANNOTATION_ORIGINAL_REPLICAS)
             if original is None or not str(original).isdigit():
                 continue
+            if own_only and (meta.get("annotations") or {}).get(ANNOTATION_FROZEN_BY) not in (None, self.holder):
+                continue
             name = meta["name"]
             if int(dep.get("spec", {}).get("replicas", 0)) != int(original):
                 if not self.kube.scale(name, self.config.namespace, int(original)).ok:
                     logger.error("[HPA] Failed to restore '%s' to %s replicas", name, original)
                     continue
-            patch = {"metadata": {"annotations": {ANNOTATION_ORIGINAL_REPLICAS: None, ANNOTATION_FROZEN_BY: None}}}
+            patch = {"metadata": {"annotations": {
+                ANNOTATION_ORIGINAL_REPLICAS: None, ANNOTATION_FROZEN_BY: None, ANNOTATION_OWNER_TOKEN: None}}}
             if self.kube.patch("deployment", name, self.config.namespace, patch).ok:
                 logger.info("[HPA] Restored Deployment '%s' (no HPA) to %s replicas", name, original)
                 restored.append(name)

@@ -22,5 +22,10 @@ Prometheus         : {{ .Values.policy.prometheus_url }}
 
 Return control to native HPA at any time:
    helm upgrade {{ .Release.Name }} <chart> -n {{ .Release.Namespace }} --reuse-values --set policy.mode=observe
+{{- if and .Values.recovery.enabled (eq .Values.policy.mode "live") }}
+
+Recovery service (restores frozen HPAs if the operator dies; the {{ .Values.recovery.replicas }} replicas should be on different nodes):
+   kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/component=recovery -o wide
+{{- end }}
 Uninstall (the operator restores frozen HPAs on shutdown; the application is not touched):
    helm uninstall {{ .Release.Name }} -n {{ .Release.Namespace }}

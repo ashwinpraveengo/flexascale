@@ -59,7 +59,7 @@ check "RBAC observe: no patch on HPAs" cannot patch horizontalpodautoscalers
 check "RBAC observe: no scale update" cannot update deployments --subresource=scale
 
 step "2. helm upgrade (live, v9 model, revision 2)"
-helm upgrade $REL $CHART -n $NS --reuse-values --set policy.mode=live --set policy.model_path=$V9 --wait --timeout 10m | head -8
+helm upgrade $REL $CHART -n $NS --reuse-values --set policy.mode=live --set policy.controller_rule=null --set policy.model_path=$V9 --wait --timeout 10m | head -8
 check "operator ready" operator_ready
 check "policy mode live" mode_is live
 check "Lease taken within 60 s" held

@@ -5,6 +5,7 @@ createNamespace: false
 # Global settings
 global:
   imagePullPolicy: IfNotPresent
+  imageRegistry: ""                  # prefix for the service images, e.g. a private registry
   environment: production
 
 # PostgreSQL Persistence
@@ -23,6 +24,7 @@ postgresql:
     enabled: true
     size: 2Gi
     storageClass: ""
+    subPath: ""                       # set it on block volumes (EBS): PostgreSQL refuses a mount point with lost+found
     accessMode: ReadWriteOnce
   maxConnections: 300               # shared by 16 services and all their replicas
   resources:

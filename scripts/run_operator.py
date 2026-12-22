@@ -17,13 +17,6 @@ import argparse
 import logging
 import sys
 
-from flexascale.config.safety_config import SafetyConfig
-from flexascale.operator.operator import FlexaScaleOperator
-from flexascale.safety.coordinator import SafetyCoordinator
-from flexascale.safety.hpa_manager import HPAManager
-from flexascale.safety.lock import ScalingLockManager
-from flexascale.state.graph_inference import LiveGraphInference
-from flexascale.state.live_builder import LiveStateBuilder
 
 
 def parse_args():
@@ -95,6 +88,7 @@ def parse_args():
     parser.add_argument("--decision-log", type=str, default=None, help="JSON-lines decision/audit log")
     parser.add_argument("--status-file", type=str, default=None, help="JSON status file updated every step")
     parser.add_argument("--validate-only", action="store_true", help="Validate the policy and exit")
+    parser.add_argument("--health-port", type=int, default=0, help="serve /healthz /readyz /metrics /status on this port (0 = off)")
     parser.add_argument("--auto", action="store_true",
                         help="Auto mode: per-service rules choose FlexaScale or native HPA (policy 'auto' block)")
     return parser.parse_args()
@@ -148,6 +142,11 @@ def run_policy_operator(args) -> int:
     signal.signal(signal.SIGINT, _graceful)
     if hasattr(signal, "SIGBREAK"):  # Windows: the lab's graceful stop is CTRL_BREAK (lab/processes.py)
         signal.signal(signal.SIGBREAK, _graceful)
+    if args.health_port:
+        from flexascale.k8s.probes import serve
+
+        serve("0.0.0.0", args.health_port, alive=operator.alive, ready=operator.ready, metrics=operator.prometheus_metrics,
+              status=operator.status)
     operator.run(max_steps=args.max_steps)
     return 0
 
@@ -157,6 +156,15 @@ def main():
     if args.policy:
         logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
         return run_policy_operator(args)
+    # The older demo operator (needs PyTorch).
+    from flexascale.config.safety_config import SafetyConfig
+    from flexascale.operator.operator import FlexaScaleOperator
+    from flexascale.safety.coordinator import SafetyCoordinator
+    from flexascale.safety.hpa_manager import HPAManager
+    from flexascale.safety.lock import ScalingLockManager
+    from flexascale.state.graph_inference import LiveGraphInference
+    from flexascale.state.live_builder import LiveStateBuilder
+
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",

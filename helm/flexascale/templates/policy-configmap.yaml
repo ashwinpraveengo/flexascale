@@ -11,5 +11,6 @@ data:
   # default (100 ms) instead of "no latency SLO". Keys defined in values.yaml that went missing were nulled.
   {{- $policy := deepCopy .Values.policy }}
   {{- if not (hasKey $policy "slo_latency_ms") }}{{- $_ := set $policy "slo_latency_ms" nil }}{{- end }}
+  {{- if not (hasKey $policy "controller_rule") }}{{- $_ := set $policy "controller_rule" dict }}{{- end }}
   policy.yaml: |
     {{- toYaml $policy | nindent 4 }}

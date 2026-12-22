@@ -1,0 +1,444 @@
+{
+ "passed": true,
+ "live_runs": {
+  "service_steps": 64307,
+  "steps": 4419,
+  "mixed_steps": 845,
+  "applied": 502,
+  "conflicts": 0,
+  "applied_without_ownership": 0,
+  "unreadable_lines": 0,
+  "runs": 147
+ },
+ "failure_test_timelines": {
+  "all-watchdogs-down": {
+   "observations": 1134,
+   "returned_tokens": []
+  },
+  "api-outage": {
+   "observations": 1080,
+   "returned_tokens": []
+  },
+  "operator-and-watchdog-killed": {
+   "observations": 966,
+   "returned_tokens": []
+  },
+  "operator-killed-1": {
+   "observations": 930,
+   "returned_tokens": []
+  },
+  "operator-killed-2": {
+   "observations": 960,
+   "returned_tokens": []
+  },
+  "operator-killed-3": {
+   "observations": 990,
+   "returned_tokens": []
+  },
+  "operator-killed-default-timing": {
+   "observations": 1548,
+   "returned_tokens": []
+  },
+  "paused-operator": {
+   "observations": 1098,
+   "returned_tokens": []
+  },
+  "replacement-operator": {
+   "observations": 1194,
+   "returned_tokens": []
+  },
+  "watchdog-killed": {
+   "observations": 1134,
+   "returned_tokens": []
+  }
+ },
+ "runs_with_mixed_steps_or_findings": {
+  "20261022-233320-shopping-flexascale-flash_sale": {
+   "service_steps": 77,
+   "steps": 11,
+   "mixed_steps": 8,
+   "applied": 18,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261023-002554-shopping-flexascale-flash_sale": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 18,
+   "applied": 21,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261023-005916-shopping-flexascale-gradual_ramp": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 21,
+   "applied": 19,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261023-013258-shopping-flexascale-traffic_drop": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 29,
+   "applied": 15,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-153329-shopping-flexascale-steady_browsing": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 25,
+   "applied": 6,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-170255-shopping-flexascale-checkout_heavy": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 23,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-173657-shopping-flexascale-payment_degradation": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 29,
+   "applied": 11,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-181108-shopping-flexascale-flash_sale": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 24,
+   "applied": 14,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-183930-shopping-flexascale-gradual_ramp": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 22,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-191302-shopping-flexascale-traffic_drop": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 26,
+   "applied": 12,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261024-193117-bookstore-flexascale-flash_sale": {
+   "service_steps": 65,
+   "steps": 13,
+   "mixed_steps": 9,
+   "applied": 0,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-010911-shopping-flexascale-steady_browsing": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 17,
+   "applied": 11,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-014313-shopping-flexascale-checkout_heavy": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 28,
+   "applied": 15,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-021715-shopping-flexascale-payment_degradation": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 25,
+   "applied": 13,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-025117-shopping-flexascale-flash_sale": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 9,
+   "applied": 19,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-032459-shopping-flexascale-gradual_ramp": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 20,
+   "applied": 16,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-035301-shopping-flexascale-traffic_drop": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 19,
+   "applied": 17,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-042313-shopping-flexascale-steady_browsing": {
+   "service_steps": 224,
+   "steps": 32,
+   "mixed_steps": 15,
+   "applied": 20,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-114650-shopping-flexascale-checkout_heavy": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 25,
+   "applied": 14,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-121432-shopping-flexascale-payment_degradation": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 22,
+   "applied": 10,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-123713-shopping-flexascale-flash_sale": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 20,
+   "applied": 12,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-125954-shopping-flexascale-gradual_ramp": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 19,
+   "applied": 14,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-133406-shopping-flexascale-traffic_drop": {
+   "service_steps": 217,
+   "steps": 31,
+   "mixed_steps": 11,
+   "applied": 16,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261025-192442-shopping-auto-flash_sale": {
+   "service_steps": 304,
+   "steps": 19,
+   "mixed_steps": 13,
+   "applied": 2,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-044431-shopping-auto-steady_browsing": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 16,
+   "applied": 5,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-050723-shopping-auto-checkout_heavy": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 25,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-053455-shopping-auto-payment_degradation": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 27,
+   "applied": 2,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-060237-shopping-auto-flash_sale": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 22,
+   "applied": 13,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-062529-shopping-auto-gradual_ramp": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 15,
+   "applied": 0,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-065301-shopping-auto-traffic_drop": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 14,
+   "applied": 3,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-071553-shopping-auto-steady_browsing": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 14,
+   "applied": 4,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-074345-shopping-auto-checkout_heavy": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 24,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-081148-shopping-auto-payment_degradation": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 26,
+   "applied": 2,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-083930-shopping-auto-flash_sale": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 20,
+   "applied": 13,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-090222-shopping-auto-gradual_ramp": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 8,
+   "applied": 1,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-093004-shopping-auto-traffic_drop": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 14,
+   "applied": 6,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-095246-shopping-auto-steady_browsing": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 17,
+   "applied": 4,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-102028-shopping-auto-checkout_heavy": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 26,
+   "applied": 5,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-104840-shopping-auto-payment_degradation": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 24,
+   "applied": 4,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-111632-shopping-auto-flash_sale": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 18,
+   "applied": 13,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-113924-shopping-auto-gradual_ramp": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 21,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261026-120718-shopping-auto-traffic_drop": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 16,
+   "applied": 13,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  },
+  "20261031-035531-shopping-auto-flash_sale": {
+   "service_steps": 496,
+   "steps": 31,
+   "mixed_steps": 21,
+   "applied": 7,
+   "conflicts": [],
+   "applied_without_ownership": [],
+   "unreadable_lines": 0
+  }
+ }
+}

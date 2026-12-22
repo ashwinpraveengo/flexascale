@@ -46,6 +46,8 @@ import numpy as np
 import torch
 
 from flexascale.data.schema import VECTOR_DIM, VECTOR_FIELDS
+from flexascale.rl import sb3_compat  # noqa: F401  (Windows: buffer zip members before torch.load)
+from flexascale.rl.policy_output import PolicyOutput  # noqa: F401  (re-exported)
 
 logger = logging.getLogger(__name__)
 
@@ -54,21 +56,6 @@ V2_FIELDS = ("cpu_fraction", "memory_fraction", "replica_fraction", "rps_trend",
 
 IDLE_NODE = np.array([0.0, 0.0, 1.0, 0.0, 0.0], dtype=np.float32)
 IDLE_NODE_V2 = np.array([0.0, 0.0, 0.1, 1.0, 0.0], dtype=np.float32)
-
-
-@dataclass
-class PolicyOutput:
-    actions: List[int]
-    confidences: List[float]
-    mode: str
-    """'ppo_direct' or 'ppo_neighborhood'."""
-    windows: List[List[str]] = field(default_factory=list)
-    """Per-service list of services fed to the policy (slot order)."""
-    clipped: List[List[str]] = field(default_factory=list)
-    """Per-service features clipped to the trained observation bounds."""
-    probabilities: List[List[float]] = field(default_factory=list)
-    deltas: Optional[List[int]] = None
-    """Replica change per service when the output comes from a rule rather than action indices."""
 
 
 def _sha256(path: Path) -> str:
@@ -210,6 +197,8 @@ class PolicyRuntime:
         services = sorted(features)
         if not services:
             return PolicyOutput([], [], mode="ppo_graph")
+        if len(services) > self.n_max:
+            return self._predict_graph_windows(features, services, edges)
         obs = features_v3.pack(features, services, edges, self.n_max)
         if self.focal:
             batch = np.concatenate([np.repeat(obs[None, :], len(services), axis=0),
@@ -233,6 +222,25 @@ class PolicyRuntime:
         return PolicyOutput(actions=actions, confidences=confs, mode="ppo_graph",
                             windows=[[s] + sorted(neigh[s]) for s in services], clipped=[[] for _ in services],
                             probabilities=prob_rows)
+
+    def _predict_graph_windows(self, features: Dict[str, np.ndarray], services: Sequence[str],
+                               edges: Sequence[Tuple[str, str]]) -> PolicyOutput:
+        """
+        More services than the network's ``n_max`` slots: each service is decided on its own window, made of itself and
+        the ``n_max - 1`` services closest to it in the call graph. Message passing is local, so services further away
+        than the network has layers could not have influenced the decision; only denser neighbourhoods lose something.
+        """
+        out = PolicyOutput([], [], mode="ppo_graph_windowed")
+        for svc in services:
+            window = sorted(neighborhood_order(svc, services, edges)[: self.n_max])
+            one = self.predict_graph({s: features[s] for s in window}, [e for e in edges if e[0] in window and e[1] in window])
+            i = window.index(svc)
+            out.actions.append(one.actions[i])
+            out.confidences.append(one.confidences[i])
+            out.windows.append(one.windows[i])
+            out.clipped.append([])
+            out.probabilities.append(one.probabilities[i])
+        return out
 
     # ------------------------------------------------------------------
 

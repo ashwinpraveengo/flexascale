@@ -55,6 +55,15 @@ DATASTORE_IMAGE_MARKERS: Tuple[str, ...] = (
 """Container image substrings that mark stateful infrastructure (never scaled unless included)."""
 
 
+def _numbers(value: Any) -> Any:
+    """``helm --set a=1.5`` delivers the string "1.5" (only integers and booleans are typed): read it as a number."""
+    if isinstance(value, dict):
+        return {k: _numbers(v) for k, v in value.items()}
+    if isinstance(value, str) and re.fullmatch(r"-?\d+(\.\d+)?", value):
+        return float(value) if "." in value else int(value)
+    return value
+
+
 @dataclass
 class ServiceBounds:
     """Per-Deployment replica bounds (and optional latency SLO) overriding the application defaults."""
@@ -62,6 +71,8 @@ class ServiceBounds:
     min_replicas: Optional[int] = None
     max_replicas: Optional[int] = None
     slo_latency_ms: Optional[float] = None
+    slo_p95_ms: Optional[float] = None
+    slo_p99_ms: Optional[float] = None
 
 
 @dataclass
@@ -79,6 +90,8 @@ class CostProfile:
     memory_weight: float = 0.125
     """Weight of one GiB-hour relative to one vCPU-hour in the proxy (1 vCPU : 8 GiB)."""
     label: str = "normalized resource-cost proxy (no pricing configured)"
+    nodes: Optional[Dict[str, Any]] = None
+    """Node type, hourly price and power model for node-hours, node cost and energy estimates (``evaluation/energy.py``)."""
 
     @property
     def is_priced(self) -> bool:
@@ -121,6 +134,12 @@ class AppPolicy:
     slo_latency_ms: Optional[float] = 100.0
     """Per-service mean latency SLO; ``None`` disables latency checks."""
 
+    slo_p95_ms: Optional[float] = None
+    slo_p99_ms: Optional[float] = None
+    """Percentile SLOs, from the service's request histogram. ``None`` disables them; per service in ``services``."""
+    queue_query: Optional[str] = None
+    """Optional PromQL returning requests in progress (or queue length) per ``pod``; ``{ns}`` is filled in."""
+
     confidence_threshold: float = 0.70
     deactivation_threshold: float = 0.60
     cooldown_seconds: float = 15.0
@@ -139,6 +158,10 @@ class AppPolicy:
 
     topology: List[Tuple[str, str]] = field(default_factory=list)
     """Optional (caller, callee) edges. Inferred from telemetry when empty."""
+
+    discovery: Dict[str, Any] = field(default_factory=dict)
+    """Dynamic dependency graph (``discovery/graph_discovery.py`` DiscoveryConfig). ``{enabled: true}`` turns it on;
+    ``topology`` edges then act as manual additions instead of replacing it."""
 
     cost: CostProfile = field(default_factory=CostProfile)
 
@@ -160,7 +183,11 @@ class AppPolicy:
         unknown = sorted(set(data) - known)
         if unknown:
             raise ValueError(f"Unknown policy keys: {unknown}")
-        kwargs = dict(data)
+        text = {"name", "namespace", "label_selector", "prometheus_url", "model_path", "mode"}
+        kwargs = {k: v if k in text else _numbers(v) for k, v in data.items()}
+        for key in ("services", "controller_rule", "discovery", "auto", "topology", "cost"):
+            if key in kwargs and kwargs[key] is None:
+                del kwargs[key]
         if "services" in kwargs:
             kwargs["services"] = {
                 name: ServiceBounds(**(bounds or {}))
@@ -241,27 +268,51 @@ class AppPolicy:
             errors.append("lease_seconds must be at least twice poll_interval_seconds")
         if self.stale_after_seconds < self.poll_interval_seconds:
             errors.append("stale_after_seconds must be >= poll_interval_seconds")
+        for owner, slos in [("", self)] + [(f"services.{n}.", b) for n, b in self.services.items()]:
+            for key in ("slo_p95_ms", "slo_p99_ms"):
+                v = getattr(slos, key)
+                if v is not None and v <= 0:
+                    errors.append(f"{owner}{key} must be positive or null")
         for edge in self.topology:
             if len(edge) != 2:
                 errors.append(f"topology edge {edge} must have exactly two entries")
         cost = self.cost
+        try:
+            from flexascale.evaluation.energy import NodeProfile
+
+            errors.extend(NodeProfile.from_dict(cost.nodes).validate())
+        except (ValueError, TypeError) as exc:
+            errors.append(f"cost.{exc}")
         for label, value in (("cpu_per_vcpu_hour", cost.cpu_per_vcpu_hour), ("memory_per_gib_hour", cost.memory_per_gib_hour)):
             if value is not None and value < 0:
                 errors.append(f"cost.{label} must be non-negative")
         if (cost.cpu_per_vcpu_hour is None) != (cost.memory_per_gib_hour is None):
             errors.append("cost: set both cpu_per_vcpu_hour and memory_per_gib_hour, or neither")
-        if self.controller_rule:
+        if self.controller_rule.get("type") == "hybrid":
+            from flexascale.control.hybrid import HybridConfig
+
+            try:
+                errors.extend(HybridConfig.from_dict(self.controller_rule).validate())
+            except (ValueError, TypeError) as exc:
+                errors.append(f"controller_rule: {exc}")
+        elif self.controller_rule:
             r = self.controller_rule
             latency_keys = {"latency_up_log2", "latency_down_log2", "min_rps"}
             allowed = {"type", "target", "down"} | (latency_keys if r.get("type") == "latency_target" else set())
             if r.get("type") not in ("limit_target", "latency_target") or set(r) - allowed:
-                errors.append("controller_rule must be {type: limit_target|latency_target, target: <0-1.5>, down: <below target>}"
+                errors.append("controller_rule must be {type: limit_target|latency_target|hybrid, target: <0-1.5>, down: <below target>}"
                               " (latency_target also: latency_up_log2, latency_down_log2, min_rps)")
             elif not (0.0 < float(r.get("down", 0)) < float(r.get("target", 0)) <= 1.5):
                 errors.append("controller_rule needs 0 < down < target <= 1.5 (fractions of the CPU limit)")
             elif r.get("type") == "latency_target" and not (
                     0.0 <= float(r.get("latency_down_log2", 0.3)) < float(r.get("latency_up_log2", 1.0)) <= 4.0):
                 errors.append("controller_rule latency_target needs 0 <= latency_down_log2 < latency_up_log2 <= 4")
+        try:
+            from flexascale.discovery.graph_discovery import DiscoveryConfig
+
+            errors.extend(DiscoveryConfig.from_dict(self.discovery).validate())
+        except (ValueError, TypeError) as exc:
+            errors.append(str(exc))
         try:
             from flexascale.operator.auto_mode import AutoConfig
 
@@ -295,6 +346,15 @@ class AppPolicy:
         if override is not None and override.slo_latency_ms is not None:
             return override.slo_latency_ms
         return self.slo_latency_ms
+
+    def slo_ratio(self, deployment: str, mean_ms: Optional[float], p95_ms: Optional[float],
+                  p99_ms: Optional[float]) -> Tuple[Optional[float], Optional[str]]:
+        """(worst measured/target over the configured latency SLOs, which one). None when nothing is configured or measured."""
+        o = self.services.get(deployment)
+        pick = lambda key: (getattr(o, key) if o is not None and getattr(o, key) is not None else getattr(self, key))
+        rows = [(v / t, label) for v, t, label in ((mean_ms, self.slo_for(deployment), "mean"), (p95_ms, pick("slo_p95_ms"), "p95"),
+                                                   (p99_ms, pick("slo_p99_ms"), "p99")) if v is not None and t]
+        return max(rows) if rows else (None, None)
 
     @property
     def live(self) -> bool:

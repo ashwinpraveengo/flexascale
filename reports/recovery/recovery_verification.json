@@ -1,0 +1,119 @@
+{
+  "when": "2026-12-22T20:47:19+0530",
+  "environment": "envtest: real kube-apiserver v1.31 + etcd, no kubelet or HPA controller",
+  "timing": {
+    "lease_s": 6,
+    "operator_poll_s": 1.5,
+    "grace_s": 2
+  },
+  "wall_s": 125.7,
+  "operator_kill_recovery_s": {
+    "n": 3,
+    "median": 8.09,
+    "max": 8.47
+  },
+  "all_passed": true,
+  "results": [
+    {
+      "scenario": "operator-killed-1",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "fault_to_recovered_s": 8.09,
+      "unprotected_s_since_last_renewal": 9.045
+    },
+    {
+      "scenario": "operator-killed-2",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "fault_to_recovered_s": 7.66,
+      "unprotected_s_since_last_renewal": 8.777
+    },
+    {
+      "scenario": "operator-killed-3",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "fault_to_recovered_s": 8.47,
+      "unprotected_s_since_last_renewal": 9.476
+    },
+    {
+      "scenario": "operator-and-watchdog-killed",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "killed_watchdog": "recovery-0",
+      "fault_to_recovered_s": 8.15,
+      "unprotected_s_since_last_renewal": 9.089
+    },
+    {
+      "scenario": "watchdog-killed",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "operator_undisturbed": true,
+      "unprotected_s_since_last_renewal": 9.223
+    },
+    {
+      "scenario": "paused-operator",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": false,
+      "takeovers": 2,
+      "stale_token_reused": false,
+      "old_term": [
+        "Ashwinlap-981ce9:0"
+      ],
+      "new_term": [
+        "Ashwinlap-981ce9:2"
+      ],
+      "fault_to_recovered_s": 8.31,
+      "unprotected_s_since_last_renewal": 8.794
+    },
+    {
+      "scenario": "replacement-operator",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": false,
+      "takeovers": 2,
+      "new_owner_after_s": 14.39,
+      "unprotected_s_since_last_renewal": 9.101
+    },
+    {
+      "scenario": "all-watchdogs-down",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "frozen_without_watchdog": true,
+      "fault_to_recovered_s": 9.27,
+      "unprotected_s_since_last_renewal": 21.211
+    },
+    {
+      "scenario": "operator-killed-default-timing",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "fault_to_recovered_s": 35.53,
+      "unprotected_s_since_last_renewal": 35.705
+    },
+    {
+      "scenario": "api-outage",
+      "passed": true,
+      "original_bounds_restored": true,
+      "restored_exactly_once": true,
+      "takeovers": 1,
+      "takeovers_caused_by_outage": 0,
+      "outage_s": 10,
+      "fault_to_recovered_s": 9.05,
+      "unprotected_s_since_last_renewal": 9.138
+    }
+  ]
+}

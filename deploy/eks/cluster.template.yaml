@@ -1,0 +1,52 @@
+# Rendered by scripts/windows/eks.ps1 from deploy/eks/settings.json. Not applied by anything unless -Execute is given.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: __CLUSTER__
+  region: __REGION__
+  version: "__VERSION__"
+  tags: {project: flexascale-benchmark}
+availabilityZones: __AZS__
+iam:
+  withOIDC: true
+vpc:
+  nat: {gateway: Single}
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: metrics-server
+  - name: aws-ebs-csi-driver
+    wellKnownPolicies: {ebsCSIController: true}
+managedNodeGroups:
+  # The application under test. No taint: its manifests stay unchanged and its pods can run only here.
+  - name: app
+    instanceType: __APP_TYPE__
+    minSize: __APP_MIN__
+    maxSize: __APP_MAX__
+    desiredCapacity: __APP_DESIRED__
+    volumeSize: __APP_VOLUME__
+    privateNetworking: true
+    labels: {flexascale.io/pool: app}
+  # Prometheus, Grafana, OpenCost, FlexaScale and the two recovery replicas (one per node).
+  - name: infra
+    instanceType: __INFRA_TYPE__
+    minSize: __INFRA_MIN__
+    maxSize: __INFRA_MAX__
+    desiredCapacity: __INFRA_DESIRED__
+    volumeSize: __INFRA_VOLUME__
+    privateNetworking: true
+    labels: {flexascale.io/pool: infra}
+    taints:
+      - {key: flexascale.io/pool, value: infra, effect: NoSchedule}
+  # Locust alone, so that generating load does not take CPU from the application.
+  - name: load
+    instanceType: __LOAD_TYPE__
+    minSize: __LOAD_MIN__
+    maxSize: __LOAD_MAX__
+    desiredCapacity: __LOAD_DESIRED__
+    volumeSize: __LOAD_VOLUME__
+    privateNetworking: true
+    labels: {flexascale.io/pool: load}
+    taints:
+      - {key: flexascale.io/pool, value: load, effect: NoSchedule}

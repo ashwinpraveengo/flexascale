@@ -1,12 +1,13 @@
-# Model files are pickled with NumPy 2.x and Stable-Baselines3 2.9 (see models/*/model_card.json),
-# so the image needs NumPy >= 2 and a NumPy-2-compatible SB3.
-numpy>=2.0,<2.3
-pandas>=2.2.3,<3
-gymnasium>=1.1,<1.4
-torch-geometric==2.6.1
-stable-baselines3>=2.6,<3
-requests>=2.32
-pyyaml==6.0.2
-prometheus-api-client==0.5.5
-fastapi>=0.115
-uvicorn>=0.32
+# Operator image (linux/amd64, CPU only). Same versions as the tested development environment: model files are pickled
+# with NumPy 2 and Stable-Baselines3 2.9, and torch-geometric 2.8 does not work with torch 2.14+.
+torch==2.13.0
+numpy==2.5.5
+pandas==3.1.2
+gymnasium==1.4.0
+torch-geometric==2.8.1
+stable-baselines3==2.9.2
+requests==2.34.2
+PyYAML==6.0.5
+prometheus-api-client==0.7.2
+fastapi==0.168.4
+uvicorn==0.58.0

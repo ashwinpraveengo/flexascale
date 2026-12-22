@@ -29,16 +29,27 @@ spec:
         app.kubernetes.io/component: operator
       annotations:
         checksum/policy: {{ toYaml .Values.policy | sha256sum }}
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
     spec:
       serviceAccountName: {{ .Release.Name }}-operator
       terminationGracePeriodSeconds: {{ .Values.operator.terminationGracePeriodSeconds }}
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65534
-        seccompProfile: {type: RuntimeDefault}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.operator.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.operator.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.operator.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext: {{- include "flexascale.podSecurity" . | nindent 8 }}
       containers:
         - name: operator
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: {{ include "flexascale.image" (dict "root" . "img" .Values.image) | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - --policy
@@ -47,6 +58,24 @@ spec:
             - /var/log/flexascale/decisions.jsonl
             - --status-file
             - /var/log/flexascale/status.json
+            - --health-port
+            - "8080"
+            {{- if .Values.operator.auto }}
+            - --auto
+            {{- end }}
+          ports:
+            - {name: metrics, containerPort: 8080}
+          startupProbe:               # loading PyTorch and the first decision
+            httpGet: {path: /readyz, port: metrics}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /readyz, port: metrics}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: metrics}
+            periodSeconds: 20
+            failureThreshold: 3
           env:
             - name: HOME
               value: /tmp
@@ -54,10 +83,7 @@ spec:
             - {name: policy, mountPath: /etc/flexascale, readOnly: true}
             - {name: logs, mountPath: /var/log/flexascale}
             - {name: tmp, mountPath: /tmp}
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities: {drop: ["ALL"]}
+          securityContext: {{- include "flexascale.containerSecurity" . | nindent 12 }}
           resources:
             {{- toYaml .Values.operator.resources | nindent 12 }}
       volumes:

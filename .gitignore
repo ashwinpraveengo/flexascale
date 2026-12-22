@@ -192,3 +192,9 @@ logs/tb/
 .vscode/
 # Local builds of the dashboard outside the served bundle
 dashboard/dist/
+
+# Local command-line tools (scripts/windows/install_tools.ps1)
+.tools/
+
+# Unpublished invention and research notes: never commit (patent-cell clearance pending)
+private/

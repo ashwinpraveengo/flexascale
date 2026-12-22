@@ -1,0 +1,47 @@
+# OpenTelemetry Collector (contrib) that turns traces into the service graph FlexaScale's discovery reads
+# (source "otel_traces": traces_service_graph_request_total{client,server}). Applications send OTLP to
+# otel-collector.<namespace>:4317, and each service.name must equal its Kubernetes Service or Deployment name.
+# Configuration only: not run yet, because no cluster was available.
+#   kubectl -n flexascale-monitoring apply -f deploy/observability/otel-collector.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: otel-collector}
+data:
+  config.yaml: |
+    receivers:
+      otlp: {protocols: {grpc: {endpoint: 0.0.0.0:4317}, http: {endpoint: 0.0.0.0:4318}}}
+    connectors:
+      servicegraph:
+        store: {ttl: 5s, max_items: 5000}
+    exporters:
+      prometheus: {endpoint: 0.0.0.0:8889}
+    service:
+      pipelines:
+        traces: {receivers: [otlp], exporters: [servicegraph]}
+        metrics: {receivers: [servicegraph], exporters: [prometheus]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: otel-collector, labels: {app: otel-collector}}
+spec:
+  replicas: 1            # a trace's spans must reach the same collector
+  selector: {matchLabels: {app: otel-collector}}
+  template:
+    metadata:
+      labels: {app: otel-collector}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8889", prometheus.io/path: /metrics}
+    spec:
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-contrib   # pin a version before use
+          args: [--config=/etc/otel/config.yaml]
+          resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 512Mi}}
+          volumeMounts: [{name: config, mountPath: /etc/otel}]
+      volumes: [{name: config, configMap: {name: otel-collector}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: otel-collector}
+spec:
+  selector: {app: otel-collector}
+  ports: [{name: otlp-grpc, port: 4317}, {name: otlp-http, port: 4318}]

@@ -1,0 +1,12 @@
+# Node prices and cost allocation. An allocation from list prices, not an invoice.
+opencost:
+  nodeSelector: {flexascale.io/pool: infra}
+  tolerations: [{key: flexascale.io/pool, operator: Equal, value: infra, effect: NoSchedule}]
+  prometheus:
+    internal:
+      enabled: true
+      namespaceName: flexascale-monitoring
+      serviceName: monitoring-kube-prometheus-prometheus
+      port: 9090
+  metrics:
+    serviceMonitor: {enabled: true}

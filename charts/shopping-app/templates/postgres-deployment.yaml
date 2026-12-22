@@ -50,6 +50,9 @@ spec:
             {{- if .Values.postgresql.persistence.enabled }}
             - name: postgres-storage
               mountPath: /var/lib/postgresql/data
+              {{- with .Values.postgresql.persistence.subPath }}
+              subPath: {{ . }}
+              {{- end }}
             {{- end }}
           livenessProbe:
             exec:

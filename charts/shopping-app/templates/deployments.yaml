@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: {{ $val.name }}
-          image: "{{ $val.image.repository }}:{{ $val.image.tag }}"
+          image: "{{ with $.Values.global.imageRegistry }}{{ . }}/{{ end }}{{ $val.image.repository }}:{{ $val.image.tag }}"
           imagePullPolicy: {{ $.Values.global.imagePullPolicy }}
           ports:
             - containerPort: {{ $val.port }}

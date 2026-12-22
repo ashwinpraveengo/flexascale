@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from flexascale.lab.experiments import CONTROLLERS, LIMITS, ROOT, SCENARIOS, ExperimentRequest, Lab
+from flexascale.lab.operations import operations
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -98,6 +99,12 @@ def create_lab_app(lab: Optional[Lab] = None) -> FastAPI:
         if app_name not in L().cfg.apps:
             raise HTTPException(404, f"unknown app '{app_name}'")
         return L().live(app_name)
+
+    @app.get("/api/lab/apps/{app_name}/operations")
+    def operations_view(app_name: str):
+        if app_name not in L().cfg.apps:
+            raise HTTPException(404, f"unknown app '{app_name}'")
+        return operations(L(), app_name)
 
     @app.post("/api/lab/experiments")
     def start(body: StartBody):

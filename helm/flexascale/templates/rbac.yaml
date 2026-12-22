@@ -24,10 +24,17 @@ rules:
   - apiGroups: ["autoscaling"]
     resources: ["horizontalpodautoscalers"]
     verbs: ["get", "list", "watch"{{ if eq .Values.policy.mode "live" }}, "patch"{{ end }}]
+  - apiGroups: [""]
+    resources: ["services"]          # dependency discovery: which Service is which Deployment
+    verbs: ["get", "list"]
   - apiGroups: ["coordination.k8s.io"]
     resources: ["leases"]
-    verbs: ["get"{{ if eq .Values.policy.mode "live" }}, "create", "update"{{ end }}]
+    resourceNames: ["flexascale-{{ .Values.policy.name }}"]
+    verbs: ["get"{{ if eq .Values.policy.mode "live" }}, "update"{{ end }}]
 {{- if eq .Values.policy.mode "live" }}
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]            # create cannot be limited by name in Kubernetes RBAC
+    verbs: ["create"]
   - apiGroups: ["apps"]
     resources: ["deployments/scale"]
     verbs: ["get", "update", "patch"]

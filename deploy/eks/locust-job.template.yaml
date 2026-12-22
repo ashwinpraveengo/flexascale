@@ -1,0 +1,31 @@
+# One benchmark run on the load node; rendered by scripts/eks_benchmark.py. The scripts come from load-testing/ unchanged.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: __NAME__
+  namespace: flexascale-load
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: {labels: {app: locust}}
+    spec:
+      restartPolicy: Never
+      nodeSelector: {flexascale.io/pool: load}
+      tolerations: [{key: flexascale.io/pool, operator: Equal, value: load, effect: NoSchedule}]
+      containers:
+        - name: locust
+          image: locustio/locust:2.48.0
+          command: [sh, -c]
+          args:
+            - >-
+              locust -f /scripts/scenarios.py --headless --host "$TARGET_URL" --csv /tmp/r --csv-full-history --only-summary;
+              echo "===STATS==="; cat /tmp/r_stats.csv; echo; echo "===HISTORY==="; cat /tmp/r_stats_history.csv; echo; echo "===END==="
+          env:
+            - {name: TARGET_URL, value: "http://api-gateway.flexascale-apps.svc:8000"}
+            - {name: FLEXASCALE_SCENARIO, value: "__SCENARIO__"}
+            - {name: FLEXASCALE_USERS, value: "__USERS__"}
+            - {name: FLEXASCALE_DURATION, value: "__DURATION__"}
+          resources: {requests: {cpu: "2", memory: 1Gi}, limits: {memory: 4Gi}}
+          volumeMounts: [{name: scripts, mountPath: /scripts}]
+      volumes: [{name: scripts, configMap: {name: locust-scripts}}]

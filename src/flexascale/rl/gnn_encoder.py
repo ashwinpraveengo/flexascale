@@ -29,6 +29,8 @@ from __future__ import annotations
 from typing import Any, Optional, Sequence, Tuple
 import gymnasium as gym
 import torch
+
+from flexascale.rl import sb3_compat  # noqa: F401  (Windows: buffer zip members before torch.load)
 import torch.nn as nn
 import torch.nn.functional as F
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor

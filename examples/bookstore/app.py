@@ -41,6 +41,9 @@ LAT = Histogram(
     "http_request_duration_seconds", "HTTP request latency", ["service", "method", "endpoint"],
     buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0),
 )
+# OpenTelemetry semantic convention for outgoing HTTP calls (http.client.request.duration), in its Prometheus spelling.
+CLIENT = Histogram("http_client_request_duration_seconds", "Outgoing HTTP request latency", ["server_address"],
+                   buckets=(0.005, 0.025, 0.1, 0.25, 1.0, 5.0))
 
 
 def burn(ms: float) -> None:
@@ -78,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             burn(WORK_MS)
             for svc in ROUTES[op]:
-                with urllib.request.urlopen(f"http://{svc}:8080/api/default", timeout=10) as resp:
+                with CLIENT.labels(svc).time(), urllib.request.urlopen(f"http://{svc}:8080/api/default", timeout=10) as resp:
                     calls.append({"service": svc, "status": resp.status})
             body = json.dumps({"service": NAME, "op": op, "downstream": calls}).encode()
         except Exception as exc:

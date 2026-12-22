@@ -1,0 +1,26 @@
+{
+ "when": "2026-12-22T20:54:30+0530",
+ "services": 16,
+ "environment": "envtest API server and stub Prometheus on the same laptop; other work was running",
+ "clients": {
+  "rest": {
+   "steps": 30,
+   "step_ms_median": 114.8,
+   "step_ms_max": 230.3,
+   "cpu_ms_per_step": 41.1,
+   "cpu_cores_at_10s_interval": 0.00411,
+   "rss_mib": 47,
+   "pytorch_loaded": false
+  },
+  "kubectl": {
+   "steps": 8,
+   "step_ms_median": 443.4,
+   "step_ms_max": 762.7,
+   "cpu_ms_per_step": 91.8,
+   "cpu_cores_at_10s_interval": 0.00918,
+   "rss_mib": 45,
+   "pytorch_loaded": false
+  }
+ },
+ "note": "kubectl's own CPU time is in child processes and not counted in cpu_ms_per_step"
+}

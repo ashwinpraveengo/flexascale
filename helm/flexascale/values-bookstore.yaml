@@ -3,9 +3,8 @@
 # Install next to the shop's release (observation only, the default):
 #   helm upgrade --install fs-bookstore helm/flexascale -n flexascale-system --create-namespace -f helm/flexascale/values-bookstore.yaml
 # Live control is explicit: add --set policy.mode=live
-image:
-  tag: "0.6.0"
 policy:
+  prometheus_url: http://monitoring-kube-prometheus-prometheus.flexascale-monitoring.svc:9090
   name: bookstore
   namespace: flexascale-bookstore
   label_selector: app.kubernetes.io/part-of=bookstore
